@@ -35,7 +35,8 @@ Open `http://127.0.0.1:8787/sutra?apiKey=<your key>`. It has the Heart Sutra (�
 Kannon-gyō (延命十句観音経, the Kanzeon sutra) and the opening of the Lotus Sutra's Jigage (自我偈). Every line
 shows the chanted 音読み over each character and the 訓読み yomikudashi beneath. Chant plays one beat per
 character with a mokugyo click, a monotone VOICEVOX voice timed to the beat, a breath rest at each phrase, line
-loop, shadowing (the voice, then a silent turn for you) and a recall mode that hides the text. Yomitan works on
+loop, shadowing (the voice, then a silent turn for you) and a recall mode that hides the text. Tap **EN** on a line for a plain English translation (or show all lines), and **訓▶** to hear the 訓読み spoken as natural
+Japanese, so reading, speaking and understanding go together. Yomitan works on
 the page, so hovering any word gives its own on and kun readings (add a kanji dictionary such as KANJIDIC). Add
 texts or lines in `src/pages/sutras.json`; `npm test` checks that every character has exactly one reading.
 

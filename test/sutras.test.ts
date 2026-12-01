@@ -24,6 +24,7 @@ for (const s of data.sutras) {
                 o.forEach((r: string) => assert.match(r, /^[ぁ-ゖー]+$/, `${s.id} line ${i}: reading ${r} is hiragana`));
             });
             assert.ok(line.kun && line.kunKana, `${s.id} line ${i}: has both kun and kunKana`);
+            assert.ok(line.en && line.en.length > 3, `${s.id} line ${i}: has an English translation`);
         }
     });
 }

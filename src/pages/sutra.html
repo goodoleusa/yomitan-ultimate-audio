@@ -30,6 +30,8 @@ ruby rt{font-size:13px;letter-spacing:0;color:var(--soft)}
 .c{border-bottom:3px solid transparent;transition:border-color .05s}
 .c.on{border-bottom-color:var(--shu)}.c.on rt{color:var(--shu)}
 .kun{font-size:17px;color:var(--ink)}.kk{font-size:15px;color:var(--soft)}
+.en{font:16px/1.5 Georgia,"Times New Roman",serif;color:var(--ink);border-left:3px solid var(--shu);padding:2px 0 2px 10px;margin-top:6px}
+.line:not(.show-en) .en{display:none}body.all-en .line .en{display:block}
 body.hide-on rt{visibility:hidden}body.hide-kun .kun,body.hide-kk .kk{display:none}
 body.recall .chant rb,body.recall .chant .k{color:transparent;text-shadow:none}
 body.recall .chant .c.on .k{color:var(--ink)}
@@ -57,6 +59,7 @@ body.recall .chant .c.on .k{color:var(--ink)}
     <button id="t-kun" aria-pressed="true">訓 kun</button>
     <button id="t-kk" aria-pressed="false">訓 kana</button>
     <button id="t-recall" aria-pressed="false">Recall: hide text</button>
+    <button id="t-en" aria-pressed="false">English, all lines</button>
     <span id="status">checking voice…</span>
   </div>
 </header>
@@ -69,6 +72,7 @@ body.recall .chant .c.on .k{color:var(--ink)}
     <section><h2>One low, level note</h2><p>Chant on a single comfortable low pitch from the belly, without Japanese word accent. The voice here is set to monotone (intonation 0) to show it. Lean into the vowel, let consonants be short.</p></section>
     <section><h2>Breathe at the gaps</h2><p>The spaces between phrases are one-beat rests: breathe there, quickly and quietly. In a group, keep chanting through your own breath so the sound never stops; stagger breaths with your neighbours.</p></section>
     <section><h2>Two readings</h2><p><b>音読み</b> above each character is how the text is chanted. <b>訓読み</b> below is the yomikudashi, the same line read as classical Japanese, which is how you learn what it says. Hover any word with Yomitan for its own on and kun readings.</p></section>
+    <section><h2>Understand it</h2><p>Tap <b>EN</b> on a line for a plain English translation, or <b>English, all lines</b> to show every one. Tap <b>訓▶</b> to hear the 訓読み spoken as ordinary Japanese, so you learn what you chant. Translations here are plain renderings written for this trainer; mantras stay untranslated in the chant.</p></section>
     <section><h2>Practice order</h2><ol><li>Listen to a line with the text.</li><li>Shadow: chant with the voice.</li><li>Shadow mode: the voice, then a silent turn for you.</li><li>Recall: text hidden, the beat shows each character as you reach it.</li></ol></section>
     <section><h2>Posture and pace</h2><p>Sit upright, hands together or the book held at chest height. Common pace is 60–100 beats a minute; start slow. Traditions differ in small readings and tempo: follow your temple's text where it differs from this one.</p></section>
   </div>
@@ -103,8 +107,10 @@ function render() {
     const chant = units(line).map((ph) => '<span class="ph">' + ph.map((u) =>
       `<ruby class="c"><span class="k">${esc(u.ch)}</span><rt>${esc(u.on)}</rt></ruby>`).join('') + '</span>').join('');
     return `<div class="line" id="l${i}"><div class="ctl"><button data-play="${i}" aria-label="Chant line ${i + 1}">▶</button>` +
-      `<button data-loop="${i}" aria-label="Loop line ${i + 1}">↻</button></div><div><div class="chant">${chant}</div>` +
-      `<div class="kun">${esc(line.kun)}</div><div class="kk">${esc(line.kunKana)}</div></div></div>`;
+      `<button data-loop="${i}" aria-label="Loop line ${i + 1}">↻</button>` +
+      `<button data-kun="${i}" aria-label="Speak the kun reading of line ${i + 1}" title="Speak the 訓読み as natural Japanese">訓▶</button>` +
+      `<button data-en="${i}" aria-label="Show English for line ${i + 1}" aria-pressed="false">EN</button></div><div><div class="chant">${chant}</div>` +
+      `<div class="kun">${esc(line.kun)}</div><div class="kk">${esc(line.kunKana)}</div><div class="en" lang="en">${esc(line.en || '')}</div></div></div>`;
   }).join('');
   const done = store.get('done:' + sutra.id, {});
   sutra.lines.forEach((_, i) => { if (done[i]) $('l' + i).title = `Chanted ${done[i]} times`; });
@@ -156,6 +162,15 @@ async function playLine(i, token) {
   if (pressed('t-shadow') && token === run) { $('status').textContent = 'your turn'; await sleep((t - t0) * 1000); $('status').textContent = voiceOk ? 'voice ready' : 'beat only'; }
 }
 
+// Spoken comprehension: the yomikudashi as natural Japanese (word voice, normal intonation), not the chant.
+async function speakKun(i) {
+  run++; const line = sutra.lines[i], a = audioCtx(); await a.resume();
+  const q = new URLSearchParams({ term: line.kun.replace(/（.*?）/g, ''), reading: line.kunKana, pitch: '' }); if (apiKey) q.set('apiKey', apiKey);
+  try { const r = await fetch('/audio/tts?' + q); if (!r.ok) throw new Error(await r.text());
+    const s = a.createBufferSource(); s.buffer = await a.decodeAudioData(await r.arrayBuffer()); s.connect(a.destination); s.start(); }
+  catch (e) { $('status').textContent = 'kun voice failed: ' + String(e.message || e).slice(0, 60); }
+}
+
 async function playFrom(i, loop) {
   const token = ++run;
   do { for (let j = i; j < (loop ? i + 1 : sutra.lines.length); j++) { await playLine(j, token); if (token !== run) return; } } while (loop && token === run);
@@ -177,13 +192,15 @@ async function start() {
   $('pick').innerHTML = data.sutras.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${esc(s.name)}</option>`).join('');
   $('pick').onchange = (e) => pick(e.target.value);
   toggle('t-moku', null, true); toggle('t-voice', null, true); toggle('t-shadow', null, false);
-  toggle('t-on', 'hide-on', true); toggle('t-kun', 'hide-kun', true); toggle('t-kk', 'hide-kk', false); toggle('t-recall', 'recall', false);
+  toggle('t-on', 'hide-on', true); toggle('t-kun', 'hide-kun', true); toggle('t-kk', 'hide-kk', false); toggle('t-recall', 'recall', false); toggle('t-en', 'all-en', false);
   $('bpm').value = store.get('bpm', 80); $('bpmv').textContent = $('bpm').value;
   $('bpm').oninput = (e) => { $('bpmv').textContent = e.target.value; store.set('bpm', Number(e.target.value)); };
   $('all').onclick = () => playFrom(0, false);
   $('stop').onclick = () => { run++; document.querySelectorAll('.c.on').forEach((c) => c.classList.remove('on')); };
   $('lines').onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.play) playFrom(Number(b.dataset.play), false); if (b.dataset.loop) playFrom(Number(b.dataset.loop), true); };
+    if (b.dataset.play) playFrom(Number(b.dataset.play), false); if (b.dataset.loop) playFrom(Number(b.dataset.loop), true);
+    if (b.dataset.kun) speakKun(Number(b.dataset.kun));
+    if (b.dataset.en) { const el = $('l' + b.dataset.en), on = !el.classList.contains('show-en'); el.classList.toggle('show-en', on); b.setAttribute('aria-pressed', String(on)); } };
   pick(store.get('sutra', 'heart'));
   checkVoice();
 }
