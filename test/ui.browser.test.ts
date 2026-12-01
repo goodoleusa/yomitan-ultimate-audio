@@ -183,3 +183,45 @@ test('meditate: tapping a character opens its readings, and Escape then leaves',
         await ctx.close();
     } finally { await b.close(); }
 });
+
+test('Sanskrit: a collapsed passage block under the Heart Sutra, and the reading practice ladder, tap-to-reveal tracking and conjunct breakdown', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const { page, ctx, outside } = await open(b);
+        assert.equal(await page.$eval('[id="heart.s3-sa"]', (e: any) => e.open), false, 'collapsed by default');
+        await page.click('[id="heart.s3-sa"] summary');
+        const t = await page.textContent('[id="heart.s3-sa"]');
+        assert.match(t, /gate, gate, pāragate, pārasaṁgate, Bodhi, svāhā!/); assert.match(t, /गते गते पारगते पारसंगते बोधि स्वाहा/); assert.match(t, /ancient-buddhist-texts\.net/);
+        await page.goto(PAGE + '#sa.adya-1'); await page.reload();
+        assert.equal(await page.$eval('#sanskrit', (e: any) => e.open), true);
+        assert.equal(await page.$eval('#sa-pick', (e: any) => e.value), 'adya-1');
+        assert.equal(await page.isVisible('.sa-board .sa-a:first-child .sa-r'), true, 'ladder 1: roman letters shown beside the Devanagari');
+        await page.click('#sa-ladder button[data-l="3"]');
+        assert.equal(await page.isVisible('.sa-board .sa-a:first-child .sa-r'), false, 'ladder 3: Devanagari only');
+        const conj = page.locator('.sa-a[data-dev="क्ष्या"]'); await conj.click();
+        assert.match(await page.textContent('#sa-bd'), /क्ष्या = k \+ ṣ \+ yā/);
+        assert.equal(await conj.locator('.sa-r').isVisible(), true, 'a tap reveals the roman letters');
+        await conj.click();
+        const rev = await page.evaluate(() => JSON.parse(localStorage.getItem('sa')!).rev);
+        assert.equal(rev['क्ष्या'], 2, 'each reveal is counted');
+        assert.match(await page.textContent('#sa-weak'), /क्ष्या/);
+        assert.equal(await conj.evaluate((e: any) => e.classList.contains('weak')), true, 'a twice-revealed akṣara is marked');
+        await page.reload();
+        assert.equal(await page.$eval('#sa-board', (e: any) => e.classList.contains('l3')), true, 'the ladder step persists');
+        await page.click('#sa-step'); await page.click('#sa-step');
+        assert.equal(await page.$$eval('.sa-a.cur', (e: any[]) => e.length), 1, 'one akṣara is highlighted at a time');
+        await page.click('#sa-drillbtn'); await page.waitForSelector('.sa-big');
+        await page.click('#sa-show'); assert.equal(await page.isVisible('#sa-ans'), true);
+        assert.deepEqual(outside, []);
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
+test('Sanskrit stays out of the meditate space', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const { page, ctx } = await open(b, '#zen.heart.p3'); await page.waitForSelector('#zen:not([hidden])');
+        assert.equal(await page.evaluate(() => document.querySelector('#zen')!.querySelectorAll('.sa-a, #sanskrit, [lang="sa"]').length), 0);
+        await ctx.close();
+    } finally { await b.close(); }
+});
