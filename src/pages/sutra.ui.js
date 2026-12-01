@@ -9,6 +9,8 @@
   const UI = (window.SutraUI = {});
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const SA_HASH = /^#(sanskrit|sa\.([a-z0-9-]+(?:\.v(?:\d+|iti))?))$/;   // #sa.adya (a full text), #sa.kali.v12 (its verse on the practice board)
+  const lic = (s) => (s.license ? '、' + (s.licenseUrl ? `<a href="${esc(s.licenseUrl)}" rel="noopener">${esc(s.license)}</a>` : esc(s.license)) : '');   // a source's licence, linked
   const HASH = /^#(?:([a-z0-9-]+)\.)?(?:p(\d+)(?:\.c(\d+))?|s(\d+)(?:-([a-z]+))?)$/;
   let ctx = null, sutra = null, curP = 0, quiet = false, first = true, after = null, zenOn = false;
 
@@ -70,7 +72,7 @@
     for (const [id, s2] of Object.entries(ctx.sa.sources)) add('sa', { ...s2, id });
     const name = (k) => (k === 'sa' ? '梵語 · Sanskrit (secondary)' : k === 'ref' ? '関連資料 · Related reading' : c.schools.find((s) => s.id === k).ja + ' ' + c.schools.find((s) => s.id === k).en);
     const order = [...c.schools.map((s) => s.id), 'ref', 'sa'].filter((k) => by[k]);
-    const item = (s) => `<li>${esc(s.author)}「${esc(s.title)}」${esc(s.site)}${s.year ? '、' + esc(s.year) : ''}${s.url ? `。<a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>（閲覧 ${esc(s.accessed)}）` : '。'}${s.note ? ` <small>${esc(s.note)}</small>` : ''}</li>`;
+    const item = (s) => `<li>${esc(s.author)}「${esc(s.title)}」${esc(s.site)}${s.year ? '、' + esc(s.year) : ''}${s.url ? `。<a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>（閲覧 ${esc(s.accessed)}）` : '。'}${s.license ? ` <small>ライセンス · licence: ${lic(s).slice(1)}</small>` : ''}${s.note ? ` <small>${esc(s.note)}</small>` : ''}</li>`;
     const k = ctx.kanji.credit;
     return `<section id="bibliography" class="biblio"><h2>出典・参考文献 <small>Sources</small></h2>` + order.map((key) => `<h3>${esc(name(key))}</h3><ul>${by[key].map(item).join('')}</ul>`).join('') +
       `<h3>辞書 · Dictionary</h3><ul><li><a href="${esc(k.url)}" rel="noopener">${esc(k.name)}</a>, ${esc(k.holder)}, <a href="${esc(k.licenseUrl)}" rel="noopener">${esc(k.license)}</a>。${esc(k.note)}</li></ul>` +
@@ -92,7 +94,7 @@
     let h = decodeURIComponent(location.hash || ''), z = false;
     if (/^#zen(\.|$)/.test(h)) { z = true; h = h.replace(/^#zen\.?/, '#'); if (h === '#') h = '#p' + curP; }
     setZen(z);
-    const sm = /^#(sanskrit|sa\.([a-z0-9-]+))$/.exec(h); if (sm) { closePop(); saOpen(sm[2]); ctx.store.set('pos', location.hash); return; }
+    const sm = SA_HASH.exec(h); if (sm) { closePop(); saOpen(sm[2]); ctx.store.set('pos', location.hash); return; }
     const m = HASH.exec(h);
     if (!m) { closePop(); return; }
     const sid = m[1] || sutra.id;
@@ -222,9 +224,14 @@
   let saCur = -1, saTimer = 0, saEntry = null, saHover = {};
   const saState = () => { const v = ctx.store.get('sa', {}); return { ladder: [1, 2, 3].includes(v.ladder) ? v.ladder : 1, rev: v.rev && typeof v.rev === 'object' ? v.rev : {} }; };
   const saSave = (v) => ctx.store.set('sa', v);
-  const saEntries = () => ctx.sa.entries;
+  const saTexts = () => ctx.sa.texts || [];
+  let saAllCache = null;
+  const saVerseEntry = (t, v) => ({ id: `${t.id}.v${v.n}`, title: `${t.title.split('（')[0]} ${v.n === 'iti' ? 'colophon' : v.n}`, dev: v.dev, iast: v.iast, source: t.source,
+    gloss: v.names ? `Names ${v.names[0][0]}–${v.names[v.names.length - 1][0]} of 1008.` : (t.id === 'adya' ? 'Ādyā Stotram, verse ' + v.n + '.' : ''), names: v.names ? v.names.map(([n, nm]) => [SA().toDev(nm), `${n}. ${nm}`]) : null, text: t.id });
+  const saEntries = () => saAllCache || (saAllCache = ctx.sa.entries.concat(saTexts().flatMap((t) => t.verses.map((v) => saVerseEntry(t, v)))));
   const saSrc = (id) => ctx.sa.sources[id];
-  const saCite = (id) => { const s = saSrc(id); return `<cite>— <a href="${esc(s.url)}" rel="noopener">${esc(s.site)}「${esc(s.title)}」</a>、${esc(s.author)}${s.year ? '、' + esc(s.year) : ''}、閲覧 ${esc(s.accessed)}</cite>${s.note ? `<p class="fine">${esc(s.note)}</p>` : ''}`; };
+  const saCite = (id) => { const s = saSrc(id), what = s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.site)}「${esc(s.title)}」</a>` : `${esc(s.site)}「${esc(s.title)}」`;
+    return `<cite>— ${what}、${esc(s.author)}${s.year ? '、' + esc(s.year) : ''}${lic(s)}、閲覧 ${esc(s.accessed)}</cite>${s.note ? `<p class="fine">${esc(s.note)}</p>` : ''}`; };
   const saQuote = (e) => `<blockquote lang="sa" class="saq">${esc(e.quote)}</blockquote><p class="sa-line"><span lang="sa" class="sa-dev">${esc(e.dev)}</span><br><i>${esc(e.iast)}</i></p><p>${esc(e.gloss)}</p>${saCite(e.source)}`;
 
   function saPassageBlock(sid, n) {
@@ -241,10 +248,10 @@
     $('sa-board').className = 'sa-board l' + st.ladder;
     $('sa-board').innerHTML = SA().words(e.dev).map((w) => '<span class="sa-w">' + SA().wordAksaras(w).map((a) => {
       const i = n++, bd = SA().breakdown(a.dev), weak = (st.rev[a.dev] || 0) >= 2;
-      return `<button class="sa-a${weak ? ' weak' : ''}" data-i="${i}" data-dev="${esc(a.dev)}" aria-label="${esc(a.dev)}"><span class="sa-d" lang="sa">${esc(a.dev)}</span><span class="sa-r">${esc(a.iast)}</span>${bd ? '<span class="sa-c" aria-hidden="true">+</span>' : ''}</button>`;
+      return `<button class="sa-a${weak ? ' weak' : ''}" data-i="${i}" data-dev="${esc(a.dev)}" aria-label="${esc(a.dev)}"><span class="sa-d" lang="sa">${esc(a.dev)}</span><span class="sa-r">${SA().phonemes(a.dev).map((p, k) => `<span class="ph" data-k="${k}">${esc(p.iast)}</span>`).join('')}</span>${bd ? '<span class="sa-c" aria-hidden="true">+</span>' : ''}</button>`;
     }).join('') + '</span>').join(' ');
     $('sa-meta').innerHTML = `<p>${esc(e.gloss)}</p>` + (e.names ? `<ul class="sa-names">${e.names.map(([d, g]) => `<li><span lang="sa">${esc(d)}</span> ${esc(g)}</li>`).join('')}</ul>` : '') + saCite(e.source);
-    $('sa-pick').value = e.id; saCur = -1; $('sa-bd').textContent = '';
+    $('sa-pick').value = e.id; saCur = -1; saPh = -1; $('sa-bd').textContent = '';
     document.querySelectorAll('#sa-ladder button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.l === st.ladder)));
     saWeak();
     return ak;
@@ -263,17 +270,23 @@
     document.querySelectorAll('#sa-board .sa-a').forEach((b) => b.classList.toggle('weak', (st.rev[b.dataset.dev] || 0) >= 2));
   }
 
+  let saPh = -1;                                                         // the phoneme inside the current akṣara
   function saStep() {
     const bs = [...document.querySelectorAll('#sa-board .sa-a')]; if (!bs.length) return false;
-    bs.forEach((b) => b.classList.remove('cur')); saCur = (saCur + 1) % bs.length; bs[saCur].classList.add('cur');
-    const dev = bs[saCur].dataset.dev, bd = SA().breakdown(dev);
-    $('sa-bd').innerHTML = saState().ladder === 1 ? `<b lang="sa">${esc(dev)}</b> = ${esc(bs[saCur].querySelector('.sa-r').textContent)}${bd ? ` (${esc(bd.text)})` : ''}` : `<b lang="sa">${esc(dev)}</b>`;
-    return saCur < bs.length - 1;
+    const nOf = (b) => b.querySelectorAll('.ph').length || 1;
+    if (saCur < 0 || saPh + 1 >= nOf(bs[saCur])) { saCur = (saCur + 1) % bs.length; saPh = 0; } else saPh++;
+    bs.forEach((b) => b.classList.remove('cur')); document.querySelectorAll('#sa-board .ph.on').forEach((p) => p.classList.remove('on'));
+    const b = bs[saCur], dev = b.dataset.dev, ph = SA().phonemes(dev), p = ph[saPh] || { iast: '', dev: '' };
+    b.classList.add('cur'); const el = b.querySelector(`.ph[data-k="${saPh}"]`); if (el) el.classList.add('on');
+    const seq = ph.map((q, k) => (k === saPh ? `<mark>${esc(q.iast)}</mark>` : esc(q.iast))).join(' · ');
+    $('sa-bd').innerHTML = saState().ladder === 1 ? `<b lang="sa">${esc(dev)}</b> = ${seq} <span class="sa-split">— <span lang="sa">${esc(p.dev)}</span> ${esc(p.iast)}</span>`
+      : `<b lang="sa">${esc(dev)}</b> <span class="sa-split">${ph.map((q, k) => (k === saPh ? '●' : '○')).join('')} <span lang="sa">${esc(p.dev)}</span></span>`;
+    return saCur < bs.length - 1 || saPh + 1 < ph.length;
   }
   function saPlay() {
     if (saTimer) { clearInterval(saTimer); saTimer = 0; $('sa-play').textContent = '▶ 再生 play'; return; }
     $('sa-play').textContent = '❚❚ 止める pause';
-    saTimer = setInterval(() => { if (!saStep()) { clearInterval(saTimer); saTimer = 0; $('sa-play').textContent = '▶ 再生 play'; } }, 750);
+    saTimer = setInterval(() => { if (!saStep()) { clearInterval(saTimer); saTimer = 0; $('sa-play').textContent = '▶ 再生 play'; } }, 420);
   }
 
   function saDrill() {
@@ -285,16 +298,27 @@
       `<button id="sa-show" data-d="${esc(d)}">見せる · show</button> <button id="sa-knew" data-d="${esc(d)}">わかった · I knew it</button> <button id="sa-next">次 · next</button>`;
   }
 
+  function saTextsHtml() {
+    const verse = (t, v) => `<div class="sa-v" id="sa.${esc(t.id)}.v${esc(v.n)}"><p class="sa-line"><span class="sa-n">${esc(v.n === 'iti' ? '—' : v.n)}</span> <span lang="sa" class="sa-dev">${esc(v.dev)}</span><br><i>${esc(v.iast)}</i></p>` +
+      (v.names ? `<p class="sa-nl">${v.names.map(([n, nm]) => `<span><small>${n}</small> ${esc(nm)}</span>`).join(' ')}</p>` : '') +
+      (v.agree && v.agree !== 'same' ? `<p class="fine sa-ws">${v.agree === 'pdf-only' ? 'Wikisource: この節なし · not in Wikisource' : `Wikisource ${esc(v.ws)} (${v.agree === 'variant' ? '表記の違い · spelling variant' : '異本 · another recension'}): <span lang="sa">${esc(v.wsDev)}</span>`}</p>` : '') +
+      (v.note ? `<p class="fine">${esc(v.note)}</p>` : '') + `<p class="fine"><a href="#sa.${esc(t.id)}.v${esc(v.n)}" data-go="#sa.${esc(t.id)}.v${esc(v.n)}">読み方を練習 · practise this verse</a></p></div>`;
+    return saTexts().map((t) => `<details class="sa-text" id="sa.${esc(t.id)}"><summary>全文 <span class="en-n">${esc(t.title)}</span></summary><p class="fine">${esc(t.note)}</p>${saCite(t.source)}${(t.cross || []).map(saCite).join('')}` +
+      t.verses.map((v) => verse(t, v)).join('') +
+      ((t.wsOnly || []).length ? `<h4>Wikisource のみの節 · verses only in Wikisource</h4>` + t.wsOnly.map((v) => `<p class="sa-line"><span class="sa-n">${esc(v.n)}</span> <span lang="sa" class="sa-dev">${esc(v.dev)}</span><br><i>${esc(v.iast)}</i></p>`).join('') + saCite('ws-kali') : '') + `</details>`).join('');
+  }
+
   function saSection() {
     const e0 = saEntries()[0];
     return `<details id="sanskrit" class="sa"><summary>梵語 <span class="en-n">Sanskrit: reading practice</span> <span class="tag">secondary</span></summary><div class="sa-body">` +
       '<p class="fine">日本語が主です。ここは梵語の読み方の練習です。ローマ字を少しずつ隠して、デーヴァナーガリーだけで読めるようにします。</p>' +
       '<div id="sa-ladder" role="group" aria-label="Support ladder"><button data-l="1">1 ローマ字つき · full IAST</button><button data-l="2">2 触れると表示 · hover/tap</button><button data-l="3">3 文字だけ · Devanagari only</button></div>' +
-      `<label>テキスト · text <select id="sa-pick" aria-label="Sanskrit text">${saEntries().map((e) => `<option value="${esc(e.id)}">${esc(e.title)}${e.comparison ? ' (comparison)' : ''}</option>`).join('')}</select></label>` +
+      `<label>テキスト · text <select id="sa-pick" aria-label="Sanskrit text">${saEntries().filter((e) => !e.text).map((e) => `<option value="${esc(e.id)}">${esc(e.title)}${e.comparison ? ' (comparison)' : ''}</option>`).join('')}` +
+      saTexts().map((t) => `<optgroup label="${esc(t.title)}">${saEntries().filter((e) => e.text === t.id).map((e) => `<option value="${esc(e.id)}">${esc(e.title)}</option>`).join('')}</optgroup>`).join('') + `</select></label>` +
       '<div id="sa-board" class="sa-board" aria-label="Akṣaras"></div><p id="sa-bd" class="sa-bd" aria-live="polite"></p>' +
-      '<div class="sa-ctl"><button id="sa-step">次の音へ · step ›</button><button id="sa-play">▶ 再生 play</button></div><div id="sa-meta"></div>' +
+      '<div class="sa-ctl"><button id="sa-step">次の音へ · step ›</button><button id="sa-play">▶ 再生 play</button></div><p class="fine">一音ずつ進みます（子音・母音・ṃ/ḥ）。 · Steps one phoneme at a time: each consonant, the vowel, then ṃ or ḥ.</p><div id="sa-meta"></div>' +
       '<div id="sa-weak" class="sa-weak"></div><div class="sa-ctl"><button id="sa-drillbtn">苦手な音を練習 · practise weak akṣaras</button></div><div id="sa-drill" class="sa-drill"></div>' +
-      `<p class="fine">${ctx.sa.notFound.map(esc).join('<br>')}</p></div></details>`;
+      saTextsHtml() + `<p class="fine">${ctx.sa.notFound.map(esc).join('<br>')}</p></div></details>`;
   }
 
   function saInit() {
@@ -319,7 +343,9 @@
     const d = $('sanskrit'); if (!d) return;
     quiet = true; d.open = true; quiet = false;
     if (id && saEntries().some((e) => e.id === id)) { saEntry = id; saBoard(); }
-    bring(d, true);
+    const t = id && $('sa.' + id.split('.')[0]);
+    if (t && t.classList.contains('sa-text') && saTexts().length) { quiet = true; t.open = true; quiet = false; }
+    bring(id && id.includes('.v') ? $('sa-board') : t && !saEntries().some((e) => e.id === id) ? t : d, true);
   }
   // ─── END CHUNK: sanskrit ────────────────────────────────────────────────────────────────────────────────────────
 
@@ -353,6 +379,6 @@
     document.addEventListener('pointerdown', (e) => { if (!$('pop').hidden && !e.target.closest('#pop') && !e.target.closest('.c') && !e.target.closest('.zc')) { closePop(); go(hashOf({ p: curP }), 'quiet'); } });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (closePop()) go(hashOf({ p: curP }), 'quiet'); else if (zenOn) go(`#${sutra.id}.p${curP}`); } });
     window.addEventListener('popstate', route);
-    if (!location.hash) { const last = ctx.store.get('pos', ''); if (HASH.test(last) || /^#(sanskrit|sa\.[a-z0-9-]+)$/.test(last)) history.replaceState(null, '', last); }
+    if (!location.hash) { const last = ctx.store.get('pos', ''); if (HASH.test(last) || SA_HASH.test(last)) history.replaceState(null, '', last); }
   };
 })();

@@ -42,3 +42,25 @@ test('conjunct breakdown: क्ष = k + ṣa; क्ष्या = k + ṣ + y
     assert.equal(sa.breakdown('स्वा').text, 'स्वा = s + vā');
     assert.equal(sa.breakdown('का'), null);
 });
+
+test('phonemes: an akṣara steps one sound at a time, consonants dead, the vowel as its own letter, then ṃ or ḥ', () => {
+    const ph = (d: string) => sa.phonemes(d).map((p: any) => p.iast + '=' + p.dev).join(' ');
+    assert.equal(ph('क्ष्या'), 'k=क् ṣ=ष् y=य् ā=आ');
+    assert.equal(ph('का'), 'k=क् ā=आ');
+    assert.equal(ph('त'), 't=त् a=अ');
+    assert.equal(ph('दुः'), 'd=द् u=उ ḥ=ः');
+    assert.equal(ph('सं'), 's=स् a=अ ṃ=ं');
+    assert.equal(ph('द्'), 'd=द्');
+    assert.equal(ph('आ'), 'ā=आ');
+    assert.equal(ph('ॐ'), 'o=ओ ṃ=ं');
+    assert.equal(ph('ह्रीं'), 'h=ह् r=र् ī=ई ṃ=ं');
+    assert.equal(ph('कै'), 'k=क् ai=ऐ');
+});
+
+test('phonemes rebuild every akṣara of every shipped line: joined, they equal its IAST', () => {
+    const d = JSON.parse(createRequire(import.meta.url)('node:fs').readFileSync(new URL('../src/pages/sanskrit.json', import.meta.url), 'utf8'));
+    const lines = [...d.entries.map((e: any) => e.dev), ...d.texts.flatMap((t: any) => t.verses.map((v: any) => v.dev))];
+    let n = 0;
+    for (const l of lines) for (const a of sa.aksaras(l)) { assert.equal(sa.phonemes(a.dev).map((p: any) => p.iast).join(''), a.iast, a.dev); n++; }
+    assert.ok(n > 5000, `${n} akṣaras checked`);
+});

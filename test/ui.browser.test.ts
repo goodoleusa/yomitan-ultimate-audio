@@ -187,12 +187,13 @@ test('meditate: tapping a character opens its readings, and Escape then leaves',
 test('Sanskrit: a collapsed passage block under the Heart Sutra, and the reading practice ladder, tap-to-reveal tracking and conjunct breakdown', T, async () => {
     const b = await pw.chromium.launch();
     try {
-        const { page, ctx, outside } = await open(b);
+        let { page, ctx, outside } = await open(b);
         assert.equal(await page.$eval('[id="heart.s3-sa"]', (e: any) => e.open), false, 'collapsed by default');
         await page.click('[id="heart.s3-sa"] summary');
         const t = await page.textContent('[id="heart.s3-sa"]');
         assert.match(t, /gate, gate, pāragate, pārasaṁgate, Bodhi, svāhā!/); assert.match(t, /गते गते पारगते पारसंगते बोधि स्वाहा/); assert.match(t, /ancient-buddhist-texts\.net/);
-        await page.goto(PAGE + '#sa.adya-1'); await page.reload();
+        await ctx.close();
+        ({ page, ctx } = await open(b, '#sa.adya-1'));   // a fresh page on the anchor: a hash goto + reload raced the init under a loaded machine
         assert.equal(await page.$eval('#sanskrit', (e: any) => e.open), true);
         assert.equal(await page.$eval('#sa-pick', (e: any) => e.value), 'adya-1');
         assert.equal(await page.isVisible('.sa-board .sa-a:first-child .sa-r'), true, 'ladder 1: roman letters shown beside the Devanagari');
@@ -212,6 +213,32 @@ test('Sanskrit: a collapsed passage block under the Heart Sutra, and the reading
         assert.equal(await page.$$eval('.sa-a.cur', (e: any[]) => e.length), 1, 'one akṣara is highlighted at a time');
         await page.click('#sa-drillbtn'); await page.waitForSelector('.sa-big');
         await page.click('#sa-show'); assert.equal(await page.isVisible('#sa-ans'), true);
+        assert.deepEqual(outside, []);
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
+test('Sanskrit: the step highlights one phoneme at a time inside an akṣara; full texts open by anchor and a verse goes to the board', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const { page, ctx, outside } = await open(b, '#sa.adya-1');
+        await page.waitForSelector('#sa-board .sa-a');
+        const seen: string[] = [];
+        for (let i = 0; i < 4; i++) { await page.click('#sa-step'); seen.push(await page.$eval('#sa-board .ph.on', (e: any) => e.textContent)); }
+        assert.deepEqual(seen, ['ś', 'ṛ', 'ṇ', 'u'], 'śṛ then ṇu, one sound per step');
+        assert.equal(await page.$$eval('.sa-a.cur', (e: any[]) => e.length), 1);
+        assert.match(await page.textContent('#sa-bd'), /ण.*u|u.*उ/);
+        await page.goto(PAGE + '#sa.kali'); await page.reload(); await page.waitForSelector('#sa-board .sa-a');
+        assert.equal(await page.$eval('[id="sa.kali"]', (e: any) => e.open), true, 'the full text opens from its anchor');
+        const k = await page.textContent('[id="sa.kali"]');
+        assert.match(k, /Mahākālī/); assert.match(k, /1008/); assert.match(k, /Wikisource/); assert.doesNotMatch(k, /She Who/);
+        await page.click('[id="sa.kali.v1"] a[data-go]');
+        await page.waitForFunction(() => location.hash === '#sa.kali.v1');
+        assert.equal(await page.$eval('#sa-pick', (e: any) => e.value), 'kali.v1');
+        assert.match(await page.textContent('#sa-meta'), /6\. Mahākālī/);
+        await page.goto(PAGE + '#sa.adya'); await page.reload(); await page.waitForSelector('#sa-board .sa-a');
+        const a = await page.textContent('[id="sa.adya"]');
+        assert.match(a, /इति ब्रह्मयामले ब्रह्मनारदसंवादे/); assert.match(a, /CC BY-SA|sa\.wikisource\.org/);
         assert.deepEqual(outside, []);
         await ctx.close();
     } finally { await b.close(); }

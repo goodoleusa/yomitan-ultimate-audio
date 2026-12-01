@@ -1,9 +1,10 @@
 {
- "_doc": "Light Sanskrit layer, secondary to the Japanese. Each quote is verbatim from its source (checked against the fetched page on the accessed date); the reading text (dev/iast) is derived from the quote by sa.js, and a test re-derives it. Sources that are volunteer-encoded files are quoted briefly, never in full.",
+ "_doc": "Light Sanskrit layer, secondary to the Japanese. Each quote is verbatim from its source (checked against the fetched page on the accessed date); the reading text (dev/iast) is derived from the quote by sa.js, and a test re-derives it. Sources that are volunteer-encoded files are quoted briefly, never in full. Full texts (texts[]) are whole stotras: each verse's reading text is verbatim from the named source (Devanagari) or the operator's PDF (IAST), the other script derived by sa.js; a test re-derives both and checks the 1008 names are numbered once each.",
  "notFound": [
-  "Mahākālī sahasranāma / aṣṭottaraśatanāma: no open text located and verified yet (the Kālīśatanāma above is the nearest verified list of Kālī's names)",
-  "Hymns to Avalokiteśvara or Tārā: no open, verifiable text located yet",
-  "Full Ādyā Stotram: the source file forbids reposting without permission; only short extracts are used"
+  "Ādyā Stotram: not in the operator's PDFs; the full text is from Sanskrit Wikisource. sanskritdocuments.org refused this fetcher (HTTP 403), so the second check is the short extract already quoted from it.",
+  "Kālī Sahasranāma: the PDF's English meanings have no licence statement and are left out; Wikisource verses 131, 132, 133, 137, 138, 139, 158, 159, 160, 180 have no counterpart in the PDF's recension (shown separately), and PDF verses 110–111 have none in Wikisource.",
+  "Mahākālī aṣṭottaraśatanāma (108 names) as a separate hymn: no open text located and verified yet; the 1008 names above include Mahākālī (no. 6).",
+  "Hymns to Avalokiteśvara or Tārā: no open, verifiable text located yet"
  ],
  "sources": {
   "ananda-hrdaya": {
@@ -35,6 +36,66 @@
    "url": "https://sanskritdocuments.org/doc_devii/kAlIshatanAmastotram.html",
    "accessed": "2026-12-01",
    "note": "ボランティア入力のファイルのため、名称の抜粋のみ。全文はリンク先"
+  },
+  "ws-adya": {
+   "school": "sa",
+   "author": "Wikisource contributors（入力）",
+   "title": "आद्यास्तोत्रम्（Ādyā Stotram, revision 91601）",
+   "site": "Sanskrit Wikisource",
+   "year": "2016",
+   "url": "https://sa.wikisource.org/wiki/%E0%A4%86%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8B%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8D?oldid=91601",
+   "accessed": "2026-12-01",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "本文は公有の古典。全文を掲載（Wikisource の表記のまま）"
+  },
+  "ws-kali": {
+   "school": "sa",
+   "author": "Wikisource contributors（入力）",
+   "title": "कालीसहस्रनामस्तोत्रम्（Kālikākulasarvasva, Hara–Paraśurāma dialogue）",
+   "site": "Sanskrit Wikisource",
+   "year": "",
+   "url": "https://sa.wikisource.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%B8%E0%A4%B9%E0%A4%B8%E0%A5%8D%E0%A4%B0%E0%A4%A8%E0%A4%BE%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8B%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8D",
+   "accessed": "2026-12-01",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "照合用。異なる節はこの版の本文を併記"
+  },
+  "op-kali-pdf": {
+   "school": "sa",
+   "author": "不明（PDF に発行者・ライセンスの記載なし）",
+   "title": "Śrī Kālī Sahasranāma Stotram（IAST、名ごとの英訳つき）",
+   "site": "利用者提供の PDF（Sri-Kali-Sahasranama-Stotram_1.pdf、60頁）",
+   "year": "",
+   "url": "",
+   "held": "operator upload",
+   "accessed": "2026-12-01",
+   "license": "梵語本文は公有の古典。英訳はライセンス不明のため不掲載",
+   "note": "読誦本文として使用（ḍ は Wikisource で補正）"
+  },
+  "gretil-markp": {
+   "school": "sa",
+   "author": "Sansknet Project（入力）",
+   "title": "Mārkaṇḍeyapurāṇa 1–93（Devīmāhātmya = 81–93）",
+   "site": "GRETIL, Göttingen",
+   "year": "",
+   "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_mArkaNDeyapurANa1-93.txt",
+   "accessed": "2026-12-01",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "note": "一節のみ引用"
+  },
+  "op-dm-pdf": {
+   "school": "sa",
+   "author": "DeviMahatmya.com",
+   "title": "Devi Mahatmya（IAST と英訳）",
+   "site": "利用者提供の PDF（DEVI-MAHATMYA-FULL_1.pdf、118頁）",
+   "year": "",
+   "url": "",
+   "held": "operator upload",
+   "accessed": "2026-12-01",
+   "license": "英訳はライセンス不明のため不掲載。梵語は GRETIL と照合",
+   "note": "照合用"
   }
  },
  "entries": [
@@ -182,6 +243,5743 @@
    ],
    "source": "sd-kali",
    "comparison": true
+  },
+  {
+   "id": "dm-adya",
+   "title": "Devīmāhātmya 4.7: “you are the primal one”",
+   "where": null,
+   "quote": "avyākṛtā hi paramā prakṛtistvamādyā",
+   "script": "iast",
+   "dev": "अव्याकृता हि परमा प्रकृतिस्त्वमाद्या",
+   "iast": "avyākṛtā hi paramā prakṛtistvamādyā",
+   "gloss": "You are the unmanifest, supreme, primal Nature (prakṛti): the same ādyā, “the first, the primal one”, that names the Ādyā Stotram.",
+   "source": "gretil-markp",
+   "comparison": true,
+   "cross": [
+    "op-dm-pdf"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "adya",
+   "title": "Ādyā Stotram（ब्रह्मयामले ब्रह्मनारदसंवादे）全文 · full text",
+   "lang": "sa",
+   "source": "ws-adya",
+   "cross": [
+    "sd-adya"
+   ],
+   "note": "Reading text: Sanskrit Wikisource, verbatim (Devanagari); IAST derived by sa.js. Not in the operator's uploaded PDFs. Cross-checked against the Sanskrit Documents file quoted above (opening and verse 1 agree). Kept as Wikisource prints it, including its spellings (e.g. अविका, दक्षसा).",
+   "verses": [
+    {
+     "n": 0,
+     "dev": "ॐ नम आद्यायै",
+     "iast": "oṃ nama ādyāyai"
+    },
+    {
+     "n": 1,
+     "dev": "शृणु वत्स प्रवक्ष्यामि आद्या स्तोत्रं महाफलम् यः पठेत् सततं भक्त्या स एव विष्णुवल्लभः",
+     "iast": "śṛṇu vatsa pravakṣyāmi ādyā stotraṃ mahāphalam yaḥ paṭhet satataṃ bhaktyā sa eva viṣṇuvallabhaḥ"
+    },
+    {
+     "n": 2,
+     "dev": "मृत्युर्व्याधिभयं तस्य नास्ति किञ्चित् कलौ युगे अपुत्रा लभते पुत्रं त्रिपक्षं श्रवणं यदि",
+     "iast": "mṛtyurvyādhibhayaṃ tasya nāsti kiñcit kalau yuge aputrā labhate putraṃ tripakṣaṃ śravaṇaṃ yadi"
+    },
+    {
+     "n": 3,
+     "dev": "द्वौ मासौ बन्धनान्मुक्ति विप्रवक्त्रात् श्रुतं यदि मृतवत्सा जीववत्सा षण्मासं श्रवणं यदि",
+     "iast": "dvau māsau bandhanānmukti vipravaktrāt śrutaṃ yadi mṛtavatsā jīvavatsā ṣaṇmāsaṃ śravaṇaṃ yadi"
+    },
+    {
+     "n": 4,
+     "dev": "नौकायां सङ्कटे युद्धे पठनाज्जयमाप्नुयात् लिखित्वा स्थापयेद्गेहे नाग्निचौरभयं क्वचित्",
+     "iast": "naukāyāṃ saṅkaṭe yuddhe paṭhanājjayamāpnuyāt likhitvā sthāpayedgehe nāgnicaurabhayaṃ kvacit"
+    },
+    {
+     "n": 5,
+     "dev": "राजस्थाने जयी नित्यं प्रसन्नाः सर्वदेवता ॐ ह्रीं ब्रह्माणी ब्रह्मलोके च वैकुण्ठे सर्वमङ्गला",
+     "iast": "rājasthāne jayī nityaṃ prasannāḥ sarvadevatā oṃ hrīṃ brahmāṇī brahmaloke ca vaikuṇṭhe sarvamaṅgalā"
+    },
+    {
+     "n": 6,
+     "dev": "इन्द्राणी अमरावत्यामविका वरुणालये यमालये कालरूपा कुबेरभवने शुभा",
+     "iast": "indrāṇī amarāvatyāmavikā varuṇālaye yamālaye kālarūpā kuberabhavane śubhā"
+    },
+    {
+     "n": 7,
+     "dev": "महानन्दाग्निकोने च वायव्यां मृगवाहिनी नैऋत्यां रक्तदन्ता च ऐशाण्यां शूलधारिणी",
+     "iast": "mahānandāgnikone ca vāyavyāṃ mṛgavāhinī naiṛtyāṃ raktadantā ca aiśāṇyāṃ śūladhāriṇī"
+    },
+    {
+     "n": 8,
+     "dev": "पाताले वैष्णवीरूपा सिंहले देवमोहिनी सुरसा च मणीद्विपे लङ्कायां भद्रकालिका",
+     "iast": "pātāle vaiṣṇavīrūpā siṃhale devamohinī surasā ca maṇīdvipe laṅkāyāṃ bhadrakālikā"
+    },
+    {
+     "n": 9,
+     "dev": "रामेश्वरी सेतुबन्धे विमला पुरुषोत्तमे विरजा औड्रदेशे च कामाक्ष्या नीलपर्वते",
+     "iast": "rāmeśvarī setubandhe vimalā puruṣottame virajā auḍradeśe ca kāmākṣyā nīlaparvate"
+    },
+    {
+     "n": 10,
+     "dev": "कालिका वङ्गदेशे च अयोध्यायां महेश्वरी वाराणस्यामन्नपूर्णा गयाक्षेत्रे गयेश्वरी",
+     "iast": "kālikā vaṅgadeśe ca ayodhyāyāṃ maheśvarī vārāṇasyāmannapūrṇā gayākṣetre gayeśvarī"
+    },
+    {
+     "n": 11,
+     "dev": "कुरुक्षेत्रे भद्रकाली व्रजे कात्यायनी परा द्वारकायां महामाया मथुरायां माहेश्वरी",
+     "iast": "kurukṣetre bhadrakālī vraje kātyāyanī parā dvārakāyāṃ mahāmāyā mathurāyāṃ māheśvarī"
+    },
+    {
+     "n": 12,
+     "dev": "क्षुधा त्वं सर्वभूतानां वेला त्वं सागरस्य च नवमी शुक्लपक्षस्य कृष्णसैकादशी परा",
+     "iast": "kṣudhā tvaṃ sarvabhūtānāṃ velā tvaṃ sāgarasya ca navamī śuklapakṣasya kṛṣṇasaikādaśī parā"
+    },
+    {
+     "n": 13,
+     "dev": "दक्षसा दुहिता देवी दक्षयज्ञ विनाशिनी रामस्य जानकी त्वं हि रावणध्वंसकारिणी",
+     "iast": "dakṣasā duhitā devī dakṣayajña vināśinī rāmasya jānakī tvaṃ hi rāvaṇadhvaṃsakāriṇī"
+    },
+    {
+     "n": 14,
+     "dev": "चण्डमुण्डवधे देवी रक्तबीजविनाशिनी निशुम्भशुम्भमथिनी मधुकैटभघातिनी",
+     "iast": "caṇḍamuṇḍavadhe devī raktabījavināśinī niśumbhaśumbhamathinī madhukaiṭabhaghātinī"
+    },
+    {
+     "n": 15,
+     "dev": "विष्णुभक्तिप्रदा दुर्गा सुखदा मोक्षदा सदा आद्यास्तवमिमं पुण्यं यः पठेत् सततं नरः",
+     "iast": "viṣṇubhaktipradā durgā sukhadā mokṣadā sadā ādyāstavamimaṃ puṇyaṃ yaḥ paṭhet satataṃ naraḥ"
+    },
+    {
+     "n": 16,
+     "dev": "सर्वज्वरभयं न स्यात् सर्वव्याधिविनाशनम् कोटितीर्थफलं तस्य लभते नात्र संशयः",
+     "iast": "sarvajvarabhayaṃ na syāt sarvavyādhivināśanam koṭitīrthaphalaṃ tasya labhate nātra saṃśayaḥ"
+    },
+    {
+     "n": 17,
+     "dev": "जया मे चाग्रतः पातु विजया पातु पृष्ठतः नारायणी शीर्षदेशे सर्वाङ्गे सिंहवाहिनी",
+     "iast": "jayā me cāgrataḥ pātu vijayā pātu pṛṣṭhataḥ nārāyaṇī śīrṣadeśe sarvāṅge siṃhavāhinī"
+    },
+    {
+     "n": 18,
+     "dev": "शिवदूती उग्रचण्डा प्रत्यङ्गे परमेश्वरी विशालाक्षी महामाया कौमारी सङ्खिनी शिवा",
+     "iast": "śivadūtī ugracaṇḍā pratyaṅge parameśvarī viśālākṣī mahāmāyā kaumārī saṅkhinī śivā"
+    },
+    {
+     "n": 19,
+     "dev": "चक्रिणी जयधात्री च रणमत्ता रणप्रिया दुर्गा जयन्ती काली च भद्रकाली महोदरी",
+     "iast": "cakriṇī jayadhātrī ca raṇamattā raṇapriyā durgā jayantī kālī ca bhadrakālī mahodarī"
+    },
+    {
+     "n": 20,
+     "dev": "नारसिंही च वाराही सिद्धिदात्री सुखप्रदा भयङ्करी महारौद्री महाभयविनाशिनी",
+     "note": "Wikisource numbers this verse 10 (a slip for 20)",
+     "iast": "nārasiṃhī ca vārāhī siddhidātrī sukhapradā bhayaṅkarī mahāraudrī mahābhayavināśinī"
+    },
+    {
+     "n": "iti",
+     "dev": "इति ब्रह्मयामले ब्रह्मनारदसंवादे आद्या स्तोत्रं समाप्तम्",
+     "iast": "iti brahmayāmale brahmanāradasaṃvāde ādyā stotraṃ samāptam"
+    }
+   ]
+  },
+  {
+   "id": "kali",
+   "title": "Śrī Kālī Sahasranāma（कालिकाकुलसर्वस्वे हरपरशुरामसंवादे）1008 names · 千の名",
+   "lang": "sa",
+   "source": "op-kali-pdf",
+   "cross": [
+    "ws-kali"
+   ],
+   "note": "Reading text: the operator's PDF (IAST), Devanagari derived by sa.js. The PDF has no ḍ (its font drops the dot): ḍ is restored wherever Wikisource has the same word with ḍ (34 words). Each verse is compared with Sanskrit Wikisource: same, variant (small spelling differences) or differs (another recension); the Wikisource line is shown beside it when they are not the same. The PDF's English meanings are left out (no licence statement).",
+   "verses": [
+    {
+     "n": 1,
+     "dev": "श्मशानकालिका काली भद्रकाली कपालिनी गुह्यकाली महाकाली कुरुकुल्लाविरोधिनी",
+     "iast": "śmaśānakālikā kālī bhadrakālī kapālinī guhyakālī mahākālī kurukullāvirodhinī",
+     "names": [
+      [
+       1,
+       "Śmaśānakālikā"
+      ],
+      [
+       2,
+       "Kālī"
+      ],
+      [
+       3,
+       "Bhadrakālī"
+      ],
+      [
+       4,
+       "Kapālinī"
+      ],
+      [
+       5,
+       "Guhyakālī"
+      ],
+      [
+       6,
+       "Mahākālī"
+      ],
+      [
+       7,
+       "Kurukullāvirodhinī"
+      ]
+     ],
+     "ws": 18,
+     "agree": "same"
+    },
+    {
+     "n": 2,
+     "dev": "कालिका कालरातिश्च महाकालनितम्बिनी कालभैरवभार्या च कुलवर्त्मप्रकाशिनी",
+     "iast": "kālikā kālarātiśca mahākālanitambinī kālabhairavabhāryā ca kulavartmaprakāśinī",
+     "names": [
+      [
+       8,
+       "Kālikā"
+      ],
+      [
+       9,
+       "Kālarātiśca"
+      ],
+      [
+       10,
+       "Mahākālanitambinī"
+      ],
+      [
+       11,
+       "Kālabhairavabhāryā Ca"
+      ],
+      [
+       12,
+       "Kulavartmaprakāśinī"
+      ]
+     ],
+     "ws": 19,
+     "agree": "variant",
+     "wsDev": "कालिका कालरात्रिश्च महाकालनितम्बिनी कालभैरवभार्या च कुलवर्त्मप्रकाशिनी"
+    },
+    {
+     "n": 3,
+     "dev": "कामदा कामिनी काम्या कमनीयस्वभाविनी कस्तूरीरसलिप्ताङ्गी कुञ्जरेश्वरगामिनी",
+     "iast": "kāmadā kāminī kāmyā kamanīyasvabhāvinī kastūrīrasaliptāṅgī kuñjareśvaragāminī",
+     "names": [
+      [
+       13,
+       "Kāmadā"
+      ],
+      [
+       14,
+       "Kāminī"
+      ],
+      [
+       15,
+       "Kāmyā"
+      ],
+      [
+       16,
+       "Kamanīyasvabhāvinī"
+      ],
+      [
+       17,
+       "Kastūrīrasaliptāṅgī"
+      ],
+      [
+       18,
+       "Kuñjareśvaragāminī"
+      ]
+     ],
+     "ws": 20,
+     "agree": "variant",
+     "wsDev": "कामदा कामिनी काम्या कामनीयस्वभाविनी कस्तूरीरसनीलाङ्गी कुञ्जरेश्वरगामिनी"
+    },
+    {
+     "n": 4,
+     "dev": "ककारवर्णसर्वाङ्गी कामिनी कामसुन्दरी कामार्ता कामरूपा च कामधेनुः कलावती",
+     "iast": "kakāravarṇasarvāṅgī kāminī kāmasundarī kāmārtā kāmarūpā ca kāmadhenuḥ kalāvatī",
+     "names": [
+      [
+       19,
+       "Kakāravarṇasarvāṅgī"
+      ],
+      [
+       20,
+       "Kāminī"
+      ],
+      [
+       21,
+       "Kāmasundarī"
+      ],
+      [
+       22,
+       "Kāmārtā"
+      ],
+      [
+       23,
+       "Kāmarūpā Ca"
+      ],
+      [
+       24,
+       "Kāmadhenuḥ"
+      ],
+      [
+       25,
+       "Kalāvatī"
+      ]
+     ],
+     "ws": 21,
+     "agree": "same"
+    },
+    {
+     "n": 5,
+     "dev": "कान्ता कामस्वरूपा च कामाख्या कुलपालिनी कुलीना कुलवत्यम्बा दुर्गा दुर्गार्तिनाशिनी",
+     "iast": "kāntā kāmasvarūpā ca kāmākhyā kulapālinī kulīnā kulavatyambā durgā durgārtināśinī",
+     "names": [
+      [
+       26,
+       "Kāntā"
+      ],
+      [
+       27,
+       "Kāmasvarūpā Ca"
+      ],
+      [
+       28,
+       "Kāmākhyā"
+      ],
+      [
+       29,
+       "Kulapālinī"
+      ],
+      [
+       30,
+       "Kulīnā"
+      ],
+      [
+       31,
+       "Kulavatyambā"
+      ],
+      [
+       32,
+       "Durgā"
+      ],
+      [
+       33,
+       "Durgārtināśinī"
+      ]
+     ],
+     "ws": 22,
+     "agree": "same"
+    },
+    {
+     "n": 6,
+     "dev": "कुमारी कुलजा कृष्णा कृष्णदेहा कृशोदारा कृशांगी कुलिशांगी च क्रींकारी कमल कला",
+     "iast": "kumārī kulajā kṛṣṇā kṛṣṇadehā kṛśodārā kṛśāṃgī kuliśāṃgī ca krīṃkārī kamala kalā",
+     "names": [
+      [
+       34,
+       "Kumārī"
+      ],
+      [
+       35,
+       "Kulajā"
+      ],
+      [
+       36,
+       "Kṛṣṇā"
+      ],
+      [
+       37,
+       "Kṛṣṇadehā"
+      ],
+      [
+       38,
+       "Kṛśodārā"
+      ],
+      [
+       39,
+       "Kṛśāṁgī"
+      ],
+      [
+       40,
+       "Kuliśāṁgī Ca"
+      ],
+      [
+       41,
+       "Krīṁkārī"
+      ],
+      [
+       42,
+       "Kamala"
+      ],
+      [
+       43,
+       "Kalā"
+      ]
+     ],
+     "ws": 23,
+     "agree": "variant",
+     "wsDev": "कौमारी कुलजा कृष्णा कृष्णदेहा कृशोदरी कृशाङ्गी कुलिशाङ्गी च क्रीङ्कारी कमला कला"
+    },
+    {
+     "n": 7,
+     "dev": "करालास्या कराली च कुलकान्ता पराजिता उग्रा उग्रप्रभा दीप्ता विप्रचित्ता महानना",
+     "iast": "karālāsyā karālī ca kulakāntā parājitā ugrā ugraprabhā dīptā vipracittā mahānanā",
+     "names": [
+      [
+       44,
+       "Karālāsyā"
+      ],
+      [
+       45,
+       "Karālī Ca"
+      ],
+      [
+       46,
+       "Kulakāntā-Parājitā"
+      ],
+      [
+       47,
+       "Ugrā"
+      ],
+      [
+       48,
+       "Ugraprabhā"
+      ],
+      [
+       49,
+       "Dīptā"
+      ],
+      [
+       50,
+       "Vipracittā"
+      ],
+      [
+       51,
+       "Mahānanā"
+      ]
+     ],
+     "ws": 24,
+     "agree": "variant",
+     "wsDev": "करालास्या कराली च कुलकान्ताऽपराजिता उग्रा चोग्रप्रभा दीप्ता विप्रचित्ता महाबला"
+    },
+    {
+     "n": 8,
+     "dev": "नीलाघना वलाका च मात्रा मुद्रामितासिता ब्राह्मी नारायणी भद्रा सुभद्रा भक्तवत्सला",
+     "iast": "nīlāghanā valākā ca mātrā mudrāmitāsitā brāhmī nārāyaṇī bhadrā subhadrā bhaktavatsalā",
+     "names": [
+      [
+       52,
+       "Nīlāghanā"
+      ],
+      [
+       53,
+       "Valākā Ca"
+      ],
+      [
+       54,
+       "Mātrā"
+      ],
+      [
+       55,
+       "Mudrāmitāsitā"
+      ],
+      [
+       56,
+       "Brāhmī"
+      ],
+      [
+       57,
+       "Nārāyaṇī"
+      ],
+      [
+       58,
+       "Bhadrā"
+      ],
+      [
+       59,
+       "Subhadrā"
+      ],
+      [
+       60,
+       "Bhaktavatsalā"
+      ]
+     ],
+     "ws": 25,
+     "agree": "variant",
+     "wsDev": "नीला घना बलाका च मात्रामुद्रापिताऽसिता ब्राम्ही नारायणी भद्रा सुभद्रा भक्तवत्सला"
+    },
+    {
+     "n": 9,
+     "dev": "माहेश्वरी च चामुण्डा वाराही नारसिंहिका वज्राङ्गी वज्रकङ्काली नृमुण्डस्रग्विणी शिवा",
+     "iast": "māheśvarī ca cāmuṇḍā vārāhī nārasiṃhikā vajrāṅgī vajrakaṅkālī nṛmuṇḍasragviṇī śivā",
+     "names": [
+      [
+       61,
+       "Māheśvarī Ca"
+      ],
+      [
+       62,
+       "Cāmuṇḍā"
+      ],
+      [
+       63,
+       "Vārāhī"
+      ],
+      [
+       64,
+       "Nārasiṁhikā"
+      ],
+      [
+       65,
+       "Vajrāṅgī"
+      ],
+      [
+       66,
+       "Vajrakaṅkālī"
+      ],
+      [
+       67,
+       "Nṛmuṇḍasragviṇī"
+      ],
+      [
+       68,
+       "Śivā"
+      ]
+     ],
+     "ws": 26,
+     "agree": "same"
+    },
+    {
+     "n": 10,
+     "dev": "मालिनी नरमुण्डाली गलत्रुधिरभूषणा रक्तचन्दनसिक्ताङ्गी सिन्दूरारुणमस्तका",
+     "iast": "mālinī naramuṇḍālī galatrudhirabhūṣaṇā raktacandanasiktāṅgī sindūrāruṇamastakā",
+     "names": [
+      [
+       69,
+       "Mālinī"
+      ],
+      [
+       70,
+       "Naramuṇḍālī"
+      ],
+      [
+       71,
+       "Galatrudhirabhūṣaṇā"
+      ],
+      [
+       72,
+       "Raktacandanasiktāṅgī"
+      ],
+      [
+       73,
+       "Sindūrāruṇamastakā"
+      ]
+     ],
+     "ws": 27,
+     "agree": "variant",
+     "wsDev": "मालिनी नरमुण्डाली गलद्रक्तविभूषणा रक्तचन्दनसिक्ताङ्गी सिन्दूरारुणमस्तका"
+    },
+    {
+     "n": 11,
+     "dev": "घोररूपा घोरदंष्ट्रा घोराघोरतरा शुभा महादंष्ट्रा महामाया सुदन्ती युगदन्तुरा",
+     "iast": "ghorarūpā ghoradaṃṣṭrā ghorāghoratarā śubhā mahādaṃṣṭrā mahāmāyā sudantī yugadanturā",
+     "names": [
+      [
+       74,
+       "Ghorarūpā"
+      ],
+      [
+       75,
+       "Ghoradaṁṣṭrā"
+      ],
+      [
+       76,
+       "Ghorāghoratarā"
+      ],
+      [
+       77,
+       "Śubhā"
+      ],
+      [
+       78,
+       "Mahādaṁṣṭrā"
+      ],
+      [
+       79,
+       "Mahāmāyā"
+      ],
+      [
+       80,
+       "Sudantī"
+      ],
+      [
+       81,
+       "Yugadanturā"
+      ]
+     ],
+     "ws": 28,
+     "agree": "variant",
+     "wsDev": "घोररूपा घोरदंष्ट्रा घोराघोरतरा शुभा महादंष्ट्रा महामाया सुदती युगदन्तुरा"
+    },
+    {
+     "n": 12,
+     "dev": "सुलोचना विरूपाक्षी विशालाक्षी त्रिलोचना शारदेन्दुप्रसन्नास्या स्फुरत्स्मेराम्बुजेक्षणा",
+     "iast": "sulocanā virūpākṣī viśālākṣī trilocanā śāradenduprasannāsyā sphuratsmerāmbujekṣaṇā",
+     "names": [
+      [
+       82,
+       "Sulocanā"
+      ],
+      [
+       83,
+       "Virūpākṣī"
+      ],
+      [
+       84,
+       "Viśālākṣī"
+      ],
+      [
+       85,
+       "Trilocanā"
+      ],
+      [
+       86,
+       "Śāradenduprasannāsyā"
+      ],
+      [
+       87,
+       "Sphuratsmerāmbujekṣaṇā"
+      ]
+     ],
+     "ws": 29,
+     "agree": "same"
+    },
+    {
+     "n": 13,
+     "dev": "अट्टहासप्रसन्नास्या स्मेरवक्त्रा सुभाषिणी प्रसन्नपद्मवदना स्मितास्या प्रियभाषिणी",
+     "iast": "aṭṭahāsaprasannāsyā smeravaktrā subhāṣiṇī prasannapadmavadanā smitāsyā priyabhāṣiṇī",
+     "names": [
+      [
+       88,
+       "Aṭṭahāsaprasannāsyā"
+      ],
+      [
+       89,
+       "Smeravaktrā"
+      ],
+      [
+       90,
+       "Subhāṣiṇī"
+      ],
+      [
+       91,
+       "Prasannapadmavadanā"
+      ],
+      [
+       92,
+       "Smitāsyā"
+      ],
+      [
+       93,
+       "Priyabhāṣiṇī"
+      ]
+     ],
+     "ws": 30,
+     "agree": "variant",
+     "wsDev": "अट्टहासप्रसन्नास्या स्मेरवक्त्रा सुभाषिणी प्रसन्नपद्मवदना स्मितास्या प्रियभाषिणि"
+    },
+    {
+     "n": 14,
+     "dev": "कोटराक्षी कुलश्रेष्ठा महती बहुभाषिणी सुमतिः कुमतिश्चण्डा चण्डमुण्डातिवेगिनी",
+     "iast": "koṭarākṣī kulaśreṣṭhā mahatī bahubhāṣiṇī sumatiḥ kumatiścaṇḍā caṇḍamuṇḍātiveginī",
+     "names": [
+      [
+       94,
+       "Koṭarākṣī"
+      ],
+      [
+       95,
+       "Kulaśreṣṭhā"
+      ],
+      [
+       96,
+       "Mahatī"
+      ],
+      [
+       97,
+       "Bahubhāṣiṇī"
+      ],
+      [
+       98,
+       "Sumatiḥ"
+      ],
+      [
+       99,
+       "Kumatiḥ"
+      ],
+      [
+       100,
+       "Caṇḍā"
+      ],
+      [
+       101,
+       "Caṇḍamuṇḍātiveginī"
+      ]
+     ],
+     "ws": 31,
+     "agree": "same"
+    },
+    {
+     "n": 15,
+     "dev": "प्रचण्डचण्डिका चण्डी चण्डिका चण्डवेगिनी सुकेशी मुक्तकेशी च दीर्घकेशी महत्कुचा",
+     "iast": "pracaṇḍacaṇḍikā caṇḍī caṇḍikā caṇḍaveginī sukeśī muktakeśī ca dīrghakeśī mahatkucā",
+     "names": [
+      [
+       102,
+       "Pracaṇḍacaṇḍikā"
+      ],
+      [
+       103,
+       "Caṇḍī"
+      ],
+      [
+       104,
+       "Caṇḍikā"
+      ],
+      [
+       105,
+       "Caṇḍaveginī"
+      ],
+      [
+       106,
+       "Sukeśī"
+      ],
+      [
+       107,
+       "Muktakeśī Ca"
+      ],
+      [
+       108,
+       "Dīrghakeśī"
+      ],
+      [
+       109,
+       "Mahatkucā"
+      ]
+     ],
+     "ws": 32,
+     "agree": "variant",
+     "wsDev": "प्रचण्डा चण्डिका चण्डी चर्चिका चण्डवेगिनी सुकेशी मुक्तकेशी च दीर्घकेशी महत्कचा"
+    },
+    {
+     "n": 16,
+     "dev": "प्रेतदेहकर्णपूरा प्रेतपाणिसुमेखला प्रेतासना प्रियप्रेता प्रेतभूमिकृतालया",
+     "iast": "pretadehakarṇapūrā pretapāṇisumekhalā pretāsanā priyapretā pretabhūmikṛtālayā",
+     "names": [
+      [
+       110,
+       "Pretadehakarṇapūrā"
+      ],
+      [
+       111,
+       "Pretapāṇisumekhalā"
+      ],
+      [
+       112,
+       "Pretāsanā"
+      ],
+      [
+       113,
+       "Priyapretā"
+      ],
+      [
+       114,
+       "Pretabhūmikṛtālayā"
+      ]
+     ],
+     "ws": 33,
+     "agree": "variant",
+     "wsDev": "प्रेतदेहा कर्णपूरा प्रेतपाणिसुमेखला प्रेतासना प्रियप्रेता प्रेतभूमिकृतालया"
+    },
+    {
+     "n": 17,
+     "dev": "श्मशानवासिनीपुण्या पुण्यदा कुलपण्डिता पुण्यालया पुण्यदेहा पुण्यश्लोका च पाविनी",
+     "iast": "śmaśānavāsinīpuṇyā puṇyadā kulapaṇḍitā puṇyālayā puṇyadehā puṇyaślokā ca pāvinī",
+     "names": [
+      [
+       115,
+       "Śmaśānavāsinī"
+      ],
+      [
+       116,
+       "Puṇyā"
+      ],
+      [
+       117,
+       "Puṇyadā"
+      ],
+      [
+       118,
+       "Kulapaṇḍitā"
+      ],
+      [
+       119,
+       "Puṇyālayā"
+      ],
+      [
+       120,
+       "Puṇyadehā"
+      ],
+      [
+       121,
+       "Puṇyaślokā Ca"
+      ],
+      [
+       122,
+       "Pāvinī"
+      ]
+     ],
+     "ws": 34,
+     "agree": "variant",
+     "wsDev": "श्मशानवासिनी पुण्या पुण्यदा कुलपण्डिता पुण्यालया पुण्यदेहा पुण्यश्लोकी च पावनी"
+    },
+    {
+     "n": 18,
+     "dev": "पूता पवित्रा परमा पुरापुण्यविभूषणा पुण्यनाम्नी भीतिहरा वरदा खङ्गपालिनी",
+     "iast": "pūtā pavitrā paramā purāpuṇyavibhūṣaṇā puṇyanāmnī bhītiharā varadā khaṅgapālinī",
+     "names": [
+      [
+       123,
+       "Pūtā"
+      ],
+      [
+       124,
+       "Pavitrā"
+      ],
+      [
+       125,
+       "Paramā"
+      ],
+      [
+       126,
+       "Purāpuṇyavibhūṣaṇā"
+      ],
+      [
+       127,
+       "Puṇyanāmnī"
+      ],
+      [
+       128,
+       "Bhītiharā"
+      ],
+      [
+       129,
+       "Varadā"
+      ],
+      [
+       130,
+       "Khaṅgapālinī"
+      ]
+     ],
+     "ws": 35,
+     "agree": "variant",
+     "wsDev": "पुत्रा पवित्रा परमा पुरापुण्यविभूषणा पुण्यनाम्नी भीतिहरा वरदा खड्गपाणिनी"
+    },
+    {
+     "n": 19,
+     "dev": "नृमुण्डहस्तशस्ता च छिन्नमस्ता सुनासिका दक्षिणा श्यामला श्यामा शान्ता पीनोन्नतस्तनी",
+     "iast": "nṛmuṇḍahastaśastā ca chinnamastā sunāsikā dakṣiṇā śyāmalā śyāmā śāntā pīnonnatastanī",
+     "names": [
+      [
+       131,
+       "Nṛmuṇḍahastaśastā Ca"
+      ],
+      [
+       132,
+       "Chinnamastā"
+      ],
+      [
+       133,
+       "Sunāsikā"
+      ],
+      [
+       134,
+       "Dakṣiṇā"
+      ],
+      [
+       135,
+       "Śyāmalā"
+      ],
+      [
+       136,
+       "Śyāmā"
+      ],
+      [
+       137,
+       "Śāntā"
+      ],
+      [
+       138,
+       "Pīnonnatastanī"
+      ]
+     ],
+     "ws": 36,
+     "agree": "same"
+    },
+    {
+     "n": 20,
+     "dev": "दिगम्बरा घोररावा सृक्कान्ता रक्तवाहिनी घोररावा शिवासंगी विसंगी मदनातुरा",
+     "iast": "digambarā ghorarāvā sṛkkāntā raktavāhinī ghorarāvā śivāsaṃgī visaṃgī madanāturā",
+     "names": [
+      [
+       139,
+       "Digambarā"
+      ],
+      [
+       140,
+       "Ghorarāvā"
+      ],
+      [
+       141,
+       "Sṛkkāntā"
+      ],
+      [
+       142,
+       "Raktavāhinī"
+      ],
+      [
+       143,
+       "Ghorarāvā"
+      ],
+      [
+       144,
+       "Śivāsaṁgī"
+      ],
+      [
+       145,
+       "Visaṁgī"
+      ],
+      [
+       146,
+       "Madanāturā"
+      ]
+     ],
+     "ws": 37,
+     "agree": "variant",
+     "wsDev": "दिगम्बरा घोररावा सृक्कान्ता रक्तवाहिनी घोररावा शिवा खड्गा विशङ्का मदनातुरा"
+    },
+    {
+     "n": 21,
+     "dev": "मत्ता प्रमत्ता प्रमदा सुधासिन्धुनिवासिनी अतिमत्ता महामत्ता सर्वाकर्ष्णकारिणी",
+     "iast": "mattā pramattā pramadā sudhāsindhunivāsinī atimattā mahāmattā sarvākarṣṇakāriṇī",
+     "names": [
+      [
+       147,
+       "Mattā"
+      ],
+      [
+       148,
+       "Pramattā"
+      ],
+      [
+       149,
+       "Pramadā"
+      ],
+      [
+       150,
+       "Sudhāsindhunivāsinī"
+      ],
+      [
+       151,
+       "Atimattā"
+      ],
+      [
+       152,
+       "Mahāmattā"
+      ],
+      [
+       153,
+       "Sarvākarṣṇakāriṇī"
+      ]
+     ],
+     "ws": 38,
+     "agree": "variant",
+     "wsDev": "मत्ता प्रमत्ता प्रमदा सुधासिन्धुनिवासिनी अतिमत्ता महामत्ता सर्वाकर्षणकारिणी"
+    },
+    {
+     "n": 22,
+     "dev": "गीतप्रिया वाद्यरता प्रेतनृत्यपरायणा चतुर्भुजा दशभुजा अष्टादशभुजा तथा",
+     "iast": "gītapriyā vādyaratā pretanṛtyaparāyaṇā caturbhujā daśabhujā aṣṭādaśabhujā tathā",
+     "names": [
+      [
+       154,
+       "Gītapriyā"
+      ],
+      [
+       155,
+       "Vādyaratā"
+      ],
+      [
+       156,
+       "Pretanṛtyaparāyaṇā"
+      ],
+      [
+       157,
+       "Caturbhujā"
+      ],
+      [
+       158,
+       "Daśabhujā"
+      ],
+      [
+       159,
+       "Aṣṭādaśabhujā Tathā"
+      ]
+     ],
+     "ws": 39,
+     "agree": "same"
+    },
+    {
+     "n": 23,
+     "dev": "कात्यायनी जगन्माता जगतां परमेश्वरी जगद्बन्धुर्जगद्धात्रि जगदानन्दकारिणी",
+     "iast": "kātyāyanī jaganmātā jagatāṃ parameśvarī jagadbandhurjagaddhātri jagadānandakāriṇī",
+     "names": [
+      [
+       160,
+       "Kātyāyanī"
+      ],
+      [
+       161,
+       "Jaganmātā"
+      ],
+      [
+       162,
+       "Jagatāṁ Parameśvarī"
+      ],
+      [
+       163,
+       "Jagadbandhuḥ"
+      ],
+      [
+       164,
+       "Jagaddhātri"
+      ],
+      [
+       165,
+       "Jagadānandakāriṇī"
+      ]
+     ],
+     "ws": 40,
+     "agree": "variant",
+     "wsDev": "कात्यायनी जगन्माता जगती परमेश्वरी जगद्बन्धुर्जगद्धात्री जगदानन्दकारिणी"
+    },
+    {
+     "n": 24,
+     "dev": "जगज्जीवमयी हैमवती माया महामही नागयज्ञोपवीताङ्गी नागिनी नागशायिनी",
+     "iast": "jagajjīvamayī haimavatī māyā mahāmahī nāgayajñopavītāṅgī nāginī nāgaśāyinī",
+     "names": [
+      [
+       166,
+       "Jagajjīvamayī"
+      ],
+      [
+       167,
+       "Haimavatī"
+      ],
+      [
+       168,
+       "Māyā"
+      ],
+      [
+       169,
+       "Mahāmahī"
+      ],
+      [
+       170,
+       "Nāgayajñopavītāṅgī"
+      ],
+      [
+       171,
+       "Nāginī"
+      ],
+      [
+       172,
+       "Nāgaśāyinī"
+      ]
+     ],
+     "ws": 41,
+     "agree": "differs",
+     "wsDev": "जन्ममयी हैमवती महामाया महामहा नागयज्ञोपवीताङ्गी नागिनी नागशायिनी"
+    },
+    {
+     "n": 25,
+     "dev": "नागकन्या देवकन्या गन्धर्वी किन्नरेश्वरी मोहरात्रिर्महारात्रिर्दारुणा भास्वरासुरी",
+     "iast": "nāgakanyā devakanyā gandharvī kinnareśvarī moharātrirmahārātrirdāruṇā bhāsvarāsurī",
+     "names": [
+      [
+       173,
+       "Nāgakanyā"
+      ],
+      [
+       174,
+       "Devakanyā"
+      ],
+      [
+       175,
+       "Gandharvī"
+      ],
+      [
+       176,
+       "Kinnareśvarī"
+      ],
+      [
+       177,
+       "Moharātriḥ"
+      ],
+      [
+       178,
+       "Mahārātriḥ"
+      ],
+      [
+       179,
+       "Dāruṇā"
+      ],
+      [
+       180,
+       "Bhāsvarāsurī"
+      ]
+     ],
+     "ws": 42,
+     "agree": "variant",
+     "wsDev": "नागकन्या देवकन्या गन्धर्वी किन्नरेश्वरी मोहरात्री महारात्री दारुणा भासुराम्बरा"
+    },
+    {
+     "n": 26,
+     "dev": "विद्याधरी वसुमती यक्षिणी योगिनि जरा राक्षशी दकिनि वेदमयी वेदविभूषणा",
+     "iast": "vidyādharī vasumatī yakṣiṇī yogini jarā rākṣaśī dakini vedamayī vedavibhūṣaṇā",
+     "names": [
+      [
+       181,
+       "Vidyādharī"
+      ],
+      [
+       182,
+       "Vasumatī"
+      ],
+      [
+       183,
+       "Yakṣiṇī"
+      ],
+      [
+       184,
+       "Yogini"
+      ],
+      [
+       185,
+       "Jarā"
+      ],
+      [
+       186,
+       "Rākṣaśī"
+      ],
+      [
+       187,
+       "Dakini"
+      ],
+      [
+       188,
+       "Vedamayī"
+      ],
+      [
+       189,
+       "Vedavibhūṣaṇā"
+      ]
+     ],
+     "ws": 43,
+     "agree": "variant",
+     "wsDev": "विद्याधरी वसुमती यक्षिणी योगिनी जरा राक्षसी डाकिनी वेदमयी वेदविभूषणा"
+    },
+    {
+     "n": 27,
+     "dev": "श्रुतिः स्मृतिर्महाविद्या गुह्यविद्या पुरातनी चिन्त्या चिन्त्या स्वधा स्वाहा निद्रा तन्द्रा च पार्वती",
+     "iast": "śrutiḥ smṛtirmahāvidyā guhyavidyā purātanī cintyā cintyā svadhā svāhā nidrā tandrā ca pārvatī",
+     "names": [
+      [
+       190,
+       "Śrutiḥ"
+      ],
+      [
+       191,
+       "Smṛtiḥ"
+      ],
+      [
+       192,
+       "Mahāvidyā"
+      ],
+      [
+       193,
+       "Guhyavidyā"
+      ],
+      [
+       194,
+       "Purātanī"
+      ],
+      [
+       195,
+       "Cintyā"
+      ],
+      [
+       196,
+       "Acintyā"
+      ],
+      [
+       197,
+       "Svadhā"
+      ],
+      [
+       198,
+       "Svāhā"
+      ],
+      [
+       199,
+       "Nidrā"
+      ],
+      [
+       200,
+       "Tandrā Ca"
+      ],
+      [
+       201,
+       "Pārvatī"
+      ]
+     ],
+     "ws": 44,
+     "agree": "same"
+    },
+    {
+     "n": 28,
+     "dev": "अपर्णा निश्चला लोला सर्वविद्या तपस्विनी गंगा काशी शची सीता सती सत्यपरायणा",
+     "iast": "aparṇā niścalā lolā sarvavidyā tapasvinī gaṃgā kāśī śacī sītā satī satyaparāyaṇā",
+     "names": [
+      [
+       202,
+       "Aparṇā"
+      ],
+      [
+       203,
+       "Niścalā"
+      ],
+      [
+       204,
+       "Lolā"
+      ],
+      [
+       205,
+       "Sarvavidyā"
+      ],
+      [
+       206,
+       "Tapasvinī"
+      ],
+      [
+       207,
+       "Gaṁgā"
+      ],
+      [
+       208,
+       "Kāśī"
+      ],
+      [
+       209,
+       "Śacī"
+      ],
+      [
+       210,
+       "Sītā"
+      ],
+      [
+       211,
+       "Satī"
+      ],
+      [
+       212,
+       "Satyaparāyaṇā"
+      ]
+     ],
+     "ws": 45,
+     "agree": "same"
+    },
+    {
+     "n": 29,
+     "dev": "नीतिः सुनीतिः सुरुचिस्तुष्टिः पुष्टिर्धृतिः क्षमा वाणी बुद्धिर्महालक्ष्मीर्लक्ष्मीर्नीलसरस्वती",
+     "iast": "nītiḥ sunītiḥ surucistuṣṭiḥ puṣṭirdhṛtiḥ kṣamā vāṇī buddhirmahālakṣmīrlakṣmīrnīlasarasvatī",
+     "names": [
+      [
+       213,
+       "Nītiḥ"
+      ],
+      [
+       214,
+       "Sunītiḥ"
+      ],
+      [
+       215,
+       "Suruciḥ"
+      ],
+      [
+       216,
+       "Tuṣṭiḥ"
+      ],
+      [
+       217,
+       "Puṣṭiḥ"
+      ],
+      [
+       218,
+       "Dhṛtiḥ"
+      ],
+      [
+       219,
+       "Kṣamā"
+      ],
+      [
+       220,
+       "Vāṇī"
+      ],
+      [
+       221,
+       "Buddhiḥ"
+      ],
+      [
+       222,
+       "Mahālakṣmīḥ"
+      ],
+      [
+       223,
+       "Lakṣmīḥ"
+      ],
+      [
+       224,
+       "Nīlasarasvatī"
+      ]
+     ],
+     "ws": 46,
+     "agree": "variant",
+     "wsDev": "नीतिस्सुनीतिस्सुरुचिः तुष्टिः पुष्टिर्धृतिः क्षमा वाणी बुद्धिः महालक्ष्मी लक्ष्मी नीलसरस्वती"
+    },
+    {
+     "n": 30,
+     "dev": "स्रोतस्वती सरस्वती मातंगी विजया जया नदी सिन्धुः सर्वमयी तारा शून्यनिवासिनी",
+     "iast": "srotasvatī sarasvatī mātaṃgī vijayā jayā nadī sindhuḥ sarvamayī tārā śūnyanivāsinī",
+     "names": [
+      [
+       225,
+       "Srotasvatī"
+      ],
+      [
+       226,
+       "Sarasvatī"
+      ],
+      [
+       227,
+       "Mātaṁgī"
+      ],
+      [
+       228,
+       "Vijayā"
+      ],
+      [
+       229,
+       "Jayā"
+      ],
+      [
+       230,
+       "Nadī Sindhuḥ"
+      ],
+      [
+       231,
+       "Sarvamayī"
+      ],
+      [
+       232,
+       "Tārā"
+      ],
+      [
+       233,
+       "Śūnyanivāsinī"
+      ]
+     ],
+     "ws": 47,
+     "agree": "same"
+    },
+    {
+     "n": 31,
+     "dev": "शुद्धा तरण्गिनी मेधा लाकिनी बहुरूपिणी स्थूला सूक्ष्मा सूक्ष्मतरा भगवत्यनुरागिणी",
+     "iast": "śuddhā taraṇginī medhā lākinī bahurūpiṇī sthūlā sūkṣmā sūkṣmatarā bhagavatyanurāgiṇī",
+     "names": [
+      [
+       234,
+       "Śuddhā"
+      ],
+      [
+       235,
+       "Taraṇginī"
+      ],
+      [
+       236,
+       "Medhā"
+      ],
+      [
+       237,
+       "Lākinī"
+      ],
+      [
+       238,
+       "Bahurūpiṇī"
+      ],
+      [
+       239,
+       "Sthūlā"
+      ],
+      [
+       240,
+       "Sūkṣmā"
+      ],
+      [
+       241,
+       "Sūkṣmatarā"
+      ],
+      [
+       242,
+       "Bhagavatī"
+      ],
+      [
+       243,
+       "Anurāgiṇī"
+      ]
+     ],
+     "ws": 48,
+     "agree": "variant",
+     "wsDev": "शुद्धा तरङ्गिणी मेधा लाकिनी बहुरूपिणी स्थूला सूक्ष्मा सूक्ष्मतरा भगवत्यनुरूपिणी"
+    },
+    {
+     "n": 32,
+     "dev": "परमानन्दरूपा च चिद्दानन्दस्वरूपिणी सर्वानन्दमयी नित्य सर्वानन्दस्वरूपिणी",
+     "iast": "paramānandarūpā ca ciddānandasvarūpiṇī sarvānandamayī nitya sarvānandasvarūpiṇī",
+     "names": [
+      [
+       244,
+       "Paramānandarūpā Ca"
+      ],
+      [
+       245,
+       "Ciddānandasvarūpiṇī"
+      ],
+      [
+       246,
+       "Sarvānandamayī"
+      ],
+      [
+       247,
+       "Nitya"
+      ],
+      [
+       248,
+       "Sarvānandasvarūpiṇī"
+      ]
+     ],
+     "ws": 49,
+     "agree": "variant",
+     "wsDev": "परमाणुस्वरूपा च चिदानन्दस्वरूपिणी सदानन्दमयी सत्या सर्वानन्दस्वरूपिणी"
+    },
+    {
+     "n": 33,
+     "dev": "शुभदा नन्दिनी स्तुत्या स्तवनीयस्वभाविनी रंकिणी भंकिनी चित्रा विचित्रा चित्ररूपिणी",
+     "iast": "śubhadā nandinī stutyā stavanīyasvabhāvinī raṃkiṇī bhaṃkinī citrā vicitrā citrarūpiṇī",
+     "names": [
+      [
+       249,
+       "Śubhadā"
+      ],
+      [
+       250,
+       "Nandinī"
+      ],
+      [
+       251,
+       "Stutyā"
+      ],
+      [
+       252,
+       "Stavanīyasvabhāvinī"
+      ],
+      [
+       253,
+       "Raṁkiṇī"
+      ],
+      [
+       254,
+       "Bhaṁkinī"
+      ],
+      [
+       255,
+       "Citrā"
+      ],
+      [
+       256,
+       "Vicitrā"
+      ],
+      [
+       257,
+       "Citrarūpiṇī"
+      ]
+     ],
+     "ws": 50,
+     "agree": "variant",
+     "wsDev": "सुनन्दा नन्दिनी स्तुत्या स्तवनीयस्वभाविनी रङ्गिनी टङ्किनी चित्रा विचित्रा चित्ररूपिणी"
+    },
+    {
+     "n": 34,
+     "dev": "पद्मा पद्मालया पद्ममुखी पद्मविभूषणा हाकिनी शाकिनी शान्ता राकिणी रुधिरप्रिया",
+     "iast": "padmā padmālayā padmamukhī padmavibhūṣaṇā hākinī śākinī śāntā rākiṇī rudhirapriyā",
+     "names": [
+      [
+       258,
+       "Padmā"
+      ],
+      [
+       259,
+       "Padmālayā"
+      ],
+      [
+       260,
+       "Padmamukhī"
+      ],
+      [
+       261,
+       "Padmavibhūṣaṇā"
+      ],
+      [
+       262,
+       "Hākinī"
+      ],
+      [
+       263,
+       "Śākinī"
+      ],
+      [
+       264,
+       "Śāntā"
+      ],
+      [
+       265,
+       "Rākiṇī"
+      ],
+      [
+       266,
+       "Rudhirapriyā"
+      ]
+     ],
+     "ws": 51,
+     "agree": "variant",
+     "wsDev": "पद्मा पद्मालया पद्ममुखी पद्मविभूषणा डाकिनी शाकिनी क्षान्ता राकिणी रुधिरप्रिया"
+    },
+    {
+     "n": 35,
+     "dev": "भ्रान्तिर्भवानी रुद्राणी मृडानी शत्रुमर्दिनी उपेन्द्राणी महेन्द्राणी ज्योत्स्ना चन्द्रस्वरूपिणी",
+     "iast": "bhrāntirbhavānī rudrāṇī mṛḍānī śatrumardinī upendrāṇī mahendrāṇī jyotsnā candrasvarūpiṇī",
+     "names": [
+      [
+       267,
+       "Bhrāntiḥ"
+      ],
+      [
+       268,
+       "Bhavānī"
+      ],
+      [
+       269,
+       "Rudrāṇī"
+      ],
+      [
+       270,
+       "Mṛḍānī"
+      ],
+      [
+       271,
+       "Śatrumardinī"
+      ],
+      [
+       272,
+       "Upendrāṇī"
+      ],
+      [
+       273,
+       "Mahendrāṇī"
+      ],
+      [
+       274,
+       "Jyotsnā"
+      ],
+      [
+       275,
+       "Candrasvarūpiṇī"
+      ]
+     ],
+     "ws": 52,
+     "agree": "same"
+    },
+    {
+     "n": 36,
+     "dev": "सूर्यात्मिका रुद्रपत्नी रौद्री स्त्री प्रकृइः पुमान् शक्तिः सूक्तिर्मतिर्माता भुक्तिर्मुक्तिः पतिव्रता",
+     "iast": "sūryātmikā rudrapatnī raudrī strī prakṛiḥ pumān śaktiḥ sūktirmatirmātā bhuktirmuktiḥ pativratā",
+     "names": [
+      [
+       276,
+       "Sūryātmikā"
+      ],
+      [
+       277,
+       "Rudrapatnī"
+      ],
+      [
+       278,
+       "Raudrī"
+      ],
+      [
+       279,
+       "Strī Prakṛiḥ"
+      ],
+      [
+       280,
+       "Pumān"
+      ],
+      [
+       281,
+       "Śaktiḥ"
+      ],
+      [
+       282,
+       "Sūktiḥ"
+      ],
+      [
+       283,
+       "Matiḥ"
+      ],
+      [
+       284,
+       "Mātā"
+      ],
+      [
+       285,
+       "Bhuktiḥ"
+      ],
+      [
+       286,
+       "Muktiḥ"
+      ],
+      [
+       287,
+       "Pativratā"
+      ]
+     ],
+     "ws": 53,
+     "agree": "variant",
+     "wsDev": "सूर्यात्मिका रुद्रपत्नी रौद्री स्त्री प्रकृतिः पुमान् शक्तिर्मुक्तिर्मतिर्माता भक्तिर्मुक्तिः पतिव्रता"
+    },
+    {
+     "n": 37,
+     "dev": "सर्वेश्वरी सर्वमाता शर्वाणी हरवल्लभा सर्वज्ञा सिद्धिदा सिद्ध भव्या भाव्या भयापहा",
+     "iast": "sarveśvarī sarvamātā śarvāṇī haravallabhā sarvajñā siddhidā siddha bhavyā bhāvyā bhayāpahā",
+     "names": [
+      [
+       288,
+       "Sarveśvarī"
+      ],
+      [
+       289,
+       "Sarvamātā"
+      ],
+      [
+       290,
+       "Śarvāṇī"
+      ],
+      [
+       291,
+       "Haravallabhā"
+      ],
+      [
+       292,
+       "Sarvajñā"
+      ],
+      [
+       293,
+       "Siddhidā"
+      ],
+      [
+       294,
+       "Siddha"
+      ],
+      [
+       295,
+       "Bhavyā"
+      ],
+      [
+       296,
+       "Bhāvyā"
+      ],
+      [
+       297,
+       "Bhayāpahā"
+      ]
+     ],
+     "ws": 54,
+     "agree": "variant",
+     "wsDev": "सर्वेश्वरी सर्वमाता शर्वाणी हरवल्लभा सर्वज्ञा सिद्धिदा सिद्धा भव्या भाव्या भयापहा"
+    },
+    {
+     "n": 38,
+     "dev": "कर्त्री हर्त्री पालयित्री शर्वरी तामसी दया तमिस्रा तामसी स्थाणुः स्थिरा धीरा तपस्विनी",
+     "iast": "kartrī hartrī pālayitrī śarvarī tāmasī dayā tamisrā tāmasī sthāṇuḥ sthirā dhīrā tapasvinī",
+     "names": [
+      [
+       298,
+       "Kartrī"
+      ],
+      [
+       299,
+       "Hartrī"
+      ],
+      [
+       300,
+       "Pālayitrī"
+      ],
+      [
+       301,
+       "Śarvarī"
+      ],
+      [
+       302,
+       "Tāmasī"
+      ],
+      [
+       303,
+       "Dayā"
+      ],
+      [
+       304,
+       "Tamisrā"
+      ],
+      [
+       305,
+       "Tāmasī"
+      ],
+      [
+       306,
+       "Sthāṇuḥ"
+      ],
+      [
+       307,
+       "Sthirā"
+      ],
+      [
+       308,
+       "Dhīrā"
+      ],
+      [
+       309,
+       "Tapasvinī"
+      ]
+     ],
+     "ws": 55,
+     "agree": "same"
+    },
+    {
+     "n": 39,
+     "dev": "चार्वङ्गी चञ्चला लोलजिह्वा चारुचरित्रिणी त्रपा त्रपावती लज्जा विलज्जा ह्रीः रजोवती",
+     "iast": "cārvaṅgī cañcalā lolajihvā cārucaritriṇī trapā trapāvatī lajjā vilajjā hrīḥ rajovatī",
+     "names": [
+      [
+       310,
+       "Cārvaṅgī"
+      ],
+      [
+       311,
+       "Cañcalā"
+      ],
+      [
+       312,
+       "Lolajihvā"
+      ],
+      [
+       313,
+       "Cārucaritriṇī"
+      ],
+      [
+       314,
+       "Trapā"
+      ],
+      [
+       315,
+       "Trapāvatī"
+      ],
+      [
+       316,
+       "Lajjā"
+      ],
+      [
+       317,
+       "Vilajjā"
+      ],
+      [
+       318,
+       "Hrīḥ"
+      ],
+      [
+       319,
+       "Rajovatī"
+      ]
+     ],
+     "ws": 56,
+     "agree": "variant",
+     "wsDev": "चार्वङ्गी चञ्चला लोलजिह्वा चारुचरित्रिणी त्रपा त्रपावती लज्जा विलज्जा हरयौवती"
+    },
+    {
+     "n": 40,
+     "dev": "सरस्वती धर्मनिष्ठा श्रेष्था निष्ठुरनादिनी गरिष्ठा दुषसंहर्ती विशिष्टा श्रेयसी घृणा",
+     "iast": "sarasvatī dharmaniṣṭhā śreṣthā niṣṭhuranādinī gariṣṭhā duṣasaṃhartī viśiṣṭā śreyasī ghṛṇā",
+     "names": [
+      [
+       320,
+       "Sarasvatī"
+      ],
+      [
+       321,
+       "Dharmaniṣṭhā"
+      ],
+      [
+       322,
+       "Śreṣthā"
+      ],
+      [
+       323,
+       "Niṣṭhuranādinī"
+      ],
+      [
+       324,
+       "Gariṣṭhā"
+      ],
+      [
+       325,
+       "Duṣasaṁhartī"
+      ],
+      [
+       326,
+       "Viśiṣṭā"
+      ],
+      [
+       327,
+       "Śreyasī"
+      ],
+      [
+       328,
+       "Ghṛṇā"
+      ]
+     ],
+     "ws": 57,
+     "agree": "variant",
+     "wsDev": "सत्यवती धर्मनिष्ठा श्रेष्ठा निष्ठुरवादिनी गरिष्ठा दुष्टसंहर्त्री विशिष्टा श्रेयसी घृणा"
+    },
+    {
+     "n": 41,
+     "dev": "भीमा भयानका भीमनादिनी भीः प्रभावती वागीश्वरी श्रीर्यमुना यज्ञकर्त्री यजुःप्रिया",
+     "iast": "bhīmā bhayānakā bhīmanādinī bhīḥ prabhāvatī vāgīśvarī śrīryamunā yajñakartrī yajuḥpriyā",
+     "names": [
+      [
+       329,
+       "Bhīmā"
+      ],
+      [
+       330,
+       "Bhayānakā"
+      ],
+      [
+       331,
+       "Bhīmanādinī"
+      ],
+      [
+       332,
+       "Bhīḥ"
+      ],
+      [
+       333,
+       "Prabhāvatī"
+      ],
+      [
+       334,
+       "Vāgīśvarī"
+      ],
+      [
+       335,
+       "Śrīḥ"
+      ],
+      [
+       336,
+       "Yamunā"
+      ],
+      [
+       337,
+       "Yajñakartrī"
+      ],
+      [
+       338,
+       "Yajuḥpriyā"
+      ]
+     ],
+     "ws": 58,
+     "agree": "same"
+    },
+    {
+     "n": 42,
+     "dev": "ऋक्सामाथर्वनिलया रागिणी शोभनस्वरा कलकण्ठी कम्बुकण्ठी वेणुवीणापरायणा",
+     "iast": "ṛksāmātharvanilayā rāgiṇī śobhanasvarā kalakaṇṭhī kambukaṇṭhī veṇuvīṇāparāyaṇā",
+     "names": [
+      [
+       339,
+       "Ṛksāmātharvanilayā"
+      ],
+      [
+       340,
+       "Rāgiṇī"
+      ],
+      [
+       341,
+       "Śobhanasvarā"
+      ],
+      [
+       342,
+       "Kalakaṇṭhī"
+      ],
+      [
+       343,
+       "Kambukaṇṭhī"
+      ],
+      [
+       344,
+       "Veṇuvīṇāparāyaṇā"
+      ]
+     ],
+     "ws": 59,
+     "agree": "variant",
+     "wsDev": "ऋक्सामाथर्वनिलया रागिणी शोभना सुरा शोभनस्वरा कलकण्ठी कम्बुकण्ठी वेणुवीणापरायणा"
+    },
+    {
+     "n": 43,
+     "dev": "वंशिनी वैष्णवी स्वच्छा धरित्री जगदीश्वरी मधुमती कुण्डलिनी ऋद्धिः सिद्धिः शुचिस्मिता",
+     "iast": "vaṃśinī vaiṣṇavī svacchā dharitrī jagadīśvarī madhumatī kuṇḍalinī ṛddhiḥ siddhiḥ śucismitā",
+     "names": [
+      [
+       345,
+       "Vaṁśinī"
+      ],
+      [
+       346,
+       "Vaiṣṇavī"
+      ],
+      [
+       347,
+       "Svacchā"
+      ],
+      [
+       348,
+       "Dharitrī"
+      ],
+      [
+       349,
+       "Jagadīśvarī"
+      ],
+      [
+       350,
+       "Madhumatī"
+      ],
+      [
+       351,
+       "Kuṇḍalinī"
+      ],
+      [
+       352,
+       "Ṛddhiḥ"
+      ],
+      [
+       353,
+       "Siddhiḥ"
+      ],
+      [
+       354,
+       "Śucismitā"
+      ]
+     ],
+     "ws": 60,
+     "agree": "variant",
+     "wsDev": "वंशिनी वैष्णवी स्वच्छा धात्री त्रिजगदीश्वरी मधुमती कुण्डलिनी ऋद्धिः शुद्धिः शुचिस्मिता"
+    },
+    {
+     "n": 44,
+     "dev": "रम्भोर्वशीरतीरमा रोहिणी रेवती मघा शङ्खिनी चक्रिणी कृष्णा गदिनी पद्मिनी तथा",
+     "iast": "rambhorvaśīratīramā rohiṇī revatī maghā śaṅkhinī cakriṇī kṛṣṇā gadinī padminī tathā",
+     "names": [
+      [
+       355,
+       "Rambhorvaśī"
+      ],
+      [
+       356,
+       "Ratī Ramā"
+      ],
+      [
+       357,
+       "Rohiṇī"
+      ],
+      [
+       358,
+       "Revatī"
+      ],
+      [
+       359,
+       "Maghā"
+      ],
+      [
+       360,
+       "Śaṅkhinī"
+      ],
+      [
+       361,
+       "Cakriṇī"
+      ],
+      [
+       362,
+       "Kṛṣṇā"
+      ],
+      [
+       363,
+       "Gadinī"
+      ],
+      [
+       364,
+       "Padminī Tathā"
+      ]
+     ],
+     "ws": 61,
+     "agree": "variant",
+     "wsDev": "रम्भोर्वशी रती रामा रोहिणी रेवती मखा शङ्खिनी चक्रिणी कृष्णा गदिनी पद्मिनी तथा"
+    },
+    {
+     "n": 45,
+     "dev": "शूलिनी परिघास्त्रा च पाशिनी शार्ङ्गपाणिनी पिनाकधारिणी धूम्रा शरभी वनमालिनी",
+     "iast": "śūlinī parighāstrā ca pāśinī śārṅgapāṇinī pinākadhāriṇī dhūmrā śarabhī vanamālinī",
+     "names": [
+      [
+       365,
+       "Śūlinī"
+      ],
+      [
+       366,
+       "Parighāstrā Ca"
+      ],
+      [
+       367,
+       "Pāśinī"
+      ],
+      [
+       368,
+       "Śārṅgapāṇinī"
+      ],
+      [
+       369,
+       "Pinākadhāriṇī"
+      ],
+      [
+       370,
+       "Dhūmrā"
+      ],
+      [
+       371,
+       "Śarabhī"
+      ],
+      [
+       372,
+       "Vanamālinī"
+      ]
+     ],
+     "ws": 62,
+     "agree": "variant",
+     "wsDev": "शूलिनी परिघास्त्रा च पाशिनी शार्ङ्गपाणिनी पिनाकधारिणी धूम्रा सुरभी वनमालिनी"
+    },
+    {
+     "n": 46,
+     "dev": "रथिनी समरप्रीता वेगिनी रणपण्डिता जटिनी वज्रिणी लीला लावण्याम्बुधिचन्द्रिका",
+     "iast": "rathinī samaraprītā veginī raṇapaṇḍitā jaṭinī vajriṇī līlā lāvaṇyāmbudhicandrikā",
+     "names": [
+      [
+       373,
+       "Rathinī"
+      ],
+      [
+       374,
+       "Samaraprītā"
+      ],
+      [
+       375,
+       "Veginī"
+      ],
+      [
+       376,
+       "Raṇapaṇḍitā"
+      ],
+      [
+       377,
+       "Jaṭinī"
+      ],
+      [
+       378,
+       "Vajriṇī"
+      ],
+      [
+       379,
+       "Līlā"
+      ],
+      [
+       380,
+       "Lāvaṇyāmbudhicandrikā"
+      ]
+     ],
+     "ws": 63,
+     "agree": "variant",
+     "wsDev": "रथिनी समरप्रीता वेगिनी रणपण्डिता जटिनी वज्रिणी नीला लावण्याम्बुदचन्द्रिका"
+    },
+    {
+     "n": 47,
+     "dev": "बलिप्रिया सदापूज्या पूर्णा दैत्येन्द्रमथिनी महिषासुरसंहर्त्री कामिनी रक्तदन्तिका",
+     "iast": "balipriyā sadāpūjyā pūrṇā daityendramathinī mahiṣāsurasaṃhartrī kāminī raktadantikā",
+     "names": [
+      [
+       381,
+       "Balipriyā"
+      ],
+      [
+       382,
+       "Sadāpūjyā"
+      ],
+      [
+       383,
+       "Pūrṇā"
+      ],
+      [
+       384,
+       "Daityendramathinī"
+      ],
+      [
+       385,
+       "Mahiṣāsurasaṁhartrī"
+      ],
+      [
+       386,
+       "Kāminī"
+      ],
+      [
+       387,
+       "Raktadantikā"
+      ]
+     ],
+     "ws": 64,
+     "agree": "variant",
+     "wsDev": "बलिप्रिया सदापूज्या दैत्येन्द्रमथिनी तथा महिषासुरसंहर्त्री कामिनी रक्तदन्तिका"
+    },
+    {
+     "n": 48,
+     "dev": "रक्तपा रुधिराक्ताण्गी रक्तखर्परहस्तिनी रक्तप्रिया मांसरुचिरासवासक्तमानसा",
+     "iast": "raktapā rudhirāktāṇgī raktakharparahastinī raktapriyā māṃsarucirāsavāsaktamānasā",
+     "names": [
+      [
+       388,
+       "Raktapā"
+      ],
+      [
+       389,
+       "Rudhirāktāṇgī"
+      ],
+      [
+       390,
+       "Raktakharparahastinī"
+      ],
+      [
+       391,
+       "Raktapriyā"
+      ],
+      [
+       392,
+       "Māṁsarucirāsavāsaktamānasā"
+      ]
+     ],
+     "ws": 65,
+     "agree": "variant",
+     "wsDev": "रक्तपा रुधिराक्ताङ्गी रक्तखर्परधारिणी रक्तप्रिया मांसरुचिर्वासवासक्तमानसा"
+    },
+    {
+     "n": 49,
+     "dev": "गलच्छोणितमुण्डाली कण्ठमालाविभूषणा शवासना चितान्तःस्था माहेशी वृषवाहिनी",
+     "iast": "galacchoṇitamuṇḍālī kaṇṭhamālāvibhūṣaṇā śavāsanā citāntaḥsthā māheśī vṛṣavāhinī",
+     "names": [
+      [
+       393,
+       "Galacchoṇitamuṇḍālī"
+      ],
+      [
+       394,
+       "Kaṇṭhamālāvibhūṣaṇā"
+      ],
+      [
+       395,
+       "Śavāsanā"
+      ],
+      [
+       396,
+       "Citāntaḥsthā"
+      ],
+      [
+       397,
+       "Māheśī"
+      ],
+      [
+       398,
+       "Vṛṣavāhinī"
+      ]
+     ],
+     "ws": 66,
+     "agree": "variant",
+     "wsDev": "गलच्छोणितमुण्डाली कण्ठमालाविभूषणा शवासना चितान्तस्था महेशी वृषवाहिनी"
+    },
+    {
+     "n": 50,
+     "dev": "व्याघ्रत्वगम्बरा चीनचैलिनी सिंहवाहिनी वामदेवी महादेवी गौरि सर्वज्ञभामिनी",
+     "iast": "vyāghratvagambarā cīnacailinī siṃhavāhinī vāmadevī mahādevī gauri sarvajñabhāminī",
+     "names": [
+      [
+       399,
+       "Vyāghratvagambarā"
+      ],
+      [
+       400,
+       "Cīnacailinī"
+      ],
+      [
+       401,
+       "Siṁhavāhinī"
+      ],
+      [
+       402,
+       "Vāmadevī"
+      ],
+      [
+       403,
+       "Mahādevī"
+      ],
+      [
+       404,
+       "Gauri"
+      ],
+      [
+       405,
+       "Sarvajñabhāminī"
+      ]
+     ],
+     "ws": 67,
+     "agree": "variant",
+     "wsDev": "व्याघ्रत्वगम्बरा चीनचैलिनी सिंहवाहिनी वामदेवी महादेवी गौरी सर्वज्ञभामिनी"
+    },
+    {
+     "n": 51,
+     "dev": "बालिका तरुणी वृद्धा वृद्धमाता जरातुरा सुभ्रूर्विलासिनी ब्रह्मवादिनी ब्राह्मणी मही",
+     "iast": "bālikā taruṇī vṛddhā vṛddhamātā jarāturā subhrūrvilāsinī brahmavādinī brāhmaṇī mahī",
+     "names": [
+      [
+       406,
+       "Bālikā"
+      ],
+      [
+       407,
+       "Taruṇī"
+      ],
+      [
+       408,
+       "Vṛddhā"
+      ],
+      [
+       409,
+       "Vṛddhamātā"
+      ],
+      [
+       410,
+       "Jarāturā"
+      ],
+      [
+       411,
+       "Subhrūḥ"
+      ],
+      [
+       412,
+       "Vilāsinī"
+      ],
+      [
+       413,
+       "Brahmavādinī"
+      ],
+      [
+       414,
+       "Brāhmaṇī"
+      ],
+      [
+       415,
+       "Mahī"
+      ]
+     ],
+     "ws": 68,
+     "agree": "variant",
+     "wsDev": "बालिका तरुणी वृद्धा वृद्धमाता जरातुरा सुभ्रूर्विलासिनी ब्रह्मवादिनी ब्राह्मणी सती"
+    },
+    {
+     "n": 52,
+     "dev": "स्वप्नवती चित्रलेखा लोपामुद्रा सुरेश्वरी अमोघारुन्धती तीक्ष्णा भोगवत्यनुरागिणी",
+     "iast": "svapnavatī citralekhā lopāmudrā sureśvarī amoghārundhatī tīkṣṇā bhogavatyanurāgiṇī",
+     "names": [
+      [
+       416,
+       "Svapnavatī"
+      ],
+      [
+       417,
+       "Citralekhā"
+      ],
+      [
+       418,
+       "Lopāmudrā"
+      ],
+      [
+       419,
+       "Sureśvarī"
+      ],
+      [
+       420,
+       "Amoghā"
+      ],
+      [
+       421,
+       "Arundhatī"
+      ],
+      [
+       422,
+       "Tīkṣṇā"
+      ],
+      [
+       423,
+       "Bhogavatī"
+      ],
+      [
+       424,
+       "Anurāgiṇī"
+      ]
+     ],
+     "ws": 69,
+     "agree": "variant",
+     "wsDev": "सुप्तवती चित्रलेखा लोपामुद्रा सुरेश्वरी अमोघाऽरुन्धती तीक्ष्णा भोगवत्यनुरागिणी"
+    },
+    {
+     "n": 53,
+     "dev": "मन्दाकिनी मन्दहासा ज्वालामुख्यसुरान्तका मानदा मानिनी मान्या माननीया मदातुरा",
+     "iast": "mandākinī mandahāsā jvālāmukhyasurāntakā mānadā māninī mānyā mānanīyā madāturā",
+     "names": [
+      [
+       425,
+       "Mandākinī"
+      ],
+      [
+       426,
+       "Mandahāsā"
+      ],
+      [
+       427,
+       "Jvālāmukhī"
+      ],
+      [
+       428,
+       "Asurāntakā"
+      ],
+      [
+       429,
+       "Mānadā"
+      ],
+      [
+       430,
+       "Māninī"
+      ],
+      [
+       431,
+       "Mānyā"
+      ],
+      [
+       432,
+       "Mānanīyā"
+      ],
+      [
+       433,
+       "Madāturā"
+      ]
+     ],
+     "ws": 70,
+     "agree": "differs",
+     "wsDev": "मन्दाकिनी मन्दहासा ज्वालामुख्यऽसुरान्तका ज्वालामुखी+असुरान्तका मानदा मानिनी मान्या माननीया मदातुरा"
+    },
+    {
+     "n": 54,
+     "dev": "मदिरा मेदुरोन्मादा मेध्या साध्या प्रसादिनी सुमधानन्तगुणिनी सर्वलोकोत्तमोत्तमा",
+     "iast": "madirā meduronmādā medhyā sādhyā prasādinī sumadhānantaguṇinī sarvalokottamottamā",
+     "names": [
+      [
+       434,
+       "Madirā Meduronmādā"
+      ],
+      [
+       435,
+       "Medhyā"
+      ],
+      [
+       436,
+       "Sādhyā"
+      ],
+      [
+       437,
+       "Prasādinī"
+      ],
+      [
+       438,
+       "Sumadhānantaguṇinī"
+      ],
+      [
+       439,
+       "Sarvalokottamottamā"
+      ]
+     ],
+     "ws": 71,
+     "agree": "variant",
+     "wsDev": "मदिरामेदुरोन्मादा मेध्या साध्या प्रसादिनी सुमध्याऽनन्तगुणिनी सर्वलोकोत्तमोत्तमा"
+    },
+    {
+     "n": 55,
+     "dev": "जयदा जित्वरा जेत्री जयश्रीर्जयशालिनी शुभदा सुखदा सत्या सभासंक्षोभकारिणी",
+     "iast": "jayadā jitvarā jetrī jayaśrīrjayaśālinī śubhadā sukhadā satyā sabhāsaṃkṣobhakāriṇī",
+     "names": [
+      [
+       440,
+       "Jayadā"
+      ],
+      [
+       441,
+       "Jitvarā"
+      ],
+      [
+       442,
+       "Jetrī"
+      ],
+      [
+       443,
+       "Jayaśrīḥ"
+      ],
+      [
+       444,
+       "Jayaśālinī"
+      ],
+      [
+       445,
+       "Śubhadā"
+      ],
+      [
+       446,
+       "Sukhadā"
+      ],
+      [
+       447,
+       "Satyā"
+      ],
+      [
+       448,
+       "Sabhāsaṁkṣobhakāriṇī"
+      ]
+     ],
+     "ws": 72,
+     "agree": "variant",
+     "wsDev": "जयदा जित्वरी जैत्री जयश्रीर्जयशालिनी सुखदा शुभदा सत्या सभासङ्क्षोभकारिणी"
+    },
+    {
+     "n": 56,
+     "dev": "शिवदूती भूतिमती विभूतिर्भीषणानना कौमारी कुलजा कुन्ती कुलस्त्री कुलपालिका",
+     "iast": "śivadūtī bhūtimatī vibhūtirbhīṣaṇānanā kaumārī kulajā kuntī kulastrī kulapālikā",
+     "names": [
+      [
+       449,
+       "Śivadūtī"
+      ],
+      [
+       450,
+       "Bhūtimatī"
+      ],
+      [
+       451,
+       "Vibhūtiḥ"
+      ],
+      [
+       452,
+       "Bhīṣaṇānanā"
+      ],
+      [
+       453,
+       "Kaumārī"
+      ],
+      [
+       454,
+       "Kulajā"
+      ],
+      [
+       455,
+       "Kuntī"
+      ],
+      [
+       456,
+       "Kulastrī"
+      ],
+      [
+       457,
+       "Kulapālikā"
+      ]
+     ],
+     "ws": 73,
+     "agree": "variant",
+     "wsDev": "शिवदूती भूतिमती विभूतिर्भूषणानना कौमारी कुलजा कुन्ती कुलस्त्री कुलपालिका"
+    },
+    {
+     "n": 57,
+     "dev": "कीर्त्तिर्यशस्विनी भूषा भूष्ठा भूतपतिप्रिया सगुणा निर्गुणा तृष्णा निष्ठा काष्ठा प्रतिष्ठिता",
+     "iast": "kīrttiryaśasvinī bhūṣā bhūṣṭhā bhūtapatipriyā saguṇā nirguṇā tṛṣṇā niṣṭhā kāṣṭhā pratiṣṭhitā",
+     "names": [
+      [
+       458,
+       "Kīrttiḥ"
+      ],
+      [
+       459,
+       "Yaśasvinī"
+      ],
+      [
+       460,
+       "Bhūṣā"
+      ],
+      [
+       461,
+       "Bhūṣṭhā"
+      ],
+      [
+       462,
+       "Bhūtapatipriyā"
+      ],
+      [
+       463,
+       "Saguṇā"
+      ],
+      [
+       464,
+       "Nirguṇā"
+      ],
+      [
+       465,
+       "Tṛṣṇā"
+      ],
+      [
+       466,
+       "Niṣṭhā"
+      ],
+      [
+       467,
+       "Kāṣṭhā"
+      ],
+      [
+       468,
+       "Pratiṣṭhitā"
+      ]
+     ],
+     "ws": 74,
+     "agree": "differs",
+     "wsDev": "किर्तिर्यशस्विनी भूषा भूष्ठा भूतपतिप्रिया सुगुणा निर्गुणाऽधिष्ठा निष्ठा काष्ठा प्रकाशिनी"
+    },
+    {
+     "n": 58,
+     "dev": "धनिष्ठा धनदा धान्या वसुधा सुप्रकाशिनी उर्वी गुर्वी गुरुश्रेष्ठा सद्गुणा त्रिगुणात्मिका",
+     "iast": "dhaniṣṭhā dhanadā dhānyā vasudhā suprakāśinī urvī gurvī guruśreṣṭhā sadguṇā triguṇātmikā",
+     "names": [
+      [
+       469,
+       "Dhaniṣṭhā"
+      ],
+      [
+       470,
+       "Dhanadā"
+      ],
+      [
+       471,
+       "Dhānyā"
+      ],
+      [
+       472,
+       "Vasudhā"
+      ],
+      [
+       473,
+       "Suprakāśinī"
+      ],
+      [
+       474,
+       "Urvī"
+      ],
+      [
+       475,
+       "Gurvī"
+      ],
+      [
+       476,
+       "Guruśreṣṭhā"
+      ],
+      [
+       477,
+       "Sadguṇā"
+      ],
+      [
+       478,
+       "Triguṇātmikā"
+      ]
+     ],
+     "ws": 75,
+     "agree": "variant",
+     "wsDev": "धनिष्ठा धनदा धान्या वसुधा सुप्रकाशिनी उर्वी गुर्वी गुरुश्रेष्ठा षड्गुणा त्रिगुणात्मिका"
+    },
+    {
+     "n": 59,
+     "dev": "राज्ञामाज्ञा महाप्रज्ञा सगुणा निर्गुणात्मिका महाकुलीना निष्कामा सकामा कामजीवनी",
+     "iast": "rājñāmājñā mahāprajñā saguṇā nirguṇātmikā mahākulīnā niṣkāmā sakāmā kāmajīvanī",
+     "names": [
+      [
+       479,
+       "Rājñāmājñā"
+      ],
+      [
+       480,
+       "Mahāprajñā"
+      ],
+      [
+       481,
+       "Saguṇā"
+      ],
+      [
+       482,
+       "Nirguṇātmikā"
+      ],
+      [
+       483,
+       "Mahākulīnā"
+      ],
+      [
+       484,
+       "Niṣkāmā"
+      ],
+      [
+       485,
+       "Sakāmā"
+      ],
+      [
+       486,
+       "Kāmajīvanī"
+      ]
+     ],
+     "ws": 76,
+     "agree": "variant",
+     "wsDev": "राज्ञामाज्ञा महाप्राज्ञा सुगुणा निर्गुणात्मिका महाकुलीना निष्कामा सकामा कामजीवना"
+    },
+    {
+     "n": 60,
+     "dev": "कामदेवकला रामाभिरामा शिवनर्तकी चिन्तामणिः कल्पलता जाग्रती दीनवत्सला",
+     "iast": "kāmadevakalā rāmābhirāmā śivanartakī cintāmaṇiḥ kalpalatā jāgratī dīnavatsalā",
+     "names": [
+      [
+       487,
+       "Kāmadevakalā"
+      ],
+      [
+       488,
+       "Rāmābhirāmā"
+      ],
+      [
+       489,
+       "Śivanartakī"
+      ],
+      [
+       490,
+       "Cintāmaṇiḥ"
+      ],
+      [
+       491,
+       "Kalpalatā"
+      ],
+      [
+       492,
+       "Jāgratī"
+      ],
+      [
+       493,
+       "Dīnavatsalā"
+      ]
+     ],
+     "ws": 77,
+     "agree": "same"
+    },
+    {
+     "n": 61,
+     "dev": "कार्त्तिकी कृतिका कृत्या अयोध्या विषमासमा सुमन्त्र मन्त्रिणी पूर्णा ह्लादिनी क्लेशनाशिनी",
+     "iast": "kārttikī kṛtikā kṛtyā ayodhyā viṣamāsamā sumantra mantriṇī pūrṇā hlādinī kleśanāśinī",
+     "names": [
+      [
+       494,
+       "Kārttikī"
+      ],
+      [
+       495,
+       "Kṛtikā"
+      ],
+      [
+       496,
+       "Kṛtyā"
+      ],
+      [
+       497,
+       "Ayodhyā Viṣamāsamā"
+      ],
+      [
+       498,
+       "Sumantra"
+      ],
+      [
+       499,
+       "Mantriṇī"
+      ],
+      [
+       500,
+       "Pūrṇā"
+      ],
+      [
+       501,
+       "Hlādinī"
+      ],
+      [
+       502,
+       "Kleśanāśinī"
+      ]
+     ],
+     "ws": 78,
+     "agree": "variant",
+     "wsDev": "कार्तिकी कृत्तिका कृत्या अयोध्या विषमा समा सुमन्त्रा मन्त्रिणी घूर्णा ह्लादिनी क्लेशनाशिनी"
+    },
+    {
+     "n": 62,
+     "dev": "त्रैलोक्यजननी ज्येष्ठा मीमांसामन्त्ररूपिणी तडागनिम्नजठरा शुष्कमांसास्थिमालिनी",
+     "iast": "trailokyajananī jyeṣṭhā mīmāṃsāmantrarūpiṇī taḍāganimnajaṭharā śuṣkamāṃsāsthimālinī",
+     "names": [
+      [
+       503,
+       "Trailokyajananī"
+      ],
+      [
+       504,
+       "Jyeṣṭhā"
+      ],
+      [
+       505,
+       "Mīmāṁsāmantrarūpiṇī"
+      ],
+      [
+       506,
+       "Taḍāganimnajaṭharā"
+      ],
+      [
+       507,
+       "Śuṣkamāṁsāsthimālinī"
+      ]
+     ],
+     "ws": 79,
+     "agree": "variant",
+     "wsDev": "त्रैलोक्यजननी हृष्टा निर्मांसामलरूपिणी तडागनिम्नजठरा शुष्कमांसास्थिमालिनी"
+    },
+    {
+     "n": 63,
+     "dev": "अवन्तीमथुराहृदया त्रैलोक्यपावनक्षमा व्यक्ताव्यक्तात्मिका मूर्तिः शरभी भीमनादिनी",
+     "iast": "avantīmathurāhṛdayā trailokyapāvanakṣamā vyaktāvyaktātmikā mūrtiḥ śarabhī bhīmanādinī",
+     "names": [
+      [
+       508,
+       "Avantīmathurāhṛdayā"
+      ],
+      [
+       509,
+       "Trailokyapāvanakṣamā"
+      ],
+      [
+       510,
+       "Vyaktāvyaktātmikā Mūrtiḥ"
+      ],
+      [
+       511,
+       "Śarabhī Bhīmanādinī"
+      ]
+     ],
+     "ws": 80,
+     "agree": "variant",
+     "wsDev": "अवन्ती मधुरा हृद्या त्रैलोक्यापावनक्षमा व्यक्ताऽव्यक्ताऽनेकमूर्ती शारभी भीमनादिनी"
+    },
+    {
+     "n": 64,
+     "dev": "क्षेमङ्करी शङ्करी च सर्वसम्मोहकारिणी ऊर्ध्वतेजस्विनी क्लिन्ना महातेजस्विनी तथा",
+     "iast": "kṣemaṅkarī śaṅkarī ca sarvasammohakāriṇī ūrdhvatejasvinī klinnā mahātejasvinī tathā",
+     "names": [
+      [
+       512,
+       "Kṣemaṅkarī"
+      ],
+      [
+       513,
+       "Śaṅkarī Ca"
+      ],
+      [
+       514,
+       "Sarvasammohakāriṇī"
+      ],
+      [
+       515,
+       "Ūrdhvatejasvinī"
+      ],
+      [
+       516,
+       "Klinnā"
+      ],
+      [
+       517,
+       "Mahātejasvinī Tathā"
+      ]
+     ],
+     "ws": 81,
+     "agree": "variant",
+     "wsDev": "क्षेमङ्करी शाङ्करी च सर्वसम्मोहकारिणी ऊर्द्ध्वतेजस्विनी क्लिन्ना महातेजस्विनी तथा"
+    },
+    {
+     "n": 65,
+     "dev": "अद्वैतभोगिनी पूज्या युवती सर्वमङ्गला सर्वप्रियङ्करी भोग्या धरणी पिशिताशना",
+     "iast": "advaitabhoginī pūjyā yuvatī sarvamaṅgalā sarvapriyaṅkarī bhogyā dharaṇī piśitāśanā",
+     "names": [
+      [
+       518,
+       "Advaitabhoginī"
+      ],
+      [
+       519,
+       "Pūjyā"
+      ],
+      [
+       520,
+       "Yuvatī"
+      ],
+      [
+       521,
+       "Sarvamaṅgalā"
+      ],
+      [
+       522,
+       "Sarvapriyaṅkarī"
+      ],
+      [
+       523,
+       "Bhogyā"
+      ],
+      [
+       524,
+       "Dharaṇī"
+      ],
+      [
+       525,
+       "Piśitāśanā"
+      ]
+     ],
+     "ws": 82,
+     "agree": "variant",
+     "wsDev": "अद्वैता योगिनी पूज्या सुरभी सर्वमङ्गला सर्वप्रियङ्करी भोग्या धनिनी पिशिताशना"
+    },
+    {
+     "n": 66,
+     "dev": "भयंकरी पापहरा निष्कलंका वशंकरी आशा तृष्णा चन्द्रकला इन्द्राणी वायुवेगिनी",
+     "iast": "bhayaṃkarī pāpaharā niṣkalaṃkā vaśaṃkarī āśā tṛṣṇā candrakalā indrāṇī vāyuveginī",
+     "names": [
+      [
+       526,
+       "Bhayaṁkarī"
+      ],
+      [
+       527,
+       "Pāpaharā"
+      ],
+      [
+       528,
+       "Niṣkalaṁkā"
+      ],
+      [
+       529,
+       "Vaśaṁkarī"
+      ],
+      [
+       530,
+       "Āśā"
+      ],
+      [
+       531,
+       "Tṛṣṇā"
+      ],
+      [
+       532,
+       "Candrakalā"
+      ],
+      [
+       533,
+       "Indrāṇī"
+      ],
+      [
+       534,
+       "Vāyuveginī"
+      ]
+     ],
+     "ws": 83,
+     "agree": "variant",
+     "wsDev": "भयङ्करी पापहरा निष्कलङ्का वशङ्करी आशा तृष्णा चन्द्रकला निद्राणा वायुवेगिनी"
+    },
+    {
+     "n": 67,
+     "dev": "सहस्रसूर्यसंकाशा चन्द्रकोटिसमप्रभा निशुम्भशुम्भसंहन्त्री रक्तबीजविनाशिनी",
+     "iast": "sahasrasūryasaṃkāśā candrakoṭisamaprabhā niśumbhaśumbhasaṃhantrī raktabījavināśinī",
+     "names": [
+      [
+       535,
+       "Sahasrasūryasaṁkāśā"
+      ],
+      [
+       536,
+       "Candrakoṭisamaprabhā"
+      ],
+      [
+       537,
+       "Niśumbhaśumbhasaṁhantrī"
+      ],
+      [
+       538,
+       "Raktabījavināśinī"
+      ]
+     ],
+     "ws": 84,
+     "agree": "variant",
+     "wsDev": "सहस्रसूर्यसङ्काशा चन्द्रकोटिसमप्रभा निशुम्भशुम्भसंहर्त्री रक्तबीजविनाशिनी"
+    },
+    {
+     "n": 68,
+     "dev": "मधुकैटभहन्त्री च महिषासुरघातिनी वह्निमण्डलमध्यस्था सर्वसत्त्वप्रतिष्ठिता",
+     "iast": "madhukaiṭabhahantrī ca mahiṣāsuraghātinī vahnimaṇḍalamadhyasthā sarvasattvapratiṣṭhitā",
+     "names": [
+      [
+       539,
+       "Madhukaiṭabhahantrī Ca"
+      ],
+      [
+       540,
+       "Mahiṣāsuraghātinī"
+      ],
+      [
+       541,
+       "Vahnimaṇḍalamadhyasthā"
+      ],
+      [
+       542,
+       "Sarvasattvapratiṣṭhitā"
+      ]
+     ],
+     "ws": 85,
+     "agree": "variant",
+     "wsDev": "मधुकैटभसंहर्त्री महिषासुरघातिनी वह्निमण्डलमध्यस्था सर्वसत्त्वप्रतिष्ठिता"
+    },
+    {
+     "n": 69,
+     "dev": "सर्वाचारवती सर्वदेवकन्याधिदेवता दक्षकन्या दक्षयज्ञनाशिनी दुर्गतारिणी",
+     "iast": "sarvācāravatī sarvadevakanyādhidevatā dakṣakanyā dakṣayajñanāśinī durgatāriṇī",
+     "names": [
+      [
+       543,
+       "Sarvācāravatī"
+      ],
+      [
+       544,
+       "Sarvadevakanyādhidevatā"
+      ],
+      [
+       545,
+       "Dakṣakanyā"
+      ],
+      [
+       546,
+       "Dakṣayajñanāśinī"
+      ],
+      [
+       547,
+       "Durgatāriṇī"
+      ]
+     ],
+     "ws": 86,
+     "agree": "same"
+    },
+    {
+     "n": 70,
+     "dev": "इज्या पूज्या विभीर्भूतिः सत्कीर्त्तिर्ब्रह्मरूपिणी रम्भोरूश्चतुराकारा जयन्ती करुणा कुहूः",
+     "iast": "ijyā pūjyā vibhīrbhūtiḥ satkīrttirbrahmarūpiṇī rambhorūścaturākārā jayantī karuṇā kuhūḥ",
+     "names": [
+      [
+       548,
+       "Ijyā"
+      ],
+      [
+       549,
+       "Pūjyā"
+      ],
+      [
+       550,
+       "Vibhīrbhūtiḥ"
+      ],
+      [
+       551,
+       "Satkīrttiḥ"
+      ],
+      [
+       552,
+       "Brahmarūpiṇī"
+      ],
+      [
+       553,
+       "Rambhorūḥ"
+      ],
+      [
+       554,
+       "Caturākārā"
+      ],
+      [
+       555,
+       "Jayantī"
+      ],
+      [
+       556,
+       "Karuṇā"
+      ],
+      [
+       557,
+       "Kuhūḥ"
+      ]
+     ],
+     "ws": 87,
+     "agree": "variant",
+     "wsDev": "इज्या पूज्या विभा भूतिः सत्कीर्तिर्ब्रह्मचारिणी रम्भोरूश्चतुरा राका जयन्ती वरुणा कुहूः"
+    },
+    {
+     "n": 71,
+     "dev": "मनस्विनी देवमाता यशस्या ब्रह्मचारिणी सिद्धिदा वृद्धिदा वृद्धिः सर्वाद्या सर्वदायिनी",
+     "iast": "manasvinī devamātā yaśasyā brahmacāriṇī siddhidā vṛddhidā vṛddhiḥ sarvādyā sarvadāyinī",
+     "names": [
+      [
+       558,
+       "Manasvinī"
+      ],
+      [
+       559,
+       "Devamātā"
+      ],
+      [
+       560,
+       "Yaśasyā"
+      ],
+      [
+       561,
+       "Brahmacāriṇī"
+      ],
+      [
+       562,
+       "Siddhidā"
+      ],
+      [
+       563,
+       "Vṛddhidā"
+      ],
+      [
+       564,
+       "Vṛddhiḥ"
+      ],
+      [
+       565,
+       "Sarvādyā"
+      ],
+      [
+       566,
+       "Sarvadāyinī"
+      ]
+     ],
+     "ws": 88,
+     "agree": "variant",
+     "wsDev": "मनस्विनी देवमाता यशस्या ब्रह्मवादिनी सिद्धिदा वृद्धिदा वृद्धिः सर्वाद्या सर्वदायिनी"
+    },
+    {
+     "n": 72,
+     "dev": "अगाधरूपिणी ध्येया मूलाधारनिवासिनी आज्ञा प्रज्ञा पूर्णमनाश्चन्द्रमुख्यनुकूलिनी",
+     "iast": "agādharūpiṇī dhyeyā mūlādhāranivāsinī ājñā prajñā pūrṇamanāścandramukhyanukūlinī",
+     "names": [
+      [
+       567,
+       "Agādharūpiṇī"
+      ],
+      [
+       568,
+       "Dhyeyā"
+      ],
+      [
+       569,
+       "Mūlādhāranivāsinī"
+      ],
+      [
+       570,
+       "Ājñā"
+      ],
+      [
+       571,
+       "Prajñā"
+      ],
+      [
+       572,
+       "Pūrṇamanāḥ"
+      ],
+      [
+       573,
+       "Candramukhyanukūlinī"
+      ]
+     ],
+     "ws": 89,
+     "agree": "variant",
+     "wsDev": "आधाररूपिणी ध्येया मूलाधारनिवासिनी आज्ञा प्रज्ञा पूर्णमना चन्द्रमुख्यनुकूलिनी"
+    },
+    {
+     "n": 73,
+     "dev": "वावदूका निम्ननाभिः सत्यसन्धा दृढव्रता आन्वीक्षिकी दण्डनीतिस्त्रयी त्रिदिवसुन्दरी",
+     "iast": "vāvadūkā nimnanābhiḥ satyasandhā dṛḍhavratā ānvīkṣikī daṇḍanītistrayī tridivasundarī",
+     "names": [
+      [
+       574,
+       "Vāvadūkā"
+      ],
+      [
+       575,
+       "Nimnanābhiḥ"
+      ],
+      [
+       576,
+       "Satyasandhā"
+      ],
+      [
+       577,
+       "Dṛḍhavratā"
+      ],
+      [
+       578,
+       "Ānvīkṣikī"
+      ],
+      [
+       579,
+       "Daṇḍanīti"
+      ],
+      [
+       580,
+       "Trayī"
+      ],
+      [
+       581,
+       "Tridivasundarī"
+      ]
+     ],
+     "ws": 90,
+     "agree": "same"
+    },
+    {
+     "n": 74,
+     "dev": "ज्वलिनी ज्वालिनी शैलतनया विन्ध्यवासिनी प्रत्यया खेचरी धैर्या तुरीया विमलातुरा",
+     "iast": "jvalinī jvālinī śailatanayā vindhyavāsinī pratyayā khecarī dhairyā turīyā vimalāturā",
+     "names": [
+      [
+       582,
+       "Jvalinī"
+      ],
+      [
+       583,
+       "Jvālinī"
+      ],
+      [
+       584,
+       "Śailatanayā"
+      ],
+      [
+       585,
+       "Vindhyavāsinī"
+      ],
+      [
+       586,
+       "Pratyayā"
+      ],
+      [
+       587,
+       "Khecarī"
+      ],
+      [
+       588,
+       "Dhairyā"
+      ],
+      [
+       589,
+       "Turīyā"
+      ],
+      [
+       590,
+       "Vimalāturā"
+      ]
+     ],
+     "ws": 91,
+     "agree": "variant",
+     "wsDev": "ज्वालिनी ज्वलिनी शैलतनया विन्ध्यवासिनी प्रत्यया खेचरी धैर्या तुरीया विमलाऽऽतुरा"
+    },
+    {
+     "n": 75,
+     "dev": "प्रगल्भा वारुणीच्छाया शशिनी विस्फुलिङ्गिनी भक्तिः सिद्धिः सदा प्रीतिः प्राकाम्या महिमाणिमा",
+     "iast": "pragalbhā vāruṇīcchāyā śaśinī visphuliṅginī bhaktiḥ siddhiḥ sadā prītiḥ prākāmyā mahimāṇimā",
+     "names": [
+      [
+       591,
+       "Pragalbhā"
+      ],
+      [
+       592,
+       "Vāruṇīcchāyā"
+      ],
+      [
+       593,
+       "Śaśinī"
+      ],
+      [
+       594,
+       "Visphuliṅginī"
+      ],
+      [
+       595,
+       "Bhaktiḥ"
+      ],
+      [
+       596,
+       "Siddhiḥ"
+      ],
+      [
+       597,
+       "Sadāprītiḥ"
+      ],
+      [
+       598,
+       "Prākāmyā"
+      ],
+      [
+       599,
+       "Mahimāṇimā"
+      ]
+     ],
+     "ws": 92,
+     "agree": "variant",
+     "wsDev": "प्रगल्भा वारुणी क्षामा दर्शिनी विस्फुलिङ्गिनी भक्तिः सिद्धिः सदाप्राप्तिः प्रकाम्या महिमाऽणिमा"
+    },
+    {
+     "n": 76,
+     "dev": "इच्छासिद्धिर्वशित्वा च ईशित्वोर्ध्वनिवासिनी लघिमा चैव गायत्री सावित्री भुवनेश्वरी",
+     "iast": "icchāsiddhirvaśitvā ca īśitvordhvanivāsinī laghimā caiva gāyatrī sāvitrī bhuvaneśvarī",
+     "names": [
+      [
+       600,
+       "Icchāsiddhiḥ"
+      ],
+      [
+       601,
+       "Vaśitvā Ca"
+      ],
+      [
+       602,
+       "Īśitvordhvanivāsinī"
+      ],
+      [
+       603,
+       "Laghimā Caiva"
+      ],
+      [
+       604,
+       "Gāyatrī"
+      ],
+      [
+       605,
+       "Sāvitrī"
+      ],
+      [
+       606,
+       "Bhuvaneśvarī"
+      ]
+     ],
+     "ws": 93,
+     "agree": "variant",
+     "wsDev": "ईक्षासिद्धिर्वशित्वा च ईशित्वोर्ध्वनिवासिनी लघिमा चैव सावित्री गायत्री भुवनेश्वरी"
+    },
+    {
+     "n": 77,
+     "dev": "मनोहरा चिता दिव्या देव्युदारा मनोरमा पिङ्गला कपिला जिह्वा रसज्ञा रसिका रमा",
+     "iast": "manoharā citā divyā devyudārā manoramā piṅgalā kapilā jihvā rasajñā rasikā ramā",
+     "names": [
+      [
+       607,
+       "Manoharā"
+      ],
+      [
+       608,
+       "Citā"
+      ],
+      [
+       609,
+       "Divyā"
+      ],
+      [
+       610,
+       "Devyudārā"
+      ],
+      [
+       611,
+       "Manoramā"
+      ],
+      [
+       612,
+       "Piṅgalā"
+      ],
+      [
+       613,
+       "Kapilā"
+      ],
+      [
+       614,
+       "Jihvārasajñā"
+      ],
+      [
+       615,
+       "Rasikā"
+      ],
+      [
+       616,
+       "Ramā"
+      ]
+     ],
+     "ws": 94,
+     "agree": "variant",
+     "wsDev": "मनोहरा चिता दिव्या देव्युदारा मनोरमा पिङ्गला कपिला जिह्वा रसज्ञा रसिका रसा"
+    },
+    {
+     "n": 78,
+     "dev": "सुषुम्नेदायोगवती गान्धारी नरकान्तका पाञ्चाली रुक्मिणी राधा राध्या भामा च राधिका",
+     "iast": "suṣumnedāyogavatī gāndhārī narakāntakā pāñcālī rukmiṇī rādhā rādhyā bhāmā ca rādhikā",
+     "names": [
+      [
+       617,
+       "Suṣumnedāyogavatī"
+      ],
+      [
+       618,
+       "Gāndhārī"
+      ],
+      [
+       619,
+       "Narakāntakā"
+      ],
+      [
+       620,
+       "Pāñcālī"
+      ],
+      [
+       621,
+       "Rukmiṇī"
+      ],
+      [
+       622,
+       "Rādhā"
+      ],
+      [
+       623,
+       "Rādhyā"
+      ],
+      [
+       624,
+       "Bhāmā Ca"
+      ],
+      [
+       625,
+       "Rādhikā"
+      ]
+     ],
+     "ws": 95,
+     "agree": "variant",
+     "wsDev": "सुषुम्नेडा योगवती गान्धारी नवकान्तका पाञ्चाली रुक्मिणी राधा राध्या भामा च राधिका"
+    },
+    {
+     "n": 79,
+     "dev": "अमृता तुलसी वृन्दा कैटभी कपटेश्वरी उग्रचण्डेश्वरी वीरजननी वीरसुन्दरी",
+     "iast": "amṛtā tulasī vṛndā kaiṭabhī kapaṭeśvarī ugracaṇḍeśvarī vīrajananī vīrasundarī",
+     "names": [
+      [
+       626,
+       "Amṛtā"
+      ],
+      [
+       627,
+       "Tulasī"
+      ],
+      [
+       628,
+       "Vṛndā"
+      ],
+      [
+       629,
+       "Kaiṭabhī"
+      ],
+      [
+       630,
+       "Kapaṭeśvarī"
+      ],
+      [
+       631,
+       "Ugracaṇḍeśvarī"
+      ],
+      [
+       632,
+       "Vīrajananī"
+      ],
+      [
+       633,
+       "Vīrasundarī"
+      ]
+     ],
+     "ws": 96,
+     "agree": "same"
+    },
+    {
+     "n": 80,
+     "dev": "उग्रतारा यशोदाख्या देवकी देवमानिता निरंजना चिता देवी क्रोधिनी कुलदीपिका",
+     "iast": "ugratārā yaśodākhyā devakī devamānitā niraṃjanā citā devī krodhinī kuladīpikā",
+     "names": [
+      [
+       634,
+       "Ugratārā"
+      ],
+      [
+       635,
+       "Yaśodākhyā"
+      ],
+      [
+       636,
+       "Devakī"
+      ],
+      [
+       637,
+       "Devamānitā"
+      ],
+      [
+       638,
+       "Niraṁjanā Citā"
+      ],
+      [
+       639,
+       "Devī"
+      ],
+      [
+       640,
+       "Krodhinī"
+      ],
+      [
+       641,
+       "Kuladīpikā"
+      ]
+     ],
+     "ws": 97,
+     "agree": "variant",
+     "wsDev": "उग्रतारा यशोदाख्या देवकी देवमानिता निरञ्जना चित्रदेवी क्रोधिनी कुलदीपिका"
+    },
+    {
+     "n": 81,
+     "dev": "कुलवागीश्वरी ज्वाला मातृका द्रावणी द्रवा योगेश्वरी महामारी भ्रामरी बिन्दुरूपिणी",
+     "iast": "kulavāgīśvarī jvālā mātṛkā drāvaṇī dravā yogeśvarī mahāmārī bhrāmarī bindurūpiṇī",
+     "names": [
+      [
+       642,
+       "Kulavāgīśvarī"
+      ],
+      [
+       643,
+       "Jvālā"
+      ],
+      [
+       644,
+       "Mātṛkā"
+      ],
+      [
+       645,
+       "Drāvaṇī"
+      ],
+      [
+       646,
+       "Dravā"
+      ],
+      [
+       647,
+       "Yogeśvarī"
+      ],
+      [
+       648,
+       "Mahāmārī"
+      ],
+      [
+       649,
+       "Bhrāmarī"
+      ],
+      [
+       650,
+       "Bindurūpiṇī"
+      ]
+     ],
+     "ws": 98,
+     "agree": "variant",
+     "wsDev": "कुलरागीश्वरी ज्वाला मात्रिका द्राविणी द्रवा योगिश्वरी महामारी भ्रामरी बिन्दुरूपिणी"
+    },
+    {
+     "n": 82,
+     "dev": "दूती प्राणेश्वरी गुप्ता बहुला डामरी प्रभा कुब्जिका ज्ञानिनी ज्येष्ठा भुशुण्डी प्रकटाकृतिः",
+     "iast": "dūtī prāṇeśvarī guptā bahulā ḍāmarī prabhā kubjikā jñāninī jyeṣṭhā bhuśuṇḍī prakaṭākṛtiḥ",
+     "names": [
+      [
+       651,
+       "Dūtī"
+      ],
+      [
+       652,
+       "Prāṇeśvarī"
+      ],
+      [
+       653,
+       "Guptā"
+      ],
+      [
+       654,
+       "Bahulā"
+      ],
+      [
+       655,
+       "Ḍāmarī"
+      ],
+      [
+       656,
+       "Prabhā"
+      ],
+      [
+       657,
+       "Kubjikā"
+      ],
+      [
+       658,
+       "Jñāninī"
+      ],
+      [
+       659,
+       "Jyeṣṭhā"
+      ],
+      [
+       660,
+       "Bhuśuṇḍī"
+      ],
+      [
+       661,
+       "Prakaṭākṛtiḥ"
+      ]
+     ],
+     "ws": 99,
+     "agree": "same"
+    },
+    {
+     "n": 83,
+     "dev": "द्राविणी गोपिनी माया कामबीजेश्वरी प्रिया शाकम्भरी कोकनदा सुशीला च तिलोत्तमा",
+     "iast": "drāviṇī gopinī māyā kāmabījeśvarī priyā śākambharī kokanadā suśīlā ca tilottamā",
+     "names": [
+      [
+       662,
+       "Drāviṇī"
+      ],
+      [
+       663,
+       "Gopinī"
+      ],
+      [
+       664,
+       "Māyā"
+      ],
+      [
+       665,
+       "Kāmabījeśvarī"
+      ],
+      [
+       666,
+       "Priyā"
+      ],
+      [
+       667,
+       "Śākambharī"
+      ],
+      [
+       668,
+       "Kokanadā"
+      ],
+      [
+       669,
+       "Suśīlā Ca"
+      ],
+      [
+       670,
+       "Tilottamā"
+      ]
+     ],
+     "ws": 100,
+     "agree": "variant",
+     "wsDev": "द्राविणी गोपिनी माया कामबीजेश्वरी प्रिया शाकम्भरी कोकनदा सुसत्या च तिलोत्तमा"
+    },
+    {
+     "n": 84,
+     "dev": "अमेयविक्रमाक्रूरा सम्पच्छीलातिविक्रमा स्वस्तिहव्यवहा प्रीतिरूष्मा धूम्रार्चिरङ्गदा",
+     "iast": "ameyavikramākrūrā sampacchīlātivikramā svastihavyavahā prītirūṣmā dhūmrārciraṅgadā",
+     "names": [
+      [
+       671,
+       "Ameyavikramākrūrā"
+      ],
+      [
+       672,
+       "Sampacchīlātivikramā"
+      ],
+      [
+       673,
+       "Svastihavyavahā"
+      ],
+      [
+       674,
+       "Prīti"
+      ],
+      [
+       675,
+       "Ūṣmā"
+      ],
+      [
+       676,
+       "Dhūmrārciraṅgadā"
+      ]
+     ],
+     "ws": 101,
+     "agree": "variant",
+     "wsDev": "अमेया विक्रमा क्रूरा सम्यक्छीला त्रिविक्रमा स्वस्तिर्हव्यवहा प्रीतिरुक्मा धूम्रार्चिरङ्गदा"
+    },
+    {
+     "n": 85,
+     "dev": "तपिनी तापिनी विश्वा भोगदा भोगधारिणी त्रिखण्डा बोधिनी वश्या सकला विश्वरूपिणी",
+     "iast": "tapinī tāpinī viśvā bhogadā bhogadhāriṇī trikhaṇḍā bodhinī vaśyā sakalā viśvarūpiṇī",
+     "names": [
+      [
+       677,
+       "Tapinī"
+      ],
+      [
+       678,
+       "Tāpinī"
+      ],
+      [
+       679,
+       "Viśvā"
+      ],
+      [
+       680,
+       "Bhogadā"
+      ],
+      [
+       681,
+       "Bhogadhāriṇī"
+      ],
+      [
+       682,
+       "Trikhaṇḍā"
+      ],
+      [
+       683,
+       "Bodhinī"
+      ],
+      [
+       684,
+       "Vaśyā"
+      ],
+      [
+       685,
+       "Sakalā"
+      ],
+      [
+       686,
+       "Viśvarūpiṇī"
+      ],
+      [
+       687,
+       "Anaṅgakusumā"
+      ],
+      [
+       688,
+       "Mahāmudrā"
+      ],
+      [
+       689,
+       "Vaśinī"
+      ],
+      [
+       690,
+       "Yogarūpiṇī"
+      ],
+      [
+       691,
+       "Anaṅgakusumā"
+      ],
+      [
+       692,
+       "Anaṅgamekhalā"
+      ],
+      [
+       693,
+       "Anaṅgarūpiṇī"
+      ],
+      [
+       694,
+       "Anaṅgamadanā"
+      ]
+     ],
+     "ws": 103,
+     "agree": "differs",
+     "wsDev": "तपिनी तापिनी विश्वभोगदा धारिणी धरा त्रिखण्डा रोधिनी वश्या सकला शब्दरूपिणी १०२ बीजरुपा महामुद्रा वशिनी योगरूपिणी अनङ्गकुसुमाऽनङ्गमेखलाऽनङ्गरूपिणी"
+    },
+    {
+     "n": 87,
+     "dev": "बीजरूपा महामुद्रा वशिनी योगरूपिणी अनङ्गमालिनी कामेश्वरी सर्वार्थसाधिका",
+     "iast": "bījarūpā mahāmudrā vaśinī yogarūpiṇī anaṅgamālinī kāmeśvarī sarvārthasādhikā",
+     "names": [
+      [
+       695,
+       "Anaṅgarekhā"
+      ],
+      [
+       696,
+       "Anaṅgāṅkuśeśvarī"
+      ],
+      [
+       697,
+       "Anaṅgamālinī"
+      ],
+      [
+       698,
+       "Kāmeśvarī"
+      ],
+      [
+       699,
+       "Sarvārthasādhikā"
+      ]
+     ],
+     "ws": 104,
+     "agree": "differs",
+     "wsDev": "अनङ्गमदनाऽनङ्गरेखाऽनङ्गकुशेश्वरी अनङ्गमालिनी कामेश्वरी सर्वार्थसाधिका"
+    },
+    {
+     "n": 88,
+     "dev": "सर्वतंत्रमयी मोदिन्यरुणानङ्गरूपिणी वज्रेश्वरी च जननी सर्वदुःखाक्षयंकरी",
+     "iast": "sarvataṃtramayī modinyaruṇānaṅgarūpiṇī vajreśvarī ca jananī sarvaduḥkhākṣayaṃkarī",
+     "names": [
+      [
+       700,
+       "Sarvataṁtramayī"
+      ],
+      [
+       701,
+       "Modinyaruṇānaṅgarūpiṇī"
+      ],
+      [
+       702,
+       "Vajreśvarī Ca"
+      ],
+      [
+       703,
+       "Jananī"
+      ],
+      [
+       704,
+       "Sarvaduḥkhākṣayaṁkarī"
+      ]
+     ],
+     "ws": 105,
+     "agree": "differs",
+     "wsDev": "सर्वतन्त्रमयी सर्वमोदिन्यानन्दरूपिणी वज्रेश्वरी च जयिनी सर्वदुःखक्षयङ्करी"
+    },
+    {
+     "n": 89,
+     "dev": "षडङ्गयुवती योगयुक्ता ज्वालांशुमालिनी दुराशया दुराधर्षा दुर्ज्ञेया दुर्गरूपिणी",
+     "iast": "ṣaḍaṅgayuvatī yogayuktā jvālāṃśumālinī durāśayā durādharṣā durjñeyā durgarūpiṇī",
+     "names": [
+      [
+       705,
+       "Ṣaḍaṅgayuvatī"
+      ],
+      [
+       706,
+       "Yogayuktā"
+      ],
+      [
+       707,
+       "Jvālāṁśumālinī"
+      ],
+      [
+       708,
+       "Durāśayā"
+      ],
+      [
+       709,
+       "Durādharṣā"
+      ],
+      [
+       710,
+       "Durjñeyā"
+      ],
+      [
+       711,
+       "Durgarūpiṇī"
+      ]
+     ],
+     "ws": 106,
+     "agree": "variant",
+     "wsDev": "षडङ्गयुवती योगेयुक्ता ज्वालांशुमालिनी दुराशया दुराधारा दुर्जया दुर्गरूपिणी"
+    },
+    {
+     "n": 90,
+     "dev": "दुरन्ता दुष्कृतिहरा दुर्ध्येया दुरतिक्रमा हंसेश्वरी त्रिकोणस्था शाकम्भर्यनुकम्पिनी",
+     "iast": "durantā duṣkṛtiharā durdhyeyā duratikramā haṃseśvarī trikoṇasthā śākambharyanukampinī",
+     "names": [
+      [
+       712,
+       "Durantā"
+      ],
+      [
+       713,
+       "Duṣkṛtiharā"
+      ],
+      [
+       714,
+       "Durdhyeyā"
+      ],
+      [
+       715,
+       "Duratikramā"
+      ],
+      [
+       716,
+       "Haṁseśvarī"
+      ],
+      [
+       717,
+       "Trikoṇasthā"
+      ],
+      [
+       718,
+       "Śākambharyanukampinī"
+      ]
+     ],
+     "ws": 107,
+     "agree": "variant",
+     "wsDev": "दुरन्ता दुष्कृतिहरा दुर्ध्येया दुरतिक्रमा हंसेश्वरी त्रिलोकस्था शाकम्भर्यनुरागिणी"
+    },
+    {
+     "n": 91,
+     "dev": "त्रिकोणनिलया नित्य परमामृतरंजिता महाविद्येश्वरी श्वेता भेरुण्डा कुलसुन्दरी",
+     "iast": "trikoṇanilayā nitya paramāmṛtaraṃjitā mahāvidyeśvarī śvetā bheruṇḍā kulasundarī",
+     "names": [
+      [
+       719,
+       "Trikoṇanilayā"
+      ],
+      [
+       720,
+       "Nitya"
+      ],
+      [
+       721,
+       "Paramāmṛtaraṁjitā"
+      ],
+      [
+       722,
+       "Mahāvidyeśvarī"
+      ],
+      [
+       723,
+       "Śvetā"
+      ],
+      [
+       724,
+       "Bheruṇḍā"
+      ],
+      [
+       725,
+       "Kulasundarī"
+      ]
+     ],
+     "ws": 108,
+     "agree": "variant",
+     "wsDev": "त्रिकोणनिलया नित्या परमामृतरञ्जिता महाविद्येश्वरी श्वेता भेरुण्डा कुलसुन्दरी"
+    },
+    {
+     "n": 92,
+     "dev": "त्वरिता भक्तिसंयुक्ता भक्तिवश्या सनातनी भक्तानन्दमयी भक्तभाविता भक्तशङ्करी",
+     "iast": "tvaritā bhaktisaṃyuktā bhaktivaśyā sanātanī bhaktānandamayī bhaktabhāvitā bhaktaśaṅkarī",
+     "names": [
+      [
+       726,
+       "Tvaritā"
+      ],
+      [
+       727,
+       "Bhaktisaṁyuktā"
+      ],
+      [
+       728,
+       "Bhaktivaśyā"
+      ],
+      [
+       729,
+       "Sanātanī"
+      ],
+      [
+       730,
+       "Bhaktānandamayī"
+      ],
+      [
+       731,
+       "Bhaktabhāvitā"
+      ],
+      [
+       732,
+       "Bhaktaśaṅkarī"
+      ]
+     ],
+     "ws": 109,
+     "agree": "same"
+    },
+    {
+     "n": 93,
+     "dev": "सर्वसौन्दर्यनिलया सर्वसौभाग्यशालिनी सर्वसम्भोगभवनी सर्वसौख्यानुरूपिणी",
+     "iast": "sarvasaundaryanilayā sarvasaubhāgyaśālinī sarvasambhogabhavanī sarvasaukhyānurūpiṇī",
+     "names": [
+      [
+       733,
+       "Sarvasaundaryanilayā"
+      ],
+      [
+       734,
+       "Sarvasaubhāgyaśālinī"
+      ],
+      [
+       735,
+       "Sarvasambhogabhavanī"
+      ],
+      [
+       736,
+       "Sarvasaukhyānurūpiṇī"
+      ]
+     ],
+     "ws": 110,
+     "agree": "variant",
+     "wsDev": "सर्वसौन्दर्यनिलया सर्वसौभाग्यशालिनी सर्वसम्भोगभवना सर्वसौख्यानुरूपिणी"
+    },
+    {
+     "n": 94,
+     "dev": "कुमारीपूजनरता कुमारीव्रतचारिणी कुमारी भक्तिसुखिनी कुमारीरूपधारिणी",
+     "iast": "kumārīpūjanaratā kumārīvratacāriṇī kumārī bhaktisukhinī kumārīrūpadhāriṇī",
+     "names": [
+      [
+       737,
+       "Kumārīpūjanaratā"
+      ],
+      [
+       738,
+       "Kumārīvratacāriṇī"
+      ],
+      [
+       739,
+       "Kumārī"
+      ],
+      [
+       740,
+       "Bhaktisukhinī"
+      ],
+      [
+       741,
+       "Kumārīrūpadhāriṇī"
+      ]
+     ],
+     "ws": 111,
+     "agree": "same"
+    },
+    {
+     "n": 95,
+     "dev": "कुमारीपूजकप्रीता कुमारीप्रीतिदप्रिया कुमारीसेवकासंगा कुमारीसेवकालया",
+     "iast": "kumārīpūjakaprītā kumārīprītidapriyā kumārīsevakāsaṃgā kumārīsevakālayā",
+     "names": [
+      [
+       742,
+       "Kumārīpūjakaprītā"
+      ],
+      [
+       743,
+       "Kumārīprītidapriyā"
+      ],
+      [
+       744,
+       "Kumārīsevakāsaṁgā"
+      ],
+      [
+       745,
+       "Kumārīsevakālayā"
+      ]
+     ],
+     "ws": 112,
+     "agree": "same"
+    },
+    {
+     "n": 96,
+     "dev": "आनन्दभैरवी बालभैरवी बटुभैरवी श्मशानभैरवी कालभैरवी पुरभैरवी",
+     "iast": "ānandabhairavī bālabhairavī baṭubhairavī śmaśānabhairavī kālabhairavī purabhairavī",
+     "names": [
+      [
+       746,
+       "Ānandabhairavī"
+      ],
+      [
+       747,
+       "Bālabhairavī"
+      ],
+      [
+       748,
+       "Baṭubhairavī"
+      ],
+      [
+       749,
+       "Śmaśānabhairavī"
+      ],
+      [
+       750,
+       "Kālabhairavī"
+      ],
+      [
+       751,
+       "Purabhairavī"
+      ]
+     ],
+     "ws": 113,
+     "agree": "same"
+    },
+    {
+     "n": 97,
+     "dev": "महाभैरवपत्नी च परमानन्दभैरवी सुरानन्दभैरवी च उन्मत्तानन्दभैरवी",
+     "iast": "mahābhairavapatnī ca paramānandabhairavī surānandabhairavī ca unmattānandabhairavī",
+     "names": [
+      [
+       752,
+       "Mahābhairavapatnī Ca"
+      ],
+      [
+       753,
+       "Paramānandabhairavī"
+      ],
+      [
+       754,
+       "Surānandabhairavī Ca"
+      ],
+      [
+       755,
+       "Unmattānandabhairavī"
+      ]
+     ],
+     "ws": 114,
+     "agree": "variant",
+     "wsDev": "महाभैरवपत्नी च परमानन्दभैरवी सुरानन्दभैरवी च उन्मादानन्दभैरवी"
+    },
+    {
+     "n": 98,
+     "dev": "मुक्त्यानन्दभैरवी च तथा तरुणभैरवी ज्ञानानन्दभैरवी च अमृताननदभैरवी",
+     "iast": "muktyānandabhairavī ca tathā taruṇabhairavī jñānānandabhairavī ca amṛtānanadabhairavī",
+     "names": [
+      [
+       756,
+       "Muktyānandabhairavī Ca Tathā"
+      ],
+      [
+       757,
+       "Taruṇabhairavī"
+      ],
+      [
+       758,
+       "Jñānānandabhairavī Ca"
+      ],
+      [
+       759,
+       "Amṛtānanadabhairavī"
+      ]
+     ],
+     "ws": 115,
+     "agree": "variant",
+     "wsDev": "यज्ञानन्दभैरवी च तथा तरुणभैरवी ज्ञानानन्दभैरवी च अमृतानन्दभैरवी"
+    },
+    {
+     "n": 99,
+     "dev": "महाभयंकरी तीव्रा तीव्रवेगा तरस्विनी त्रिपुरा परमेशानी सुन्दरी पुरसुन्दरी",
+     "iast": "mahābhayaṃkarī tīvrā tīvravegā tarasvinī tripurā parameśānī sundarī purasundarī",
+     "names": [
+      [
+       760,
+       "Mahābhayaṁkarī"
+      ],
+      [
+       761,
+       "Tīvrā"
+      ],
+      [
+       762,
+       "Tīvravegā"
+      ],
+      [
+       763,
+       "Tarasvinī"
+      ],
+      [
+       764,
+       "Tripurā"
+      ],
+      [
+       765,
+       "Parameśānī"
+      ],
+      [
+       766,
+       "Sundarī"
+      ],
+      [
+       767,
+       "Purasundarī"
+      ]
+     ],
+     "ws": 116,
+     "agree": "same"
+    },
+    {
+     "n": 100,
+     "dev": "त्रिपुरेश्वरी पञ्चदशी पञ्चमी पुरवासिनी महासप्तदशी चैवा षोडशी त्रिपुरेश्वरी",
+     "iast": "tripureśvarī pañcadaśī pañcamī puravāsinī mahāsaptadaśī caivā ṣoḍaśī tripureśvarī",
+     "names": [
+      [
+       768,
+       "Tripureśvarī"
+      ],
+      [
+       769,
+       "Pañcadaśī"
+      ],
+      [
+       770,
+       "Pañcamī"
+      ],
+      [
+       771,
+       "Puravāsinī"
+      ],
+      [
+       772,
+       "Mahāsaptadaśī Caivā"
+      ],
+      [
+       773,
+       "Ṣoḍaśī"
+      ],
+      [
+       774,
+       "Tripureśvarī"
+      ]
+     ],
+     "ws": 117,
+     "agree": "variant",
+     "wsDev": "त्रिपुरेशी पञ्चदशी पञ्चमी पुरवासिनी महासप्तदशी चैव षोडशी त्रिपुरेश्वरी"
+    },
+    {
+     "n": 101,
+     "dev": "महांकुशस्वरूपा च महाचक्रेश्वरी तथा नवचक्रेश्वरी चक्रेश्वरी त्रिपुरमालिनी",
+     "iast": "mahāṃkuśasvarūpā ca mahācakreśvarī tathā navacakreśvarī cakreśvarī tripuramālinī",
+     "names": [
+      [
+       775,
+       "Mahāṁkuśasvarūpā Ca"
+      ],
+      [
+       776,
+       "Mahācakreśvarī Tathā"
+      ],
+      [
+       777,
+       "Navacakreśvarī"
+      ],
+      [
+       778,
+       "Cakreśvarī"
+      ],
+      [
+       779,
+       "Tripuramālinī"
+      ]
+     ],
+     "ws": 118,
+     "agree": "same"
+    },
+    {
+     "n": 102,
+     "dev": "राजचक्रेश्वरी वीरा महात्रिपुरसुन्दरी सिन्दूरपूररुचिरा श्रीमत्त्रिपुरसुन्दरी",
+     "iast": "rājacakreśvarī vīrā mahātripurasundarī sindūrapūrarucirā śrīmattripurasundarī",
+     "names": [
+      [
+       780,
+       "Rājacakreśvarī"
+      ],
+      [
+       781,
+       "Vīrā"
+      ],
+      [
+       782,
+       "Mahātripurasundarī"
+      ],
+      [
+       783,
+       "Sindūrapūrarucirā"
+      ],
+      [
+       784,
+       "Śrīmattripurasundarī"
+      ]
+     ],
+     "ws": 119,
+     "agree": "variant",
+     "wsDev": "राजचक्रेश्वरी राज्ञी महात्रिपुरसुन्दरी सिन्दूरपूररुचिरा श्रीमत्त्रिपुरसुन्दरी"
+    },
+    {
+     "n": 103,
+     "dev": "सर्वाङ्गसुन्दरी रक्ता रक्तवस्त्रोत्तरीयका यवा यावकसिन्दूररक्तचन्दनधारिणी",
+     "iast": "sarvāṅgasundarī raktā raktavastrottarīyakā yavā yāvakasindūraraktacandanadhāriṇī",
+     "names": [
+      [
+       785,
+       "Sarvāṅgasundarī"
+      ],
+      [
+       786,
+       "Raktā"
+      ],
+      [
+       787,
+       "Raktavastrottarīyakā"
+      ],
+      [
+       788,
+       "Yavā"
+      ],
+      [
+       789,
+       "Yāvakasindūraraktacandanadhāriṇī"
+      ]
+     ],
+     "ws": 120,
+     "agree": "same"
+    },
+    {
+     "n": 104,
+     "dev": "यवायावकसिन्दूररक्तचन्दनरूपहृक् चमरी वाचकुटिलनिर्मलश्यामकेशिनी",
+     "iast": "yavāyāvakasindūraraktacandanarūpahṛk camarī vācakuṭilanirmalaśyāmakeśinī",
+     "names": [
+      [
+       790,
+       "Yavāyāvakasindūraraktacandanarūpahṛk"
+      ],
+      [
+       791,
+       "Camarī"
+      ],
+      [
+       792,
+       "Vācakuṭilanirmalaśyāmakeśinī"
+      ]
+     ],
+     "ws": 121,
+     "agree": "variant",
+     "wsDev": "यवायावकसिन्दूररक्तचन्दनरूपधृक् चमरीबालकुटिलनिर्मलश्यामकेशिनी"
+    },
+    {
+     "n": 105,
+     "dev": "वज्रमौक्तिकरत्नाद्यकिरीटमुकुटोज्ज्वला रत्नकुण्डलसंयुक्तस्फुरद्गण्डमनोरमा",
+     "iast": "vajramauktikaratnādyakirīṭamukuṭojjvalā ratnakuṇḍalasaṃyuktasphuradgaṇḍamanoramā",
+     "names": [
+      [
+       793,
+       "Vajramauktikaratnādyakirīṭamukuṭojjvalā"
+      ],
+      [
+       794,
+       "Ratnakuṇḍalasaṃyuktasphuradgaṇḍamanoramā"
+      ]
+     ],
+     "ws": 122,
+     "agree": "variant",
+     "wsDev": "वज्रमौक्तिकरत्नाढ्या किरीटकुण्डलोज्ज्वला रत्नकुण्डलसंयुक्ता स्फुरद्गण्डमनोरमा"
+    },
+    {
+     "n": 106,
+     "dev": "कुञ्जरेश्वरकुम्भोत्थमुक्तारञ्जितनासिका मुक्ताविद्रूममाणिक्यहाराध्यस्तनमण्डला",
+     "iast": "kuñjareśvarakumbhotthamuktārañjitanāsikā muktāvidrūmamāṇikyahārādhyastanamaṇḍalā",
+     "names": [
+      [
+       795,
+       "Kuñjareśvarakumbhotthamuktārañjitanāsikā"
+      ],
+      [
+       796,
+       "Muktāvidrūmamāṇikyahārādhyastanamaṇḍalā"
+      ]
+     ],
+     "ws": 123,
+     "agree": "variant",
+     "wsDev": "कुञ्जरेश्वरकुम्भोत्थमुक्तारञ्जितनासिका मुक्ताविद्रुममाणिक्यहाराद्यस्तनमण्डला"
+    },
+    {
+     "n": 107,
+     "dev": "सूर्यकान्तेन्दुकान्ताध्यस्पर्शाश्मकण्टभूषणा बीजपूरस्फुरद्बीजदन्तपंक्तिरनुत्तमा",
+     "iast": "sūryakāntendukāntādhyasparśāśmakaṇṭabhūṣaṇā bījapūrasphuradbījadantapaṃktiranuttamā",
+     "names": [
+      [
+       797,
+       "Sūryakāntendukāntādhyasparśāśmakaṇṭabhūṣaṇā"
+      ],
+      [
+       798,
+       "Bījapūrasphuradbījadantapaṁktiranuttamā"
+      ]
+     ],
+     "ws": 124,
+     "agree": "variant",
+     "wsDev": "सूर्यकान्तेन्दुकान्ताढ्या स्पर्शाश्मगलभूषणा बीजपूरस्फुरद्बीजदन्तपङ्क्तिरनुत्तमा"
+    },
+    {
+     "n": 108,
+     "dev": "कामकोदण्डकाभुग्नभ्रूयुगाक्षिप्रवर्तिनी मातङ्गकुम्भवक्षोजा लसत्कोकनदेक्षणा",
+     "iast": "kāmakodaṇḍakābhugnabhrūyugākṣipravartinī mātaṅgakumbhavakṣojā lasatkokanadekṣaṇā",
+     "names": [
+      [
+       799,
+       "Kāmakodaṇḍakābhugnabhrūyugākṣipravartinī"
+      ],
+      [
+       800,
+       "Mātaṅgakumbhavakṣojā"
+      ],
+      [
+       801,
+       "Lasatkokanadekṣaṇā"
+      ]
+     ],
+     "ws": 125,
+     "agree": "variant",
+     "wsDev": "कामकोदण्डकाभुग्नभ्रूकटाक्षप्रवर्षिणी bhugna curved मातङ्गकुम्भवक्षोजा लसत्कनकदक्षिणा"
+    },
+    {
+     "n": 109,
+     "dev": "मनोज्ञशष्कुलीकर्णा हंसीगतिविडम्बिनी पद्मरागांगदद्योतद्दोश्चतुष्कप्रकाशिनी",
+     "iast": "manojñaśaṣkulīkarṇā haṃsīgativiḍambinī padmarāgāṃgadadyotaddoścatuṣkaprakāśinī",
+     "names": [
+      [
+       802,
+       "Manojñaśaṣkulīkarṇā"
+      ],
+      [
+       803,
+       "Haṃsīgativiḍambinī"
+      ],
+      [
+       804,
+       "Padmarāgāṁgadadyotaddoścatuṣkaprakāśinī"
+      ]
+     ],
+     "ws": 126,
+     "agree": "same"
+    },
+    {
+     "n": 110,
+     "dev": "नानामणिपरिस्फूर्यच्छुद्धकाञ्चनकंकणा नागेन्द्रदन्तनिर्माणवलयाञ्चितपाणिका",
+     "iast": "nānāmaṇiparisphūryacchuddhakāñcanakaṃkaṇā nāgendradantanirmāṇavalayāñcitapāṇikā",
+     "names": [
+      [
+       805,
+       "Nānāmaṇiparisphūryacchuddhakāñcanakaṁkaṇā"
+      ],
+      [
+       806,
+       "Nāgendradantanirmāṇavalayāñcitapāṇikā"
+      ]
+     ],
+     "ws": null,
+     "agree": "pdf-only"
+    },
+    {
+     "n": 111,
+     "dev": "अंगुरीयकचित्रांगी विचित्रक्षुद्रघण्तिका पट्टाम्बरपरीधाना कलमञ्जीररञ्जिनी",
+     "iast": "aṃgurīyakacitrāṃgī vicitrakṣudraghaṇtikā paṭṭāmbaraparīdhānā kalamañjīrarañjinī",
+     "names": [
+      [
+       807,
+       "Aṁgurīyakacitrāṁgī"
+      ],
+      [
+       808,
+       "Vicitrakṣudraghaṇtikā"
+      ],
+      [
+       809,
+       "Paṭṭāmbaraparīdhānā"
+      ],
+      [
+       810,
+       "Kalamañjīrarañjinī"
+      ]
+     ],
+     "ws": null,
+     "agree": "pdf-only"
+    },
+    {
+     "n": 112,
+     "dev": "कर्पूरागुरुकस्तूरीकुंकुमद्रवलेपिता विचित्ररत्नपृथिवीकल्पशाखातलस्थिता",
+     "iast": "karpūrāgurukastūrīkuṃkumadravalepitā vicitraratnapṛthivīkalpaśākhātalasthitā",
+     "names": [
+      [
+       811,
+       "Karpūrāgurukastūrīkuṁkumadravalepitā"
+      ],
+      [
+       812,
+       "Vicitraratnapṛthivīkalpaśākhātalasthitā"
+      ]
+     ],
+     "ws": 127,
+     "agree": "variant",
+     "wsDev": "कर्पूरागरुकस्तूरीकुङ्कुमद्रवलेपिता विचित्ररत्नपृथिवीकल्पशाखितलस्थिता"
+    },
+    {
+     "n": 113,
+     "dev": "रत्नद्वीपस्फुरद्रत्नसिंहासननिवासिनी षट्चक्रभेदनकरी परमानन्दरूपिणी",
+     "iast": "ratnadvīpasphuradratnasiṃhāsananivāsinī ṣaṭcakrabhedanakarī paramānandarūpiṇī",
+     "names": [
+      [
+       813,
+       "Ratnadvīpasphuradratnasiṁhāsananivāsinī"
+      ],
+      [
+       814,
+       "Ṣaṭcakrabhedanakarī"
+      ],
+      [
+       815,
+       "Paramānandarūpiṇī"
+      ]
+     ],
+     "ws": 128,
+     "agree": "variant",
+     "wsDev": "रत्नदीपस्फुरद्रत्नसिंहासननिवासिनी षट्चक्रभेदनकरी परमानन्दरूपिणी"
+    },
+    {
+     "n": 114,
+     "dev": "सहस्रदलपद्मान्तश्चन्द्रमण्डलवर्तिनी ब्रह्मरूपशिवक्रोदनानासुखविलासिनी",
+     "iast": "sahasradalapadmāntaścandramaṇḍalavartinī brahmarūpaśivakrodanānāsukhavilāsinī",
+     "names": [
+      [
+       816,
+       "Sahasradalapadmāntaścandramaṇḍalavartinī"
+      ],
+      [
+       817,
+       "Brahmarūpaśivakrodanānāsukhavilāsinī"
+      ]
+     ],
+     "ws": 129,
+     "agree": "variant",
+     "wsDev": "सहस्रदलपद्मान्ता चन्द्रमण्डलवर्तिनी ब्रह्मरुपा शिवक्रोडा नानासुखविलासिनी"
+    },
+    {
+     "n": 115,
+     "dev": "हरविष्णुविरञ्चीन्द्रग्रहनायकसेविता आत्मयोनिर्ब्रह्मयोनिर्जगद्योनिरयोनिजा",
+     "iast": "haraviṣṇuvirañcīndragrahanāyakasevitā ātmayonirbrahmayonirjagadyonirayonijā",
+     "names": [
+      [
+       818,
+       "Haraviṣṇuvirañcīndragrahanāyakasevitā"
+      ],
+      [
+       819,
+       "Ātmayoniḥ"
+      ],
+      [
+       820,
+       "Brahmayoniḥ"
+      ],
+      [
+       821,
+       "Jagadyoniḥ"
+      ],
+      [
+       822,
+       "Ayonijā"
+      ]
+     ],
+     "ws": 130,
+     "agree": "differs",
+     "wsDev": "हरविष्णुविरिञ्चेन्द्रग्रहनायकसेविता शिवा शैवा च रुद्राणी तथैव शिवनादिनी"
+    },
+    {
+     "n": 116,
+     "dev": "भगरूपा भगस्थात्री भगिनीभगधारिणी भगात्मिका भगाधाररूपिणी भगशालिनी",
+     "iast": "bhagarūpā bhagasthātrī bhaginībhagadhāriṇī bhagātmikā bhagādhārarūpiṇī bhagaśālinī",
+     "names": [
+      [
+       823,
+       "Bhagarūpā"
+      ],
+      [
+       824,
+       "Bhagasthātrī"
+      ],
+      [
+       825,
+       "Bhaginībhagadhāriṇī"
+      ],
+      [
+       826,
+       "Bhagātmikā"
+      ],
+      [
+       827,
+       "Bhagādhārarūpiṇī"
+      ],
+      [
+       828,
+       "Bhagaśālinī"
+      ]
+     ],
+     "ws": 134,
+     "agree": "differs",
+     "wsDev": "भगात्मिका भगाधारा भगेशी भगरूपिणी लिङ्गाख्या चैव कामेशी त्रिपुरा भैरवी तथा"
+    },
+    {
+     "n": 117,
+     "dev": "लिङ्गाभिधायिनी लिङ्गप्रियालिङ्गनिवासिनी लिङ्गस्था लिङ्गिनी लिन्गरूपिणी लिङ्गसुन्दरी",
+     "iast": "liṅgābhidhāyinī liṅgapriyāliṅganivāsinī liṅgasthā liṅginī lingarūpiṇī liṅgasundarī",
+     "names": [
+      [
+       829,
+       "Liṅgābhidhāyinī"
+      ],
+      [
+       830,
+       "Liṅgapriyā"
+      ],
+      [
+       831,
+       "Liṅganivāsinī"
+      ],
+      [
+       832,
+       "Liṅgasthā"
+      ],
+      [
+       833,
+       "Liṅginī"
+      ],
+      [
+       834,
+       "Lingarūpiṇī"
+      ],
+      [
+       835,
+       "Liṅgasundarī"
+      ]
+     ],
+     "ws": 135,
+     "agree": "differs",
+     "wsDev": "लिङ्गगीतिस्सुगीतिश्च लिङ्गस्था लिङ्गरूपधृक् लिङ्गमाला लिङ्गभवा लिङ्गालिङ्गा च पावकी"
+    },
+    {
+     "n": 118,
+     "dev": "लिङ्गगीतिमहाप्रीतिर्भगगीतिर्महासुखा लिङ्गनामसदानन्दा भगनामसदारतिः",
+     "iast": "liṅgagītimahāprītirbhagagītirmahāsukhā liṅganāmasadānandā bhaganāmasadāratiḥ",
+     "names": [
+      [
+       836,
+       "Liṅgagītimahāprītiḥ"
+      ],
+      [
+       837,
+       "Bhagagītirmahāsukhā"
+      ],
+      [
+       838,
+       "Liṅganāmasadānandā"
+      ],
+      [
+       839,
+       "Bhaganāmasadāratiḥ"
+      ]
+     ],
+     "ws": 140,
+     "agree": "differs",
+     "wsDev": "लिङ्गनामसदानन्दा भगनामसदारतिः भगनामसदानन्दा लिङ्गनामसदारतिः"
+    },
+    {
+     "n": 119,
+     "dev": "भगनामसदानन्दा लिङ्गनामसदारतिः लिङ्गमालाकण्ठभूषा भगमालाविभूषणा",
+     "iast": "bhaganāmasadānandā liṅganāmasadāratiḥ liṅgamālākaṇṭhabhūṣā bhagamālāvibhūṣaṇā",
+     "names": [
+      [
+       840,
+       "Bhaganāmasadānandā"
+      ],
+      [
+       841,
+       "Liṅganāmasadāratiḥ"
+      ],
+      [
+       842,
+       "Liṅgamālākaṇṭhabhūṣā"
+      ],
+      [
+       843,
+       "Bhagamālāvibhūṣaṇā"
+      ]
+     ],
+     "ws": 141,
+     "agree": "differs",
+     "wsDev": "लिङ्गमालकराभूषा भगमालाविभूषणा भगलिङ्गामृतवृता भगलिङ्गामृतात्मिका"
+    },
+    {
+     "n": 120,
+     "dev": "भगलिङ्गामृतप्रीता भगलिङ्गामृतात्मिका भगलिङ्गार्चनप्रीता भगलिङ्गश्वरूपिणी",
+     "iast": "bhagaliṅgāmṛtaprītā bhagaliṅgāmṛtātmikā bhagaliṅgārcanaprītā bhagaliṅgaśvarūpiṇī",
+     "names": [
+      [
+       844,
+       "Bhagaliṅgāmṛtaprītā"
+      ],
+      [
+       845,
+       "Bhagaliṅgāmṛtātmikā"
+      ],
+      [
+       846,
+       "Bhagaliṅgārcanaprītā"
+      ],
+      [
+       847,
+       "Bhagaliṅgaśvarūpiṇī"
+      ]
+     ],
+     "ws": 142,
+     "agree": "differs",
+     "wsDev": "भगलिङ्गार्चनप्रिता भगलिङ्गस्वरूपिणी भगलिङ्गस्वरूपा च भगलिङ्गसुखावहा"
+    },
+    {
+     "n": 121,
+     "dev": "भगलिङ्गस्वरूपा च भगलिङ्गसुखावहा स्वयम्भूकुसुमप्रीता स्वयम्भूकुसुमार्चिता",
+     "iast": "bhagaliṅgasvarūpā ca bhagaliṅgasukhāvahā svayambhūkusumaprītā svayambhūkusumārcitā",
+     "names": [
+      [
+       848,
+       "Bhagaliṅgasvarūpā Ca"
+      ],
+      [
+       849,
+       "Bhagaliṅgasukhāvahā"
+      ],
+      [
+       850,
+       "Svayambhūkusumaprītā"
+      ],
+      [
+       851,
+       "Svayambhūkusumārcitā"
+      ]
+     ],
+     "ws": 143,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमप्रीता स्वयम्भूकुसुमार्चिता स्वयम्भूकुसुमप्राणा स्वयम्भूकुसुमोत्थिता"
+    },
+    {
+     "n": 122,
+     "dev": "स्वयम्भूकुसुमप्राणा स्वयम्भूकुसुमोत्थिता स्वयम्भूकुसुमस्नता स्वयम्भूपुष्पतर्पिता",
+     "iast": "svayambhūkusumaprāṇā svayambhūkusumotthitā svayambhūkusumasnatā svayambhūpuṣpatarpitā",
+     "names": [
+      [
+       852,
+       "Svayambhūkusumaprāṇā"
+      ],
+      [
+       853,
+       "Svayambhūkusumotthitā"
+      ],
+      [
+       854,
+       "Svayambhūkusumasnatā"
+      ],
+      [
+       855,
+       "Svayambhūpuṣpatarpitā"
+      ]
+     ],
+     "ws": 144,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमस्नाता स्वयम्भूपुष्पतर्पिता स्वयम्भूपुष्पघटिता स्वयम्भूपुष्पधारिणी"
+    },
+    {
+     "n": 123,
+     "dev": "स्वयम्भूपुष्पघटिता स्वयम्भूपुष्पधारिणी स्वयम्भूपुष्पतिलका स्वयम्भूपुष्पचर्चिता",
+     "iast": "svayambhūpuṣpaghaṭitā svayambhūpuṣpadhāriṇī svayambhūpuṣpatilakā svayambhūpuṣpacarcitā",
+     "names": [
+      [
+       856,
+       "Svayambhūpuṣpaghaṭitā"
+      ],
+      [
+       857,
+       "Svayambhūpuṣpadhāriṇī"
+      ],
+      [
+       858,
+       "Svayambhūpuṣpatilakā"
+      ],
+      [
+       859,
+       "Svayambhūpuṣpacarcitā"
+      ]
+     ],
+     "ws": 145,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूपुष्पतिलका स्वयम्भूपुष्पचर्चिता स्वयम्भूपुष्पनिरता स्वयम्भूकुसुमाग्रहा"
+    },
+    {
+     "n": 124,
+     "dev": "स्वयम्भूपुष्पनिरता स्वयम्भूकुसुमग्रहा स्वयम्भूपुष्पयज्ञांगा स्वयम्भूकुसुमात्मिका",
+     "iast": "svayambhūpuṣpaniratā svayambhūkusumagrahā svayambhūpuṣpayajñāṃgā svayambhūkusumātmikā",
+     "names": [
+      [
+       860,
+       "Svayambhūpuṣpaniratā"
+      ],
+      [
+       861,
+       "Svayambhūkusumagrahā"
+      ],
+      [
+       862,
+       "Svayambhūpuṣpayajñāṁgā"
+      ],
+      [
+       863,
+       "Svayambhūkusumātmikā"
+      ]
+     ],
+     "ws": 146,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूपुष्पयज्ञेशा स्वयम्भूकुसुमालिका स्वयम्भूपुष्पनिचिता स्वयम्भूकुसुमार्चिता"
+    },
+    {
+     "n": 125,
+     "dev": "स्वयम्भूपुष्परचिता स्वयम्भूकुसुमप्रिया स्वयम्भूकुसुमादानलालसोन्मत्तमानसा",
+     "iast": "svayambhūpuṣparacitā svayambhūkusumapriyā svayambhūkusumādānalālasonmattamānasā",
+     "names": [
+      [
+       864,
+       "Svayambhūpuṣparacitā"
+      ],
+      [
+       865,
+       "Svayambhūkusumapriyā"
+      ],
+      [
+       866,
+       "Svayambhūkusumādānalālasonmattamānasā"
+      ]
+     ],
+     "ws": 147,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमादानलालसोन्मत्तमानसा स्वयम्भूकुसुमानन्दलहरी स्निग्धदेहिनी"
+    },
+    {
+     "n": 126,
+     "dev": "स्वयम्भूकुसुमानन्दलहरीस्निग्धदेहिनी स्वयम्भूकुसुमधारा स्वयम्भूकुसुमाकुला",
+     "iast": "svayambhūkusumānandalaharīsnigdhadehinī svayambhūkusumadhārā svayambhūkusumākulā",
+     "names": [
+      [
+       867,
+       "Svayambhūkusumānandalaharīsnigdhadehinī"
+      ],
+      [
+       868,
+       "Svayambhūkusumadhārā"
+      ],
+      [
+       869,
+       "Svayambhūkusumākulā"
+      ]
+     ],
+     "ws": 148,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमाधारा स्वयम्भूकुसुमाकुला स्वयम्भूपुष्पनिलया स्वयम्भूपुष्पवासिनी"
+    },
+    {
+     "n": 127,
+     "dev": "स्वयम्भूपुष्पनिलया स्वयम्भूपुष्पवासिनी स्वयम्भूकुसुमस्निग्धा स्वयम्भूकुसुमोत्सुका",
+     "iast": "svayambhūpuṣpanilayā svayambhūpuṣpavāsinī svayambhūkusumasnigdhā svayambhūkusumotsukā",
+     "names": [
+      [
+       870,
+       "Svayambhūpuṣpanilayā"
+      ],
+      [
+       871,
+       "Svayambhūpuṣpavāsinī"
+      ],
+      [
+       872,
+       "Svayambhūkusumasnigdhā"
+      ],
+      [
+       873,
+       "Svayambhūkusumotsukā"
+      ]
+     ],
+     "ws": 149,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमास्निग्धा स्वयम्भूकुसुमात्मिका स्वयम्भूपुष्पकरिणी स्वयम्भूपुष्पमालिका"
+    },
+    {
+     "n": 128,
+     "dev": "स्वयम्भूपुष्पकारिणी स्वयम्भूपुष्पपालिका स्वयम्भूकुसुमध्याना स्वयम्भूकुसुमप्रभा",
+     "iast": "svayambhūpuṣpakāriṇī svayambhūpuṣpapālikā svayambhūkusumadhyānā svayambhūkusumaprabhā",
+     "names": [
+      [
+       874,
+       "Svayambhūpuṣpakāriṇī"
+      ],
+      [
+       875,
+       "Svayambhūpuṣpapālikā"
+      ],
+      [
+       876,
+       "Svayambhūkusumadhyānā"
+      ],
+      [
+       877,
+       "Svayambhūkusumaprabhā"
+      ]
+     ],
+     "ws": 150,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमन्यासा स्वयम्भूकुसुमप्रभा स्वयम्भूकुसुमज्ञाना स्वयम्भूपुष्पभोगिनी"
+    },
+    {
+     "n": 129,
+     "dev": "स्वयम्भूकुसुमज्ञ्नाना स्वयम्भूपुष्पभोगिणी स्वयम्भूकुसुमानन्दा स्वयम्भूपुष्पवर्षिणी",
+     "iast": "svayambhūkusumajñnānā svayambhūpuṣpabhogiṇī svayambhūkusumānandā svayambhūpuṣpavarṣiṇī",
+     "names": [
+      [
+       878,
+       "Svayambhūkusumajñnānā"
+      ],
+      [
+       879,
+       "Svayambhūpuṣpabhogiṇī"
+      ],
+      [
+       880,
+       "Svayambhūkusumānandā"
+      ],
+      [
+       881,
+       "Svayambhūpuṣpavarṣiṇī"
+      ]
+     ],
+     "ws": 151,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमोल्लासा स्वयम्भूपुष्पवर्षिणी स्वयम्भूकुसुमानन्दा स्वयम्भूपुष्पपुष्पिणी"
+    },
+    {
+     "n": 130,
+     "dev": "स्वयम्भूकुसुमोत्साहा स्वयम्भूपुष्पपुष्पिणी स्वयम्भूकुसुमोत्संगा स्वयम्भूपुष्परूपिणी",
+     "iast": "svayambhūkusumotsāhā svayambhūpuṣpapuṣpiṇī svayambhūkusumotsaṃgā svayambhūpuṣparūpiṇī",
+     "names": [
+      [
+       882,
+       "Svayambhūkusumotsāhā"
+      ],
+      [
+       883,
+       "Svayambhūpuṣpapuṣpiṇī"
+      ],
+      [
+       884,
+       "Svayambhūkusumotsaṁgā"
+      ],
+      [
+       885,
+       "Svayambhūpuṣparūpiṇī"
+      ]
+     ],
+     "ws": 152,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमोत्साहा स्वयम्भूपुष्परूपिणी स्वयम्भूकुसुमोन्मादा स्वयम्भूपुष्पसुन्दरी"
+    },
+    {
+     "n": 131,
+     "dev": "स्वयम्भूकुसुमोन्मादा स्वयम्भूपुष्पसुन्दरी स्वयम्भूकुसुमाराध्या स्वयम्भूकुसुमोद्भवा",
+     "iast": "svayambhūkusumonmādā svayambhūpuṣpasundarī svayambhūkusumārādhyā svayambhūkusumodbhavā",
+     "names": [
+      [
+       886,
+       "Svayambhūkusumonmādā"
+      ],
+      [
+       887,
+       "Svayambhūpuṣpasundarī"
+      ],
+      [
+       888,
+       "Svayambhūkusumārādhyā"
+      ],
+      [
+       889,
+       "Svayambhūkusumodbhavā"
+      ]
+     ],
+     "ws": 153,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमाराध्या स्वयम्भूकुसुमोद्भवा स्वयम्भूकुसुमाव्यग्रा स्वयम्भूपुष्पपूर्णिता"
+    },
+    {
+     "n": 132,
+     "dev": "स्वयम्भूकुसुमव्यग्रा स्वयम्भूपुष्पवर्णिता स्वयम्भूपूजकप्रज्ञा स्वयम्भूहोतृमातृका",
+     "iast": "svayambhūkusumavyagrā svayambhūpuṣpavarṇitā svayambhūpūjakaprajñā svayambhūhotṛmātṛkā",
+     "names": [
+      [
+       890,
+       "Svayambhūkusumavyagrā"
+      ],
+      [
+       891,
+       "Svayambhūpuṣpavarṇitā"
+      ],
+      [
+       892,
+       "Svayambhūpūjakaprajñā"
+      ],
+      [
+       893,
+       "Svayambhūhotṛmātṛkā"
+      ]
+     ],
+     "ws": 154,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूपूजकप्राज्ञा स्वयम्भूहोतृमात्रिका स्वयम्भूदातृरक्षित्री स्वयम्भूभक्तभाविका"
+    },
+    {
+     "n": 133,
+     "dev": "स्वयम्भूदातृरक्षित्री स्वयम्भूभक्तभाविका स्वयम्भूकुसुमप्रज्ञा स्वयम्भूपूजकप्रिया",
+     "iast": "svayambhūdātṛrakṣitrī svayambhūbhaktabhāvikā svayambhūkusumaprajñā svayambhūpūjakapriyā",
+     "names": [
+      [
+       894,
+       "Svayambhūdātṛrakṣitrī"
+      ],
+      [
+       895,
+       "Svayambhūbhaktabhāvikā"
+      ],
+      [
+       896,
+       "Svayambhūkusumaprajñā"
+      ],
+      [
+       897,
+       "Svayambhūpūjakapriyā"
+      ]
+     ],
+     "ws": 155,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूकुसुमप्रीता स्वयम्भूपूजकप्रिया स्वयम्भूवन्दकाधारा स्वयम्भूनिन्दकान्तका"
+    },
+    {
+     "n": 134,
+     "dev": "स्वयम्भूवन्दकाधारा स्वयम्भूनिन्दकान्तका स्वयम्भूप्रदसर्वस्वा स्वयम्भूप्रदरूपिणी",
+     "iast": "svayambhūvandakādhārā svayambhūnindakāntakā svayambhūpradasarvasvā svayambhūpradarūpiṇī",
+     "names": [
+      [
+       898,
+       "Svayambhūvandakādhārā"
+      ],
+      [
+       899,
+       "Svayambhūnindakāntakā"
+      ],
+      [
+       900,
+       "Svayambhūpradasarvasvā"
+      ],
+      [
+       901,
+       "Svayambhūpradarūpiṇī"
+      ]
+     ],
+     "ws": 156,
+     "agree": "differs",
+     "wsDev": "स्वयम्भूप्रदसर्वस्वा स्वयम्भूप्रदपुत्रिणी स्वयम्भूप्रदसस्मेरा स्वयम्भूतशरीरिणी"
+    },
+    {
+     "n": 135,
+     "dev": "स्वयम्भूप्रदसस्मेरा स्वयम्भर्द्धशरीरिणी सर्वकालोद्भवप्रीता सर्वकालोद्भवात्मिका",
+     "iast": "svayambhūpradasasmerā svayambharddhaśarīriṇī sarvakālodbhavaprītā sarvakālodbhavātmikā",
+     "names": [
+      [
+       902,
+       "Svayambhūpradasasmerā"
+      ],
+      [
+       903,
+       "Svayambharddhaśarīriṇī"
+      ],
+      [
+       904,
+       "Sarvakālodbhavaprītā"
+      ],
+      [
+       905,
+       "Sarvakālodbhavātmikā"
+      ]
+     ],
+     "ws": 157,
+     "agree": "differs",
+     "wsDev": "सर्वलोकोद्भवप्रीता सर्वकालोद्भवात्मिका सर्वकालोद्भवोद्भावा सर्वकालोद्भवोद्भवा"
+    },
+    {
+     "n": 136,
+     "dev": "सर्वकालोद्भवोद्भावा सर्वकालोद्भवोद्भवा कुण्डपुष्पसदाप्रीतिर्गोलपुष्पसदागतिः",
+     "iast": "sarvakālodbhavodbhāvā sarvakālodbhavodbhavā kuṇḍapuṣpasadāprītirgolapuṣpasadāgatiḥ",
+     "names": [
+      [
+       906,
+       "Sarvakālodbhavodbhāvā"
+      ],
+      [
+       907,
+       "Sarvakālodbhavodbhavā"
+      ],
+      [
+       908,
+       "Kuṇḍapuṣpasadāprītiḥ"
+      ],
+      [
+       909,
+       "Golapuṣpasadāgatiḥ"
+      ]
+     ],
+     "ws": 161,
+     "agree": "differs",
+     "wsDev": "वरदाऽभयदा चैव मुक्तिबन्धविनाशिनी कामुकी कामदा क्षान्ता कामाख्या कुलसुन्दरी"
+    },
+    {
+     "n": 137,
+     "dev": "कुण्डगोलोद्भवप्रीता कुण्डगोलोद्भवात्मिका शुक्रधारा शुक्ररूपा शुक्रसिन्धुनिवासिनी",
+     "iast": "kuṇḍagolodbhavaprītā kuṇḍagolodbhavātmikā śukradhārā śukrarūpā śukrasindhunivāsinī",
+     "names": [
+      [
+       910,
+       "Kuṇḍagolodbhavaprītā"
+      ],
+      [
+       911,
+       "Kuṇḍagolodbhavātmikā"
+      ],
+      [
+       912,
+       "Śukradhārā"
+      ],
+      [
+       913,
+       "Śukrarūpā"
+      ],
+      [
+       914,
+       "Śukrasindhunivāsinī"
+      ]
+     ],
+     "ws": 162,
+     "agree": "differs",
+     "wsDev": "सुखदा दुःखदा मोक्षा मोक्षदार्थप्रकाशिनी दुष्टादुष्टमती चैव सर्वकार्यविनाशिनी"
+    },
+    {
+     "n": 138,
+     "dev": "शुक्रालया शुक्रभोगा शुक्रपूजासदारतिः रक्ताशया रक्तभोगा रक्तपूजासदारतिः",
+     "iast": "śukrālayā śukrabhogā śukrapūjāsadāratiḥ raktāśayā raktabhogā raktapūjāsadāratiḥ",
+     "names": [
+      [
+       915,
+       "Śukrālayā"
+      ],
+      [
+       916,
+       "Śukrabhogā"
+      ],
+      [
+       917,
+       "Śukrapūjāsadāratiḥ"
+      ],
+      [
+       918,
+       "Raktāśayā"
+      ],
+      [
+       919,
+       "Raktabhogā"
+      ],
+      [
+       920,
+       "Raktapūjāsadāratiḥ"
+      ]
+     ],
+     "ws": 163,
+     "agree": "differs",
+     "wsDev": "शुक्रधारा शुक्ररूपा शुक्रसिन्धुनिवासिनी शुक्रालया शुक्रभोगा शुक्रपूजा सदारतिः"
+    },
+    {
+     "n": 139,
+     "dev": "रक्तपूजारक्तहोमा रक्तस्था रक्तवत्सला रक्तवर्णा रक्तदेहा रक्तपूजकपुत्रिणी",
+     "iast": "raktapūjāraktahomā raktasthā raktavatsalā raktavarṇā raktadehā raktapūjakaputriṇī",
+     "names": [
+      [
+       921,
+       "Raktapūjā"
+      ],
+      [
+       922,
+       "Raktahomā"
+      ],
+      [
+       923,
+       "Raktasthā"
+      ],
+      [
+       924,
+       "Raktavatsalā"
+      ],
+      [
+       925,
+       "Raktavarṇā"
+      ],
+      [
+       926,
+       "Raktadehā"
+      ],
+      [
+       927,
+       "Raktapūjakaputriṇī"
+      ]
+     ],
+     "ws": 164,
+     "agree": "differs",
+     "wsDev": "शुक्रपूज्या शुक्रहोमसन्तुष्टा शुक्रवत्सला शुक्रमूर्तिः शुक्रदेहा शुक्रपूजकपुत्रिणी"
+    },
+    {
+     "n": 140,
+     "dev": "रक्तद्युती रक्तस्पृहा देवी च रक्तसुन्दरी रक्ताभिधेया रक्तार्हा रक्तकन्दरवन्दिता",
+     "iast": "raktadyutī raktaspṛhā devī ca raktasundarī raktābhidheyā raktārhā raktakandaravanditā",
+     "names": [
+      [
+       928,
+       "Raktadyutī"
+      ],
+      [
+       929,
+       "Raktaspṛhā"
+      ],
+      [
+       930,
+       "Devī Ca"
+      ],
+      [
+       931,
+       "Raktasundarī"
+      ],
+      [
+       932,
+       "Raktābhidheyā"
+      ],
+      [
+       933,
+       "Raktārhā"
+      ],
+      [
+       934,
+       "Raktakandaravanditā"
+      ]
+     ],
+     "ws": 165,
+     "agree": "differs",
+     "wsDev": "शुक्रस्था शुक्रिणी शुक्रसंस्पृहा शुक्रसुन्दरी शुक्रस्नाता शुक्रकरी शुक्रसेव्यातिशुक्रिणी"
+    },
+    {
+     "n": 141,
+     "dev": "महारक्ता रक्तभवा रक्तसृष्टिविधायिनी रक्तस्नाता रक्तसिक्ता रक्तसेव्यातिरक्तिनी",
+     "iast": "mahāraktā raktabhavā raktasṛṣṭividhāyinī raktasnātā raktasiktā raktasevyātiraktinī",
+     "names": [
+      [
+       935,
+       "Mahāraktā"
+      ],
+      [
+       936,
+       "Raktabhavā"
+      ],
+      [
+       937,
+       "Raktasṛṣṭividhāyinī"
+      ],
+      [
+       938,
+       "Raktasnātā"
+      ],
+      [
+       939,
+       "Raktasiktā"
+      ],
+      [
+       940,
+       "Raktasevyātiraktinī"
+      ]
+     ],
+     "ws": 166,
+     "agree": "differs",
+     "wsDev": "महाशुक्रा शुक्रभवा शुक्रवृष्टिविधायिनी शुक्राभिधेया शुक्रार्हा शुक्रवन्दकवन्दिता"
+    },
+    {
+     "n": 142,
+     "dev": "रक्तानन्दकरी रक्तसदानन्दविधायिनी रक्ताशया रक्तपूर्णा रक्तसेव्या मनोरमा",
+     "iast": "raktānandakarī raktasadānandavidhāyinī raktāśayā raktapūrṇā raktasevyā manoramā",
+     "names": [
+      [
+       941,
+       "Raktānandakarī"
+      ],
+      [
+       942,
+       "Raktasadānandavidhāyinī"
+      ],
+      [
+       943,
+       "Raktāśayā"
+      ],
+      [
+       944,
+       "Raktapūrṇā"
+      ],
+      [
+       945,
+       "Raktasevyā"
+      ],
+      [
+       946,
+       "Manoramā"
+      ]
+     ],
+     "ws": 167,
+     "agree": "differs",
+     "wsDev": "शुक्रानन्दकरी शुक्रसदानन्दविधायिनी शुक्रोत्साहा सदाशुक्रपूर्णा शुक्रमनोरमा"
+    },
+    {
+     "n": 143,
+     "dev": "रक्तपूजकसर्वस्वा रक्तनिन्दकनाशिनी रक्तात्मिका रक्तरूपा रक्ताकर्षणकारिणी",
+     "iast": "raktapūjakasarvasvā raktanindakanāśinī raktātmikā raktarūpā raktākarṣaṇakāriṇī",
+     "names": [
+      [
+       947,
+       "Raktapūjakasarvasvā"
+      ],
+      [
+       948,
+       "Raktanindakanāśinī"
+      ],
+      [
+       949,
+       "Raktātmikā"
+      ],
+      [
+       950,
+       "Raktarūpā"
+      ],
+      [
+       951,
+       "Raktākarṣaṇakāriṇī"
+      ]
+     ],
+     "ws": 168,
+     "agree": "differs",
+     "wsDev": "शुक्रपूजकसर्वस्था शुक्रनिन्दकनाशिनी शुक्रात्मिका शुक्रसम्पच्छुक्राकर्षणकारिणी"
+    },
+    {
+     "n": 144,
+     "dev": "रक्तोत्साहा च रक्ताध्या रक्तपानपरायणा शोणितानन्दजननी कल्लोलस्निग्धरूपिणी",
+     "iast": "raktotsāhā ca raktādhyā raktapānaparāyaṇā śoṇitānandajananī kallolasnigdharūpiṇī",
+     "names": [
+      [
+       952,
+       "Raktotsāhā Ca"
+      ],
+      [
+       953,
+       "Raktādhyā"
+      ],
+      [
+       954,
+       "Raktapānaparāyaṇā"
+      ],
+      [
+       955,
+       "Śoṇitānandajananī"
+      ],
+      [
+       956,
+       "Kallolasnigdharūpiṇī"
+      ]
+     ],
+     "ws": 169,
+     "agree": "differs",
+     "wsDev": "रक्ताशया रक्तभोगा रक्तपूजासदारतिः रक्तपूज्या रक्तहोमा रक्तस्था रक्तवत्सला"
+    },
+    {
+     "n": 145,
+     "dev": "साधकान्तर्गता देवी पायिनी पापनाशिनी साधकानां सुखकरी साधकारिविनाशिनी",
+     "iast": "sādhakāntargatā devī pāyinī pāpanāśinī sādhakānāṃ sukhakarī sādhakārivināśinī",
+     "names": [
+      [
+       957,
+       "Sādhakāntargatā Devī"
+      ],
+      [
+       958,
+       "Pāyinī"
+      ],
+      [
+       959,
+       "Pāpanāśinī"
+      ],
+      [
+       960,
+       "Sādhakānāṁ Sukhakarī"
+      ],
+      [
+       961,
+       "Sādhakārivināśinī"
+      ]
+     ],
+     "ws": 170,
+     "agree": "differs",
+     "wsDev": "रक्तपूर्णा रक्तदेहा रक्तपूजकपुत्रिणी रक्ताख्या रक्तिनी रक्तसंस्पृहा रक्तसुन्दरी"
+    },
+    {
+     "n": 146,
+     "dev": "साधकानां हृदिस्थात्री साधकानन्दकारिणी साधकानाञ्च जननी साधकप्रियकारिणी",
+     "iast": "sādhakānāṃ hṛdisthātrī sādhakānandakāriṇī sādhakānāñca jananī sādhakapriyakāriṇī",
+     "names": [
+      [
+       962,
+       "Sādhakānāṁ Hṛdisthātrī"
+      ],
+      [
+       963,
+       "Sādhakānandakāriṇī"
+      ],
+      [
+       964,
+       "Sādhakānāñca Jananī"
+      ],
+      [
+       965,
+       "Sādhakapriyakāriṇī"
+      ]
+     ],
+     "ws": 171,
+     "agree": "differs",
+     "wsDev": "रक्ताभिदेहा रक्तार्हा रक्तवन्दकवन्दिता महारक्ता रक्तभवा रक्तवृष्टिविधायिनी"
+    },
+    {
+     "n": 147,
+     "dev": "साधकप्रचुरानन्दसम्पत्ति सुखदायिनी शुक्रपूज्या शुक्रहोमसन्तुष्टा शुक्रवत्सला",
+     "iast": "sādhakapracurānandasampatti sukhadāyinī śukrapūjyā śukrahomasantuṣṭā śukravatsalā",
+     "names": [
+      [
+       966,
+       "Sādhakapracurānandasampatti Sukhadāyinī"
+      ],
+      [
+       967,
+       "Śukrapūjyā"
+      ],
+      [
+       968,
+       "Śukrahomasantuṣṭā"
+      ],
+      [
+       969,
+       "Śukravatsalā"
+      ]
+     ],
+     "ws": 172,
+     "agree": "differs",
+     "wsDev": "रक्तस्नाता रक्तप्रीता रक्तसेव्यातिरक्तिनी रक्तानन्दकरी रक्तसदानन्दविधायिनी"
+    },
+    {
+     "n": 148,
+     "dev": "शुक्रमूर्तिः शुक्रदेहा शुक्रपूजकपुत्रिणी शुक्रस्था शुक्रिणी शुक्रसंस्पृहा शुक्रसुन्दरी",
+     "iast": "śukramūrtiḥ śukradehā śukrapūjakaputriṇī śukrasthā śukriṇī śukrasaṃspṛhā śukrasundarī",
+     "names": [
+      [
+       970,
+       "Śukramūrtiḥ"
+      ],
+      [
+       971,
+       "Śukradehā"
+      ],
+      [
+       972,
+       "Śukrapūjakaputriṇī"
+      ],
+      [
+       973,
+       "Śukrasthā"
+      ],
+      [
+       974,
+       "Śukriṇī"
+      ],
+      [
+       975,
+       "Śukrasaṁspṛhā"
+      ],
+      [
+       976,
+       "Śukrasundarī"
+      ]
+     ],
+     "ws": 173,
+     "agree": "differs",
+     "wsDev": "रक्तारक्ता रक्तपूर्णा रक्तसेव्यक्षिणीरमा रक्तसेवकसर्वस्वा रक्तनिन्दकनाशिनी"
+    },
+    {
+     "n": 149,
+     "dev": "शुक्रस्नाता शुक्रकरी शुक्रसेव्यातिशुक्रिणी महाशुक्रा शुक्रभवा शुक्रवृष्टिविधायिनी",
+     "iast": "śukrasnātā śukrakarī śukrasevyātiśukriṇī mahāśukrā śukrabhavā śukravṛṣṭividhāyinī",
+     "names": [
+      [
+       977,
+       "Śukrasnātā"
+      ],
+      [
+       978,
+       "Śukrakarī"
+      ],
+      [
+       979,
+       "Śukrasevyātiśukriṇī"
+      ],
+      [
+       980,
+       "Mahāśukrā"
+      ],
+      [
+       981,
+       "Śukrabhavā"
+      ],
+      [
+       982,
+       "Śukravṛṣṭividhāyinī"
+      ]
+     ],
+     "ws": 174,
+     "agree": "differs",
+     "wsDev": "रक्तात्मिका रक्तरूपा रक्ताकर्षणकारिणी रक्तोत्साहा रक्तव्यग्रा रक्तपानपरायणा"
+    },
+    {
+     "n": 150,
+     "dev": "शुक्राभिधेया शुक्रार्हाशुक्रवन्दकवन्दिता शुक्रानन्दकरी शुक्रसदानन्दविधायिनी",
+     "iast": "śukrābhidheyā śukrārhāśukravandakavanditā śukrānandakarī śukrasadānandavidhāyinī",
+     "names": [
+      [
+       983,
+       "Śukrābhidheyā"
+      ],
+      [
+       984,
+       "Śukrārhāśukravandakavanditā"
+      ],
+      [
+       985,
+       "Śukrānandakarī"
+      ],
+      [
+       986,
+       "Śukrasadānandavidhāyinī"
+      ]
+     ],
+     "ws": 175,
+     "agree": "differs",
+     "wsDev": "शोणितानन्दजननी कल्लोलस्निग्धरूपिणी साधकान्तर्गता देवी पार्वती पापनाशिनी"
+    },
+    {
+     "n": 151,
+     "dev": "शुक्रोत्सवा सदाशुक्रपूर्णा शुक्रमनोरमा शुक्रपूजकसर्वस्वा शुक्रनिन्दकनाशिनी",
+     "iast": "śukrotsavā sadāśukrapūrṇā śukramanoramā śukrapūjakasarvasvā śukranindakanāśinī",
+     "names": [
+      [
+       987,
+       "Śukrotsavā"
+      ],
+      [
+       988,
+       "Sadāśukrapūrṇā"
+      ],
+      [
+       989,
+       "Śukramanoramā"
+      ],
+      [
+       990,
+       "Śukrapūjakasarvasvā"
+      ],
+      [
+       991,
+       "Śukranindakanāśinī"
+      ]
+     ],
+     "ws": 176,
+     "agree": "differs",
+     "wsDev": "साधूनां हृदिसंस्थात्री साधकानन्दकारिणी साधकानां च जननी साधकप्रियकारिणी"
+    },
+    {
+     "n": 152,
+     "dev": "शुक्रात्मिका शुक्रसम्पच्छुक्राकर्षकारिणी सारदा साधकप्राणा साधकासक्तमानसा",
+     "iast": "śukrātmikā śukrasampacchukrākarṣakāriṇī sāradā sādhakaprāṇā sādhakāsaktamānasā",
+     "names": [
+      [
+       992,
+       "Śukrātmikā"
+      ],
+      [
+       993,
+       "Śukrasampacchukrākarṣakāriṇī"
+      ],
+      [
+       994,
+       "Sāradā"
+      ],
+      [
+       995,
+       "Sādhakaprāṇā"
+      ],
+      [
+       996,
+       "Sādhakāsaktamānasā"
+      ]
+     ],
+     "ws": 177,
+     "agree": "differs",
+     "wsDev": "साधकप्रचुरानन्दसम्पत्तिसुखदायिनी साधका साधकप्राणा साधकासक्तमानसा"
+    },
+    {
+     "n": 153,
+     "dev": "साधकोत्तमसर्वस्वसाधिका भक्तवत्सला साधकानन्दसन्तोषा साधकाधिविनाशिनी",
+     "iast": "sādhakottamasarvasvasādhikā bhaktavatsalā sādhakānandasantoṣā sādhakādhivināśinī",
+     "names": [
+      [
+       997,
+       "Sādhakottamasarvasvasādhikā"
+      ],
+      [
+       998,
+       "Bhaktavatsalā"
+      ],
+      [
+       999,
+       "Sādhakānandasantoṣā"
+      ],
+      [
+       1000,
+       "Sādhakādhivināśinī"
+      ]
+     ],
+     "ws": 178,
+     "agree": "variant",
+     "wsDev": "साधकोत्तमसर्वस्वासाधका भक्तरक्तपा साधकानन्दसन्तोषा साधकारिविनाशिनी"
+    },
+    {
+     "n": 154,
+     "dev": "आत्मविद्या ब्रह्मविद्या परब्रह्मस्वरूपिणी त्रिकूटस्था पंचकूटा सर्वकूटशरीरिणी सर्ववर्णमयी वर्णजपमालाविधायिनी",
+     "iast": "ātmavidyā brahmavidyā parabrahmasvarūpiṇī trikūṭasthā paṃcakūṭā sarvakūṭaśarīriṇī sarvavarṇamayī varṇajapamālāvidhāyinī",
+     "names": [
+      [
+       1001,
+       "Ātmavidyā"
+      ],
+      [
+       1002,
+       "Brahmavidyā"
+      ],
+      [
+       1003,
+       "Parabrahmasvarūpiṇī"
+      ],
+      [
+       1004,
+       "Trikūṭasthā"
+      ],
+      [
+       1005,
+       "Paṁcakūṭā"
+      ],
+      [
+       1006,
+       "Sarvakūṭaśarīriṇī"
+      ],
+      [
+       1007,
+       "Sarvavarṇamayī"
+      ],
+      [
+       1008,
+       "Varṇajapamālāvidhāyinī"
+      ]
+     ],
+     "ws": 179,
+     "agree": "differs",
+     "wsDev": "आत्मविद्या ब्रह्मविद्या परब्रह्मकुटुम्बिनी त्रिकूटस्था पञ्चकूटा सर्वकूटशरीरिणी"
+    }
+   ],
+   "wsOnly": [
+    {
+     "n": 131,
+     "dev": "महादेवप्रिया देवी तथैवानङ्गमेखला डाकिनी योगिनी चैव तथोपयोगिनी मता",
+     "iast": "mahādevapriyā devī tathaivānaṅgamekhalā ḍākinī yoginī caiva tathopayoginī matā"
+    },
+    {
+     "n": 132,
+     "dev": "माहेश्वरी वैष्णवी च भ्रामरी शिवरूपिणी अलम्बुसा भोगवती क्रोधरूपा सुमेखला",
+     "iast": "māheśvarī vaiṣṇavī ca bhrāmarī śivarūpiṇī alambusā bhogavatī krodharūpā sumekhalā"
+    },
+    {
+     "n": 133,
+     "dev": "गान्धारी हस्तिजिह्वा च इडा चैव शुभङ्करी पिङ्गला दक्षसूत्री च सुषुम्ना चैव गान्धिनी",
+     "iast": "gāndhārī hastijihvā ca iḍā caiva śubhaṅkarī piṅgalā dakṣasūtrī ca suṣumnā caiva gāndhinī"
+    },
+    {
+     "n": 137,
+     "dev": "भगवती कौशिकी च प्रेमरूपा प्रियंवदा गृध्ररूपी शिवारूपा चक्रेशी चक्ररूपधृक् १३६ दृध्र आत्मयोनिर्ब्रह्मयोनिर्जगद्योनिरयोनिजा भगरुपा भगस्थात्री भगिनी भगमालिनी",
+     "iast": "bhagavatī kauśikī ca premarūpā priyaṃvadā gṛdhrarūpī śivārūpā cakreśī cakrarūpadhṛk  dṛdhra ātmayonirbrahmayonirjagadyonirayonijā bhagarupā bhagasthātrī bhaginī bhagamālinī"
+    },
+    {
+     "n": 138,
+     "dev": "भगात्मिका भगाधारा रुपिणी भगशालिनी लिङ्गाभिधायिनी लिङ्गप्रिया लिङ्गनिवासिनी",
+     "iast": "bhagātmikā bhagādhārā rupiṇī bhagaśālinī liṅgābhidhāyinī liṅgapriyā liṅganivāsinī"
+    },
+    {
+     "n": 139,
+     "dev": "लिङ्गस्था लिङ्गिनी लिङ्गरुपिणी लिङ्गसुन्दरी लिङ्गगीतिर्महाप्रीतिर्भगगीतिर्महासुखा",
+     "iast": "liṅgasthā liṅginī liṅgarupiṇī liṅgasundarī liṅgagītirmahāprītirbhagagītirmahāsukhā"
+    },
+    {
+     "n": 158,
+     "dev": "कुन्दपुष्पसमाप्रीतिः कुन्दपुष्पसमारतिः कुन्दगोलोद्भवप्रीता कुन्दगोलोद्भवात्मिका",
+     "iast": "kundapuṣpasamāprītiḥ kundapuṣpasamāratiḥ kundagolodbhavaprītā kundagolodbhavātmikā"
+    },
+    {
+     "n": 159,
+     "dev": "स्वयम्भूर्वा शिवा शक्ता पाविनी लोकपाविनी कीर्तिर्यशस्विनी मेधा विमेधा सुरसुन्दरी",
+     "iast": "svayambhūrvā śivā śaktā pāvinī lokapāvinī kīrtiryaśasvinī medhā vimedhā surasundarī"
+    },
+    {
+     "n": 160,
+     "dev": "अश्विनी कृत्तिका पुष्या तेजस्वी चन्द्रमण्डला सूक्ष्मा सूक्ष्मप्रदा सूक्ष्मासूक्ष्मभयविनाशिनी",
+     "iast": "aśvinī kṛttikā puṣyā tejasvī candramaṇḍalā sūkṣmā sūkṣmapradā sūkṣmāsūkṣmabhayavināśinī"
+    },
+    {
+     "n": 180,
+     "dev": "सर्ववर्णमयी वर्णजपमालाविधायिनी इति श्रीकालिकानाम्नां सहस्रं शिवभाषितम्",
+     "iast": "sarvavarṇamayī varṇajapamālāvidhāyinī iti śrīkālikānāmnāṃ sahasraṃ śivabhāṣitam"
+    }
+   ]
   }
  ]
 }

@@ -100,7 +100,26 @@
   }
   // ─── END CHUNK: devanagari-to-iast ────────────────────────────────────────────────────────────────────────────────
 
-  const api = { toDev, toIast, aksaras, wordAksaras, words, breakdown, norm };
+  // ─── CHUNK: phonemes ──────────────────────────────────────────────────────────────────────────────────────────────
+  /** The phonemes of one akṣara, in order, each {iast, dev}: a consonant as its dead form (क्), the vowel as its own letter (आ),
+      then ṃ (ं) or ḥ (ः). क्ष्या → k ṣ y ā; दुः → d u ḥ; ॐ → o ṃ. The reading practice steps through these, one sound at a time. */
+  function phonemes(dev) {
+    const a = wordAksaras(dev)[0];
+    if (!a) return [];
+    if (a.dev === OM) return [{ iast: 'o', dev: 'ओ' }, { iast: 'ṃ', dev: ANUSVARA }];
+    if (a.dev === AVAGRAHA) return [{ iast: "'", dev: AVAGRAHA }];
+    const out = [], tailOf = (s) => [...s].filter((c) => c === ANUSVARA || c === VISARGA).map((c) => ({ iast: c === ANUSVARA ? 'ṃ' : 'ḥ', dev: c }));
+    const first = [...a.dev][0];
+    if (first in D2I_V) return [{ iast: D2I_V[first], dev: first }, ...tailOf(a.dev)];
+    const parts = a.conj ? a.conj.parts : [D2I_C[first]];
+    const vowel = a.conj ? a.conj.vowel : a.iast.replace(/[ṃḥ]+$/, '').slice(parts[0].length);
+    for (const p of parts) out.push({ iast: p, dev: CONS[p] + VIRAMA });
+    if (vowel) out.push({ iast: vowel, dev: VOW[vowel][0] });
+    return out.concat(tailOf(a.dev));
+  }
+  // ─── END CHUNK: phonemes ──────────────────────────────────────────────────────────────────────────────────────────
+
+  const api = { toDev, toIast, aksaras, wordAksaras, words, breakdown, phonemes, norm };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SutraSa = api;
 })(typeof window !== 'undefined' ? window : globalThis);
