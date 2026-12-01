@@ -10,6 +10,36 @@ This is a self deployable Cloudflare Worker that serves as an audio source for Y
 
 Additionally it has extra features like pitch accent aware TTS and boasts the largest collection of Japanese audio available. Read more here: <https://animecards.site/yomitan_audio/>
 
+## Run it locally (no Cloudflare or AWS account)
+
+Everything runs on your computer: `wrangler dev` emulates D1 and R2 on disk, recorded audio is read straight from
+`data/`, and pitch-accent TTS comes from [VOICEVOX](https://voicevox.hiroshiba.jp/), a free offline Japanese
+voice engine.
+
+1. Install Node 22+ and start the VOICEVOX app (or its engine); it listens on `127.0.0.1:50021`.
+2. Optional: put the downloaded audio data in `data/` (the `*_files` folders and `entry_and_pitch_db.sql`, see
+   Setup below). Without it, TTS and the sutra trainer still work.
+3. Run `npm run local`. The first run installs packages, writes `wrangler.toml` and a `.dev.vars` with a fresh
+   API key, and loads the database; then the server is on `http://127.0.0.1:8787`.
+4. In Yomitan (Chrome or Brave): Settings, Audio, Configure audio playback sources, Add, **Custom URL (JSON)**:
+   `http://127.0.0.1:8787/audio/list?term={term}&reading={reading}&apiKey=<API_KEYS from .dev.vars>`
+
+The pitch database drives VOICEVOX directly: its `キョ'ウ` notation is VOICEVOX's kana accent notation, so every
+TTS entry Yomitan lists says the word with that accent. `TTS_ENGINE` in `wrangler.toml` switches between
+`voicevox` and `polly`; deploying to Cloudflare (Setup below) works the same, but a deployed worker needs a
+VOICEVOX host it can reach over the internet, or `TTS_ENGINE="polly"`.
+
+## Sutra chant trainer
+
+Open `http://127.0.0.1:8787/sutra?apiKey=<your key>`. It has the Heart Sutra (般若心経), the Enmei Jikku
+Kannon-gyō (延命十句観音経, the Kanzeon sutra) and the opening of the Lotus Sutra's Jigage (自我偈). Every line
+shows the chanted 音読み over each character and the 訓読み yomikudashi beneath. Chant plays one beat per
+character with a mokugyo click, a monotone VOICEVOX voice timed to the beat, a breath rest at each phrase, line
+loop, shadowing (the voice, then a silent turn for you) and a recall mode that hides the text. Tap **EN** on a line for a plain English translation (or show all lines), and **訓▶** to hear the 訓読み spoken as natural
+Japanese, so reading, speaking and understanding go together. Yomitan works on
+the page, so hovering any word gives its own on and kun readings (add a kanji dictionary such as KANJIDIC). Add
+texts or lines in `src/pages/sutras.json`; `npm test` checks that every character has exactly one reading.
+
 ## Too lazy to setup?
 
 If you want a no-hassle setup consider signing up for the $1 tier on the Patreon: <https://www.patreon.com/quizmaster/membership>. It saves you the trouble of setting up a Cloudflare and AWS account to enjoy all features. 🙂

@@ -1,0 +1,48 @@
+# Deploys the static sutra page to sutra.retrofuture.tech through the box's one-site door
+# (the i-vps-deploy workflow in goodoleusa/reckon, which runs on the box itself).
+# Needs ONE repo secret, by name: RECKON_DISPATCH_TOKEN (permission to run workflows in goodoleusa/reckon).
+# If it is missing the dispatch step says so and stops; nothing else here needs a secret.
+name: deploy-sutra
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/sutra/**'
+      - 'src/pages/sutra.html'
+      - 'src/pages/sutra.static.js'
+      - 'src/pages/sutras.json'
+      - 'scripts/build-static.mjs'
+      - '.github/workflows/deploy-sutra.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-sutra
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      RECKON_DISPATCH_TOKEN: ${{ secrets.RECKON_DISPATCH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: The built page equals a fresh build, and the data tests pass
+        run: |
+          node scripts/build-static.mjs
+          git diff --exit-code -- site/sutra/index.html
+          npm test
+      - name: Dispatch the box deploy of the sutra site
+        run: |
+          if [ -z "$RECKON_DISPATCH_TOKEN" ]; then
+            echo "::error::repo secret RECKON_DISPATCH_TOKEN is not set; add it, then re-run. Deploy NOT dispatched."
+            exit 1
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $RECKON_DISPATCH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/goodoleusa/reckon/actions/workflows/i-vps-deploy.yml/dispatches \
+            -d '{"ref":"main","inputs":{"action":"deploy","args":"sutra"}}'
+          echo "dispatched i-vps-deploy: deploy sutra"

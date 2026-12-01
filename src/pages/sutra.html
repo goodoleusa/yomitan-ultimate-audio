@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<title>Sutra Chant Trainer</title>
+<style>
+/* A sutra book on washi: sumi ink, one vermilion mark for the beat. Served by the worker at /sutra.
+   Text stays plain selectable text so Yomitan scans every character (on/kun per kanji with KANJIDIC). */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--paper:light-dark(#f6f1e4,#17140f);--ink:light-dark(#1d1a16,#ece5d4);--soft:light-dark(#5a5245,#b9ae98);--line:light-dark(#d9cfb8,#3a342a);--shu:light-dark(#b8321f,#ff7a5c);--card:light-dark(#fbf8ef,#1f1b15)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) 10px max(4vw,16px,env(safe-area-inset-left,0px))}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+h1{font-size:clamp(22px,3.4vw,32px);margin:0;letter-spacing:.06em}
+select,button,input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.primary{background:var(--shu);color:#fff;border-color:var(--shu)}
+label{display:inline-flex;gap:6px;align-items:center;font-size:15px}
+#status{font-size:14px;color:var(--soft)}
+main{max-width:1100px;margin:0 auto;padding:18px max(4vw,16px) 60px}
+.title{font-size:clamp(26px,4vw,40px);letter-spacing:.12em;margin:8px 0 2px}
+.note{color:var(--soft);font-size:15px;margin:0 0 18px}
+.line{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.line.now{border-color:var(--shu)}
+.ctl{display:flex;flex-direction:column;gap:6px}.ctl button{min-width:44px;padding:4px}
+.chant{font-size:clamp(26px,3.6vw,36px);line-height:2.1;letter-spacing:.08em}
+.ph{display:inline-block;margin-right:.6em}
+ruby rt{font-size:13px;letter-spacing:0;color:var(--soft)}
+.c{border-bottom:3px solid transparent;transition:border-color .05s}
+.c.on{border-bottom-color:var(--shu)}.c.on rt{color:var(--shu)}
+.kun{font-size:17px;color:var(--ink)}.kk{font-size:15px;color:var(--soft)}
+.en{font:16px/1.5 Georgia,"Times New Roman",serif;color:var(--ink);border-left:3px solid var(--shu);padding:2px 0 2px 10px;margin-top:6px}
+.line:not(.show-en) .en{display:none}body.all-en .line .en{display:block}
+body.hide-on rt{visibility:hidden}body.hide-kun .kun,body.hide-kk .kk{display:none}
+body.recall .chant rb,body.recall .chant .k{color:transparent;text-shadow:none}
+body.recall .chant .c.on .k{color:var(--ink)}
+.guide{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.guide section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.guide h2{font-size:19px;margin:0 0 6px}.guide p,.guide li{font-size:16px;margin:4px 0}
+@media(max-width:600px){header{position:static}.row{gap:6px 8px}header button,header select{min-height:36px;padding:4px 8px;font-size:15px}.line{grid-template-columns:1fr;padding:12px}.ctl{flex-direction:row}}
+@media(prefers-reduced-motion:reduce){.c{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>読経 · Chant</h1>
+    <select id="pick" aria-label="Sutra"></select>
+    <button id="all" class="primary">▶ Chant all</button>
+    <button id="stop">■ Stop</button>
+    <label>Beat <input id="bpm" type="range" min="40" max="160" value="80"> <span id="bpmv">80</span>/min</label>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button id="t-moku" aria-pressed="true">Mokugyo 木魚</button>
+    <button id="t-voice" aria-pressed="true">Voice 声</button>
+    <button id="t-shadow" aria-pressed="false">Shadow: then your turn</button>
+    <button id="t-on" aria-pressed="true">音 on</button>
+    <button id="t-kun" aria-pressed="true">訓 kun</button>
+    <button id="t-kk" aria-pressed="false">訓 kana</button>
+    <button id="t-recall" aria-pressed="false">Recall: hide text</button>
+    <button id="t-en" aria-pressed="false">English, all lines</button>
+    <span id="status">checking voice…</span>
+  </div>
+</header>
+<main>
+  <div class="title" id="ttl"></div>
+  <p class="note" id="note"></p>
+  <div id="lines"></div>
+  <div class="guide">
+    <section><h2>One beat per character</h2><p>Each character gets one strike of the mokugyo (木魚), whatever its reading's length: 観 (かん) and 自 (じ) take the same time. Keep the beat even. Speed comes from the beat, never from rushing words.</p></section>
+    <section><h2>One low, level note</h2><p>Chant on a single comfortable low pitch from the belly, without Japanese word accent. The voice here is set to monotone (intonation 0) to show it. Lean into the vowel, let consonants be short.</p></section>
+    <section><h2>Breathe at the gaps</h2><p>The spaces between phrases are one-beat rests: breathe there, quickly and quietly. In a group, keep chanting through your own breath so the sound never stops; stagger breaths with your neighbours.</p></section>
+    <section><h2>Two readings</h2><p><b>音読み</b> above each character is how the text is chanted. <b>訓読み</b> below is the yomikudashi, the same line read as classical Japanese, which is how you learn what it says. Hover any word with Yomitan for its own on and kun readings.</p></section>
+    <section><h2>Understand it</h2><p>Tap <b>EN</b> on a line for a plain English translation, or <b>English, all lines</b> to show every one. Tap <b>訓▶</b> to hear the 訓読み spoken as ordinary Japanese, so you learn what you chant. Translations here are plain renderings written for this trainer; mantras stay untranslated in the chant.</p></section>
+    <section><h2>Practice order</h2><ol><li>Listen to a line with the text.</li><li>Shadow: chant with the voice.</li><li>Shadow mode: the voice, then a silent turn for you.</li><li>Recall: text hidden, the beat shows each character as you reach it.</li></ol></section>
+    <section><h2>Posture and pace</h2><p>Sit upright, hands together or the book held at chest height. Common pace is 60–100 beats a minute; start slow. Traditions differ in small readings and tempo: follow your temple's text where it differs from this one.</p></section>
+  </div>
+</main>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const apiKey = new URLSearchParams(location.search).get('apiKey') || '';
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let data = null, sutra = null, run = 0, voiceOk = false, ctx = null;
+const cache = new Map();
+
+function toggle(id, cls, on) {
+  const b = $(id);
+  const set = (v) => { b.setAttribute('aria-pressed', String(v)); if (cls) document.body.classList.toggle(cls, cls.startsWith('hide') ? !v : v); };
+  set(on);
+  b.onclick = () => set(b.getAttribute('aria-pressed') !== 'true');
+}
+const pressed = (id) => $(id).getAttribute('aria-pressed') === 'true';
+
+function units(line) {
+  const cp = line.chars.split('/'), op = line.on.split('/');
+  return cp.map((p, i) => p.split('|').map((ch, j) => ({ ch, on: op[i].split('|')[j] })));
+}
+
+function render() {
+  $('ttl').textContent = sutra.title;
+  $('note').textContent = `${sutra.name} · ${sutra.titleOn} · ${sutra.note}`;
+  $('lines').innerHTML = sutra.lines.map((line, i) => {
+    const chant = units(line).map((ph) => '<span class="ph">' + ph.map((u) =>
+      `<ruby class="c"><span class="k">${esc(u.ch)}</span><rt>${esc(u.on)}</rt></ruby>`).join('') + '</span>').join('');
+    return `<div class="line" id="l${i}"><div class="ctl"><button data-play="${i}" aria-label="Chant line ${i + 1}">▶</button>` +
+      `<button data-loop="${i}" aria-label="Loop line ${i + 1}">↻</button>` +
+      `<button data-kun="${i}" aria-label="Speak the kun reading of line ${i + 1}" title="Speak the 訓読み as natural Japanese">訓▶</button>` +
+      `<button data-en="${i}" aria-label="Show English for line ${i + 1}" aria-pressed="false">EN</button></div><div><div class="chant">${chant}</div>` +
+      `<div class="kun">${esc(line.kun)}</div><div class="kk">${esc(line.kunKana)}</div><div class="en" lang="en">${esc(line.en || '')}</div></div></div>`;
+  }).join('');
+  const done = store.get('done:' + sutra.id, {});
+  sutra.lines.forEach((_, i) => { if (done[i]) $('l' + i).title = `Chanted ${done[i]} times`; });
+}
+
+function audioCtx() { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); return ctx; }
+function mokugyo(at) {
+  const a = audioCtx(), o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(820, at); o.frequency.exponentialRampToValueAtTime(420, at + 0.08);
+  g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.6, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.12);
+  o.connect(g).connect(a.destination); o.start(at); o.stop(at + 0.14);
+}
+
+async function lineAudio(i, bpm) {
+  const key = `${sutra.id}:${i}:${bpm}`;
+  if (cache.has(key)) return cache.get(key);
+  const u = units(sutra.lines[i]).map((ph) => ph.map((x) => x.on).join('|')).join('/');
+  const q = new URLSearchParams({ units: u, bpm: String(bpm) }); if (apiKey) q.set('apiKey', apiKey);
+  const r = await fetch('/audio/chant?' + q);
+  if (!r.ok) throw new Error(await r.text());
+  const buf = await audioCtx().decodeAudioData(await r.arrayBuffer());
+  cache.set(key, buf); return buf;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function playLine(i, token) {
+  const bpm = Number($('bpm').value), beat = 60 / bpm, a = audioCtx();
+  await a.resume();
+  document.querySelectorAll('.line.now').forEach((e) => e.classList.remove('now'));
+  const el = $('l' + i); el.classList.add('now'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  let buf = null;
+  if (pressed('t-voice') && voiceOk) { try { buf = await lineAudio(i, bpm); } catch (e) { $('status').textContent = 'voice failed: beat only'; } }
+  if (token !== run) return;
+  const t0 = a.currentTime + 0.15, lead = buf ? 0.2 : 0;
+  if (buf) { const s = a.createBufferSource(); s.buffer = buf; s.connect(a.destination); s.start(t0); }
+  const cells = [...el.querySelectorAll('.c')], phs = units(sutra.lines[i]);
+  let k = 0, t = t0 + lead;
+  const plan = [];
+  phs.forEach((ph, p) => { ph.forEach(() => { plan.push([cells[k++], t]); t += beat; }); if (p < phs.length - 1) t += beat; });
+  if (pressed('t-moku')) plan.forEach(([, at]) => mokugyo(at));
+  for (const [cell, at] of plan) {
+    await sleep(Math.max(0, (at - a.currentTime) * 1000));
+    if (token !== run) return;
+    cells.forEach((c) => c.classList.remove('on')); cell.classList.add('on');
+  }
+  await sleep(beat * 1000);
+  cells.forEach((c) => c.classList.remove('on'));
+  const done = store.get('done:' + sutra.id, {}); done[i] = (done[i] || 0) + 1; store.set('done:' + sutra.id, done);
+  if (pressed('t-shadow') && token === run) { $('status').textContent = 'your turn'; await sleep((t - t0) * 1000); $('status').textContent = voiceOk ? 'voice ready' : 'beat only'; }
+}
+
+// Spoken comprehension: the yomikudashi as natural Japanese (word voice, normal intonation), not the chant.
+async function speakKun(i) {
+  run++; const line = sutra.lines[i], a = audioCtx(); await a.resume();
+  const q = new URLSearchParams({ term: line.kun.replace(/（.*?）/g, ''), reading: line.kunKana, pitch: '' }); if (apiKey) q.set('apiKey', apiKey);
+  try { const r = await fetch('/audio/tts?' + q); if (!r.ok) throw new Error(await r.text());
+    const s = a.createBufferSource(); s.buffer = await a.decodeAudioData(await r.arrayBuffer()); s.connect(a.destination); s.start(); }
+  catch (e) { $('status').textContent = 'kun voice failed: ' + String(e.message || e).slice(0, 60); }
+}
+
+async function playFrom(i, loop) {
+  const token = ++run;
+  do { for (let j = i; j < (loop ? i + 1 : sutra.lines.length); j++) { await playLine(j, token); if (token !== run) return; } } while (loop && token === run);
+}
+
+function pick(id) {
+  run++; sutra = data.sutras.find((s) => s.id === id) || data.sutras[0];
+  $('pick').value = sutra.id; store.set('sutra', sutra.id); render();
+}
+
+async function checkVoice() {
+  const q = new URLSearchParams({ units: 'な|む', bpm: '90' }); if (apiKey) q.set('apiKey', apiKey);
+  try { const r = await fetch('/audio/chant?' + q); voiceOk = r.ok; $('status').textContent = r.ok ? 'voice ready (VOICEVOX)' : `beat only: ${(await r.text()).slice(0, 80)}`; }
+  catch { voiceOk = false; $('status').textContent = 'beat only: server not reachable'; }
+}
+
+async function start() {
+  data = await (await fetch('/sutra/sutras.json')).json();
+  $('pick').innerHTML = data.sutras.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${esc(s.name)}</option>`).join('');
+  $('pick').onchange = (e) => pick(e.target.value);
+  toggle('t-moku', null, true); toggle('t-voice', null, true); toggle('t-shadow', null, false);
+  toggle('t-on', 'hide-on', true); toggle('t-kun', 'hide-kun', true); toggle('t-kk', 'hide-kk', false); toggle('t-recall', 'recall', false); toggle('t-en', 'all-en', false);
+  $('bpm').value = store.get('bpm', 80); $('bpmv').textContent = $('bpm').value;
+  $('bpm').oninput = (e) => { $('bpmv').textContent = e.target.value; store.set('bpm', Number(e.target.value)); };
+  $('all').onclick = () => playFrom(0, false);
+  $('stop').onclick = () => { run++; document.querySelectorAll('.c.on').forEach((c) => c.classList.remove('on')); };
+  $('lines').onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.play) playFrom(Number(b.dataset.play), false); if (b.dataset.loop) playFrom(Number(b.dataset.loop), true);
+    if (b.dataset.kun) speakKun(Number(b.dataset.kun));
+    if (b.dataset.en) { const el = $('l' + b.dataset.en), on = !el.classList.contains('show-en'); el.classList.toggle('show-en', on); b.setAttribute('aria-pressed', String(on)); } };
+  pick(store.get('sutra', 'heart'));
+  checkVoice();
+}
+start();
+}
+</script>
+</body>
+</html>

@@ -7,4 +7,4 @@ wrangler.toml
 data/*files
 *txt
 *zip
-*sql
+*sql!scripts/*.sql
