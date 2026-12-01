@@ -144,7 +144,8 @@
     const line = sutra.lines[p], units = line.chars.split('/'), ons = line.on.split('/');
     let k = 0;
     const chant = units.map((ph, i) => '<span class="zph">' + ph.split('|').map((ch, j) => `<ruby><button class="zc" data-p="${p}" data-c="${k++}" aria-label="${esc(ch)} readings"><span class="zk">${esc(ch)}</span></button><rt>${esc(ons[i].split('|')[j])}</rt></ruby>`).join('') + '</span>').join('');
-    $('zen-text').innerHTML = `<div class="zchant" lang="ja">${chant}</div><p class="zkun" lang="ja">${esc(line.kun)}</p><p class="zen-en" lang="en">${esc(line.en || '')}</p>`;
+    $('zen-text').innerHTML = `<div class="zchant" lang="ja">${chant}</div>`;
+    $('zen-tr').innerHTML = `<span lang="en">${esc(line.en || '')}</span>`;
     $('zen-text').classList.remove('bloom'); void $('zen-text').offsetWidth; $('zen-text').classList.add('bloom');
     $('zen-at').textContent = `${sutra.title} ${p + 1} / ${sutra.lines.length}`;
   }
@@ -193,7 +194,7 @@
       `<div id="zen" class="zen" role="region" aria-label="Meditate" hidden><div class="zlayers" aria-hidden="true">${img}<div class="zlattice"></div><div class="zwash"></div></div>` +
       '<div class="zdoors" aria-hidden="true"><i></i><i></i></div>' +
       '<button id="zen-exit" class="zx" aria-label="Leave the meditate space">×</button>' +
-      '<div id="zen-text" class="ztext" aria-live="polite"></div><p id="zen-at" class="zat"></p>' +
+      '<div id="zen-text" class="ztext" aria-live="polite"></div><p id="zen-tr" class="zen-en"></p><p id="zen-at" class="zat"></p>' +
       '<div class="ztools"><button id="z-play" aria-label="Play or pause the chant">▶</button><button id="z-bell" aria-label="Strike the bell">鐘 bell</button><button id="z-sound" aria-pressed="false" aria-label="Sound for the mala">音 off</button><button id="z-reset" aria-label="Reset the counter">戻</button></div>' +
       `<button id="mala" class="mala" aria-label="Mala"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="mring" cx="100" cy="100" r="86"/>${beads}<circle class="guru" cx="100" cy="11" r="6"/><path class="tassel" d="M100 17v16"/></svg><span id="mcount"></span></button>` +
       '<p id="mrounds" class="mrounds"></p><p id="zen-live" class="sr" aria-live="polite"></p>' +

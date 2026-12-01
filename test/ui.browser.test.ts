@@ -225,3 +225,27 @@ test('Sanskrit stays out of the meditate space', T, async () => {
         await ctx.close();
     } finally { await b.close(); }
 });
+
+test('meditate on a narrow phone: the passage sits inside the hanging scroll\'s paper, not over its edges, rollers or the room (390 and 360 wide)', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        for (const [w, h] of [[390, 844], [360, 800], [360, 640]]) {
+            const { page, ctx } = await open(b, '#zen.heart.p2', w, h);
+            await page.waitForSelector('#zen:not([hidden])');
+            const g = await page.evaluate(() => {
+                const r = (q: string) => document.querySelector(q)!.getBoundingClientRect();
+                const bg = r('.zbg0'), tx = r('#zen-text'), k = bg.width / 900;
+                // the scroll's paper in the 900x600 photograph (measured): x 388..500, y 125..297
+                const paper = { l: bg.left + 388 * k, r: bg.left + 500 * k, t: bg.top + 125 * k, b: bg.top + 297 * k };
+                return { tx: { l: tx.left, r: tx.right, t: tx.top, b: tx.bottom }, paper, vw: innerWidth, sw: document.documentElement.scrollWidth };
+            });
+            assert.ok(g.tx.l >= g.paper.l - 1 && g.tx.r <= g.paper.r + 1, `${w}x${h}: panel inside the paper horizontally ${JSON.stringify(g)}`);
+            assert.ok(g.tx.t >= g.paper.t - 1 && g.tx.b <= g.paper.b + 1, `${w}x${h}: panel inside the paper vertically ${JSON.stringify(g)}`);
+            assert.ok(g.tx.r - g.tx.l >= 170, `${w}x${h}: wide enough to read`);
+            assert.ok(g.sw <= g.vw, 'no horizontal scroll');
+            const fs = await page.$eval('.zchant', (e: any) => parseFloat(getComputedStyle(e).fontSize));
+            assert.ok(fs >= 14, `font ${fs}`);
+            await ctx.close();
+        }
+    } finally { await b.close(); }
+});
