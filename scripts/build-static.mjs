@@ -12,10 +12,16 @@ export function buildStatic() {
   const html = readFileSync(`${PAGES}/sutra.html`, 'utf8');
   const data = JSON.stringify(JSON.parse(readFileSync(`${PAGES}/sutras.json`, 'utf8'))).replace(/</g, '\\u003c');
   const player = readFileSync(`${PAGES}/sutra.static.js`, 'utf8');
-  const i = html.lastIndexOf('<script>');
-  const j = html.lastIndexOf('</script>');
+  const ui = readFileSync(`${PAGES}/sutra.ui.js`, 'utf8');
+  const json = (name) => JSON.stringify(JSON.parse(readFileSync(`${PAGES}/${name}.json`, 'utf8'))).replace(/</g, '\\u003c');
+  const UI_TAG = '<script src="/sutra/ui.js"></script>';
+  if (!html.includes(UI_TAG)) throw new Error('sutra.html lost its ui.js tag');
+  const page = html.replace(UI_TAG, `<script>\n${ui}</script>`);
+  const i = page.lastIndexOf('<script>');
+  const j = page.lastIndexOf('</script>');
   if (i < 0 || j < i) throw new Error('sutra.html has no player script to replace');
-  return html.slice(0, i) + `<script type="application/json" id="sutras">${data}</script>\n<script>\n${player}</script>` + html.slice(j + '</script>'.length);
+  const tags = `<script type="application/json" id="sutras">${data}</script>\n<script type="application/json" id="kanji">${json('kanji')}</script>\n<script type="application/json" id="commentary">${json('commentary')}</script>`;
+  return page.slice(0, i) + `${tags}\n<script>\n${player}</script>` + page.slice(j + '</script>'.length);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

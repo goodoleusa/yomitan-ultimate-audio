@@ -23,6 +23,13 @@ test('static page needs no server: no worker routes, device voice instead', () =
     assert.ok(built.includes('speechSynthesis'));
 });
 
+test('the reader features are inlined: ui script, readings, commentaries, no worker-only tag', () => {
+    assert.ok(!built.includes('src="/sutra/ui.js"'));
+    assert.ok(built.includes('window.SutraUI'));
+    for (const id of ['kanji', 'commentary']) assert.match(built, new RegExp(`<script type="application/json" id="${id}">`));
+    assert.ok(!built.includes('googleapis'), 'no outside font or script call');
+});
+
 test('the data is the one sutras.json, byte for byte', () => {
     const raw = JSON.parse(readFileSync(new URL('../src/pages/sutras.json', import.meta.url), 'utf8'));
     const m = built.match(/id="sutras">([\s\S]*?)<\/script>/)!;

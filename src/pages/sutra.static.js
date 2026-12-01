@@ -36,6 +36,7 @@ function render() {
   }).join('');
   const done = store.get('done:' + sutra.id, {});
   sutra.lines.forEach((_, i) => { if (done[i]) $('l' + i).title = `Chanted ${done[i]} times`; });
+  SutraUI.decorate(sutra);
 }
 
 function audioCtx() { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); return ctx; }
@@ -101,6 +102,7 @@ function checkVoice() {
 
 async function start() {
   data = JSON.parse(document.getElementById('sutras').textContent);
+  SutraUI.init({ kanji: JSON.parse(document.getElementById('kanji').textContent), comm: JSON.parse(document.getElementById('commentary').textContent), store, pick: (id) => pick(id) });
   $('pick').innerHTML = data.sutras.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${esc(s.name)}</option>`).join('');
   $('pick').onchange = (e) => pick(e.target.value);
   toggle('t-moku', null, true); toggle('t-voice', null, true); toggle('t-shadow', null, false);
