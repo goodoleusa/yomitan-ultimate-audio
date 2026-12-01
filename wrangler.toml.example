@@ -2,9 +2,27 @@ name = "yomitan-audio-worker"
 main = "src/index.ts"
 compatibility_date = "2025-03-21"
 
+# The sutra trainer page is bundled as text.
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
 [vars]
 AUTHENTICATION_ENABLED=true
-AWS_POLLY_ENABLED=true
+# TTS_ENGINE: "voicevox" (free, offline; run the VOICEVOX engine) or "polly" (AWS). Unset keeps the old
+# behaviour: AWS_POLLY_ENABLED=true means Polly.
+TTS_ENGINE="voicevox"
+AWS_POLLY_ENABLED=false
+# Where the VOICEVOX engine listens. Local default; a deployed Cloudflare Worker needs a VOICEVOX host it can
+# reach over the internet (or TTS_ENGINE="polly").
+VOICEVOX_URL="http://127.0.0.1:50021"
+# Speaker ids from http://127.0.0.1:50021/speakers. 2 = 四国めたん ノーマル (words), 13 = 青山龍星 (chant).
+VOICEVOX_SPEAKER="2"
+VOICEVOX_CHANT_SPEAKER="13"
+# Local mode only: serve the downloaded data/*_files folders over localhost instead of copying them into R2.
+# scripts/local.sh sets this for `wrangler dev`; leave it unset when deploying.
+# LOCAL_AUDIO_BASE_URL="http://127.0.0.1:8788"
 
 [[d1_databases]]
 binding = "yomitan_audio_d1_db"

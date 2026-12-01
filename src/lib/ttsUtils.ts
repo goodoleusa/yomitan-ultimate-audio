@@ -3,6 +3,7 @@ import { YomitanAudioSource } from './yomitanResponse';
 import { AudioSource } from './queryUtils';
 import { log } from './logger';
 import { generatePronunciationVariants } from './utils';
+import { ttsEngine } from './tts';
 
 export interface PitchDBEntry {
     id: string;
@@ -73,7 +74,7 @@ export async function createTTSEntries(
     env: Env,
     request: IRequest
 ): Promise<YomitanAudioSource[]> {
-    if (!env.AWS_POLLY_ENABLED) {
+    if (ttsEngine(env) === 'none') {
         return [];
     }
 
