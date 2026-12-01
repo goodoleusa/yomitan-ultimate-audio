@@ -27,3 +27,11 @@ for (const s of data.sutras) {
         }
     });
 }
+
+test('the Jigage is complete: 510 characters in 102 five-character phrases', () => {
+    const s = data.sutras.find((x: any) => x.id === 'lotus-jigage');
+    const phrases = s.lines.flatMap((l: any) => l.chars.split('/'));
+    assert.equal(phrases.length, 102);
+    assert.ok(phrases.every((p: string) => p.split('|').length === 5));
+    assert.equal(phrases.join('').replaceAll('|', '').length, 510);
+});
