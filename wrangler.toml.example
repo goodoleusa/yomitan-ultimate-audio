@@ -8,6 +8,11 @@ type = "Text"
 globs = ["**/*.html", "**/sutra.ui.js"]
 fallthrough = true
 
+[[rules]]
+type = "Data"
+globs = ["**/*.webp"]
+fallthrough = true
+
 [vars]
 AUTHENTICATION_ENABLED=true
 # TTS_ENGINE: "voicevox" (free, offline; run the VOICEVOX engine) or "polly" (AWS). Unset keeps the old

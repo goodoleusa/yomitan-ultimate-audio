@@ -49,12 +49,48 @@ details.sch .en-n{color:var(--soft);font-size:14px}.tag{float:right;font-size:14
 details.sch>*:not(summary){margin:8px 12px}blockquote{margin:8px 12px;padding:4px 0 4px 12px;border-left:3px solid var(--shu);font-size:16px}
 cite{display:block;margin:4px 12px 8px;font-size:14px;color:var(--soft);font-style:normal}cite a{color:var(--soft)}.fine,.missing{font-size:14px;color:var(--soft);margin:6px 12px}
 .biblio{margin-top:32px}.biblio h2{font-size:20px}.biblio h3{font-size:16px;margin:14px 0 4px}.biblio li{font-size:15px;margin:4px 0;word-break:break-word}.biblio small{font-size:14px;color:var(--soft)}
-#pop{position:fixed;z-index:20;left:8px;right:8px;bottom:60px;max-height:58vh;overflow:auto;background:var(--card);border:1px solid var(--ink);border-radius:10px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#pop{position:fixed;z-index:45;left:8px;right:8px;bottom:60px;max-height:58vh;overflow:auto;background:var(--card);border:1px solid var(--ink);border-radius:10px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 #pop[hidden]{display:none}#pop dl{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:16px}#pop dt{color:var(--soft);font-size:14px}#pop dd{margin:0}
 .pch{font-size:56px;line-height:1.2}.pclose{position:absolute;right:8px;top:8px;min-width:44px;min-height:44px}.pctx{font-size:15px;margin:8px 0}.pw{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-width:44px;min-height:44px;display:inline-flex;flex-direction:column;align-items:center;font-size:20px;padding:2px 8px}.chip small{font-size:14px;color:var(--soft)}.src{font-size:14px;color:var(--soft);margin:6px 0 0}
 #pnav{position:fixed;z-index:15;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px max(4vw,12px);background:var(--paper);border-top:1px solid var(--line)}
 #pnav button{min-height:44px;min-width:96px}#pn-at{font-size:15px;color:var(--soft)}main{padding-bottom:90px}
+
+/* ── meditate space: a room receding into an alcove, the passage in the quiet foreground (transform and opacity only) ── */
+body.zen-on{overflow:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.zen{position:fixed;inset:0;z-index:30;background:var(--paper);display:flex;flex-direction:column;align-items:center;padding:max(10px,env(safe-area-inset-top)) 16px max(8px,env(safe-area-inset-bottom));overflow:hidden}
+.zen[hidden]{display:none}.zen>*{position:relative;z-index:2}.zen .zlayers,.zen .zdoors{position:absolute;inset:0;z-index:0;pointer-events:none}
+.zbg{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;opacity:.9;transition:opacity 1.8s ease;transform-origin:50% 62%}
+.zbg1{opacity:0}.zen.alt .zbg0{opacity:0}.zen.alt .zbg1{opacity:.9}
+.zlattice{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:20% 25%}
+.zwash{position:absolute;inset:0;background:radial-gradient(70% 46% at 50% 38%,color-mix(in srgb,var(--paper) 88%,transparent),transparent 78%),linear-gradient(transparent 35%,color-mix(in srgb,var(--paper) 92%,transparent) 78%)}
+.zx{align-self:flex-end;min-width:48px;min-height:48px;font-size:26px;background:transparent;border:0;color:var(--soft)}
+.ztext{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;max-width:46rem;min-height:0;overflow:auto;padding:4px 8px}
+.ztext>:first-child{margin-top:auto}.ztext>:last-child{margin-bottom:auto}.zkun{display:none}
+.zchant{font-size:clamp(24px,5.2vw,40px);line-height:2.2;letter-spacing:.1em}.zph{display:inline-block;margin:0 .35em}
+.zc{background:transparent;border:0;color:var(--ink);font:inherit;padding:0 1px;min-height:44px;min-width:36px;cursor:pointer}.zc:focus-visible{outline:2px solid var(--shu)}
+.zen ruby rt{font-size:14px;color:var(--soft);letter-spacing:0}.zkun{font-size:17px;color:var(--ink);margin:.4rem 0}.zen-en{font:16px/1.6 Georgia,serif;color:var(--soft);margin:.2rem 0;max-width:34rem}
+.zat{font-size:14px;color:var(--soft);margin:2px 0}
+.ztools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0}.ztools button{min-height:48px;min-width:56px;background:color-mix(in srgb,var(--paper) 80%,transparent);color:var(--ink);border:1px solid var(--line)}
+.mala{width:min(60vw,28vh,16rem);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--paper) 78%,transparent);position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;flex:none}
+.mala svg{position:absolute;inset:0;width:100%;height:100%}.mring{fill:none;stroke:var(--line);stroke-width:.6}.bd{fill:none;stroke:var(--soft);stroke-width:.8;transition:fill .3s}.bd.lit{fill:var(--shu);stroke:var(--shu)}
+.guru{fill:var(--ink);stroke:none;transition:fill .6s}.tassel{stroke:var(--ink);stroke-width:1.2;fill:none}.mala.round .guru{fill:var(--shu)}
+#mcount{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:var(--ink)}#mcount b{font-size:clamp(34px,10vw,56px);font-weight:400;line-height:1}#mcount small{font-size:14px;color:var(--soft)}
+.mrounds{margin:6px 0 2px;font-size:15px;color:var(--soft)}
+.zcredit{font-size:14px;color:var(--soft);text-align:center;margin:4px 0 0;max-width:46rem;line-height:1.5}.zcredit a{color:var(--soft)}
+.zdoors i{position:absolute;top:0;bottom:0;width:50.5%;background:var(--paper);box-shadow:inset 0 0 0 3px var(--ink);background-image:linear-gradient(var(--soft) 1px,transparent 1px),linear-gradient(90deg,var(--soft) 1px,transparent 1px);background-size:25% 20%;visibility:hidden}
+.zdoors i:first-child{left:0}.zdoors i:last-child{right:0}
+@media(prefers-reduced-motion:no-preference){
+.zen.arrive .zbg{animation:zdolly 30s cubic-bezier(.2,.5,.2,1) both}.zen.arrive .zlattice{animation:zlat 40s ease-out both}
+.zen.arrive .zdoors i{visibility:visible;animation:zslide 1.6s cubic-bezier(.7,0,.25,1) .15s both,zgone 0s linear 1.8s forwards}.zen.arrive .zdoors i:first-child{--to:-101%}.zen.arrive .zdoors i:last-child{--to:101%}
+.ztext.bloom{animation:zbloom 1.8s cubic-bezier(.2,.6,.2,1) both}.mala{animation:zbreathe 10s ease-in-out infinite}.mala.round .guru{animation:zpulse 1.6s ease}
+.ztools button.ring{animation:zpulse 1.6s ease}
+@keyframes zdolly{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(0,-1.2%,0)}}
+@keyframes zlat{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes zslide{to{transform:translate3d(var(--to),0,0)}}@keyframes zgone{to{visibility:hidden}}
+@keyframes zbloom{from{opacity:0;transform:translate3d(0,.6rem,0) scale(1.012)}to{opacity:1;transform:none}}
+@keyframes zbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}@keyframes zpulse{0%{opacity:1}40%{opacity:.35}100%{opacity:1}}}
+@media(max-height:620px){.mala{width:min(40vw,30vh)}}
 @media(max-width:600px){.line,.comm,.sch,.biblio{scroll-margin-top:12px}}
 @media(min-width:760px){#pop{left:auto;right:16px;width:30rem;bottom:64px}}
 @media(prefers-reduced-motion:reduce){.c{transition:none}html{scroll-behavior:auto}}
@@ -103,7 +139,7 @@ const apiKey = new URLSearchParams(location.search).get('apiKey') || '';
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let data = null, sutra = null, run = 0, voiceOk = false, ctx = null;
+let active = 0, data = null, sutra = null, run = 0, voiceOk = false, ctx = null;
 const cache = new Map();
 
 function toggle(id, cls, on) {
@@ -192,8 +228,9 @@ async function speakKun(i) {
 }
 
 async function playFrom(i, loop) {
-  const token = ++run;
-  do { for (let j = i; j < (loop ? i + 1 : sutra.lines.length); j++) { await playLine(j, token); if (token !== run) return; } } while (loop && token === run);
+  const token = ++run; active = token;
+  try { do { for (let j = i; j < (loop ? i + 1 : sutra.lines.length); j++) { await playLine(j, token); if (token !== run) return; } } while (loop && token === run); }
+  finally { if (active === token) active = 0; }
 }
 
 function pick(id) {
@@ -209,8 +246,8 @@ async function checkVoice() {
 
 async function start() {
   data = await (await fetch('/sutra/sutras.json')).json();
-  const [kanji, comm] = await Promise.all(['/sutra/kanji.json', '/sutra/commentary.json'].map((u) => fetch(u).then((r) => r.json())));
-  SutraUI.init({ kanji, comm, store, pick: (id) => pick(id) });
+  const [kanji, comm, zen] = await Promise.all(['/sutra/kanji.json', '/sutra/commentary.json', '/sutra/zen.json'].map((u) => fetch(u).then((r) => r.json())));
+  SutraUI.init({ kanji, comm, zen, store, pick: (id) => pick(id), chant: (i) => playFrom(i, false), stop: () => { run++; active = 0; if (window.speechSynthesis) speechSynthesis.cancel(); document.querySelectorAll('.c.on').forEach((c) => c.classList.remove('on')); }, playing: () => active !== 0 && active === run });
   $('pick').innerHTML = data.sutras.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${esc(s.name)}</option>`).join('');
   $('pick').onchange = (e) => pick(e.target.value);
   toggle('t-moku', null, true); toggle('t-voice', null, true); toggle('t-shadow', null, false);

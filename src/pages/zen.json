@@ -1,0 +1,25 @@
+{
+ "_doc": "Photographs for the meditate space, from Wikimedia Commons (licences verified there), resized. Files sit beside this JSON in src/pages/zen/. Credit is shown on the meditate screen and in the sources list.",
+ "images": [
+  {
+   "id": "alcove",
+   "file": "alcove.webp",
+   "title": "Tatami Alcove (45063444665)",
+   "author": "Benh LIEU SONG from Torcy, France",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tatami_Alcove_(45063444665).jpg",
+   "alt": "Tatami alcove"
+  },
+  {
+   "id": "teahouse",
+   "file": "teahouse.webp",
+   "title": "Japanese Tea House, British Museum 01",
+   "author": "14GTR",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_Tea_House,_British_Museum_01.jpg",
+   "alt": "Chashitsu tea room interior"
+  }
+ ]
+}

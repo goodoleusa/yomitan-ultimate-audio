@@ -6,7 +6,7 @@ const jaVoice = () => (window.speechSynthesis ? speechSynthesis.getVoices().find
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let data = null, sutra = null, run = 0, voiceOk = false, ctx = null;
+let active = 0, data = null, sutra = null, run = 0, voiceOk = false, ctx = null;
 const cache = new Map();
 
 function toggle(id, cls, on) {
@@ -86,8 +86,9 @@ function speakKun(i) {
 }
 
 async function playFrom(i, loop) {
-  const token = ++run;
-  do { for (let j = i; j < (loop ? i + 1 : sutra.lines.length); j++) { await playLine(j, token); if (token !== run) return; } } while (loop && token === run);
+  const token = ++run; active = token;
+  try { do { for (let j = i; j < (loop ? i + 1 : sutra.lines.length); j++) { await playLine(j, token); if (token !== run) return; } } while (loop && token === run); }
+  finally { if (active === token) active = 0; }
 }
 
 function pick(id) {
@@ -102,7 +103,7 @@ function checkVoice() {
 
 async function start() {
   data = JSON.parse(document.getElementById('sutras').textContent);
-  SutraUI.init({ kanji: JSON.parse(document.getElementById('kanji').textContent), comm: JSON.parse(document.getElementById('commentary').textContent), store, pick: (id) => pick(id) });
+  SutraUI.init({ kanji: JSON.parse(document.getElementById('kanji').textContent), comm: JSON.parse(document.getElementById('commentary').textContent), zen: JSON.parse(document.getElementById('zenjson').textContent), store, pick: (id) => pick(id), chant: (i) => playFrom(i, false), stop: () => { run++; active = 0; if (window.speechSynthesis) speechSynthesis.cancel(); document.querySelectorAll('.c.on').forEach((c) => c.classList.remove('on')); }, playing: () => active !== 0 && active === run });
   $('pick').innerHTML = data.sutras.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${esc(s.name)}</option>`).join('');
   $('pick').onchange = (e) => pick(e.target.value);
   toggle('t-moku', null, true); toggle('t-voice', null, true); toggle('t-shadow', null, false);

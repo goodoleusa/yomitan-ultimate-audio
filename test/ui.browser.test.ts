@@ -96,3 +96,90 @@ test('an anchor opens its spot on load; prev/next move and are remembered; no ho
         await ctx.close();
     } finally { await b.close(); }
 });
+
+const BEADS = 108;
+
+test('meditate: opens from the anchor, shows the credit, counts beads, logs a round at the guru bead, persists, resets', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const { page, ctx, outside } = await open(b, '#zen.heart.p2');
+        await page.waitForSelector('#zen:not([hidden])');
+        assert.match(await page.textContent('.zcredit'), /Benh LIEU SONG.*CC BY-SA 2\.0.*14GTR.*CC0/s);
+        assert.equal(await page.$eval('.zcredit a', (a: any) => a.getAttribute('href')), 'https://commons.wikimedia.org/wiki/File:Tatami_Alcove_(45063444665).jpg');
+        await page.click('#mala', { force: true }); await page.click('#mala', { force: true });
+        assert.match(await page.textContent('#mcount'), /2/);
+        assert.equal(await page.$$eval('#mala .bd.lit', (e: any[]) => e.length), 2);
+        await page.evaluate(() => localStorage.setItem('mala', JSON.stringify({ n: 107 })));
+        await page.reload(); await page.waitForSelector('#zen:not([hidden])');
+        assert.match(await page.textContent('#mrounds'), /107 verses · 0 rounds/);
+        await page.click('#mala', { force: true });
+        assert.match(await page.textContent('#mrounds'), /108 verses · 1 round\b/);
+        assert.equal(await page.$eval('#mala', (e: any) => e.classList.contains('round')), true, 'the guru bead is marked');
+        await page.reload(); await page.waitForSelector('#zen:not([hidden])');
+        assert.match(await page.textContent('#mrounds'), /108 verses · 1 round/, 'counts persist across reloads');
+        const box = await page.$eval('#mala', (e: any) => { const r = e.getBoundingClientRect(); return [r.width, r.height]; });
+        assert.ok(box[0] >= 180 && box[1] >= 180, `large tap target ${box}`);
+        const m = await page.$('#mala'); const bb = await m!.boundingBox();
+        await page.mouse.move(bb!.x + bb!.width / 2, bb!.y + bb!.height / 2); await page.mouse.down(); await page.waitForTimeout(1100); await page.mouse.up();
+        assert.match(await page.textContent('#mrounds'), /^0 verses · 0 rounds/, 'long-press resets');
+        assert.deepEqual(outside, []);
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
+test('bell: silent until tapped, synthesized with WebAudio, then opens a different passage each time, deep-linked, Back works', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+        await ctx.addInitScript(() => {
+            (window as any).__ac = 0; (window as any).__osc = 0;
+            const A = (window as any).AudioContext;
+            (window as any).AudioContext = function (...a: any[]) { (window as any).__ac++; const c = new A(...a); const co = c.createOscillator.bind(c); c.createOscillator = () => { (window as any).__osc++; return co(); }; return c; };
+        });
+        const page = await ctx.newPage();
+        const fetched: string[] = []; page.on('request', (r: any) => { if (/\.(mp3|ogg|wav|m4a)/i.test(r.url())) fetched.push(r.url()); });
+        await page.goto(PAGE + '#zen.kannon.p0'); await page.waitForSelector('#zen:not([hidden])');
+        assert.equal(await page.evaluate(() => (window as any).__ac), 0, 'no audio context before a tap');
+        const seen: string[] = ['#zen.kannon.p0'];
+        for (let k = 0; k < 4; k++) {
+            await page.click('#z-bell');
+            assert.ok(await page.evaluate(() => (window as any).__osc) > 0, 'the bell is synthesized');
+            await page.waitForFunction((prev: string) => location.hash !== prev && /^#zen\.kannon\.p\d$/.test(location.hash), seen[seen.length - 1], { timeout: 6000 });
+            seen.push(new URL(page.url()).hash);
+        }
+        for (let i = 1; i < seen.length; i++) assert.notEqual(seen[i], seen[i - 1], 'no immediate repeat');
+        await page.goBack();
+        assert.equal(new URL(page.url()).hash, seen[seen.length - 2]);
+        assert.deepEqual(fetched, [], 'no audio files fetched');
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
+test('meditate under reduced motion: the dolly, the doors, the bloom and the breathing are all off', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+        const page = await ctx.newPage(); await page.goto(PAGE + '#zen.heart.p1'); await page.waitForSelector('#zen:not([hidden])');
+        const names = await page.evaluate(() => ['.zbg0', '.zdoors i', '.ztext', '#mala'].map((q) => getComputedStyle(document.querySelector(q)!).animationName));
+        assert.deepEqual(names, ['none', 'none', 'none', 'none']);
+        await ctx.close();
+        const on = await b.newContext({ viewport: { width: 390, height: 844 } }); const p2 = await on.newPage(); await p2.goto(PAGE + '#zen.heart.p1'); await p2.waitForSelector('#zen:not([hidden])');
+        assert.equal(await p2.evaluate(() => getComputedStyle(document.querySelector('.zbg0')!).animationName), 'zdolly');
+        await on.close();
+    } finally { await b.close(); }
+});
+
+test('meditate: tapping a character opens its readings, and Escape then leaves', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const { page, ctx } = await open(b, '#zen.heart.p1');
+        await page.waitForSelector('.zc');
+        await page.click('.zc'); await page.waitForSelector('#pop:not([hidden])');
+        assert.match(new URL(page.url()).hash, /^#zen\.heart\.p1\.c0$/);
+        await page.keyboard.press('Escape'); assert.equal(await page.isHidden('#pop'), true);
+        await page.keyboard.press('Escape');
+        assert.equal(await page.isHidden('#zen'), true);
+        assert.equal(new URL(page.url()).hash, '#heart.p1');
+        await ctx.close();
+    } finally { await b.close(); }
+});
