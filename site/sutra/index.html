@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<title>Sutra Chant Trainer</title>
+<style>
+/* A sutra book on washi: sumi ink, one vermilion mark for the beat. Served by the worker at /sutra.
+   Text stays plain selectable text so Yomitan scans every character (on/kun per kanji with KANJIDIC). */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--paper:light-dark(#f6f1e4,#17140f);--ink:light-dark(#1d1a16,#ece5d4);--soft:light-dark(#5a5245,#b9ae98);--line:light-dark(#d9cfb8,#3a342a);--shu:light-dark(#b8321f,#ff7a5c);--card:light-dark(#fbf8ef,#1f1b15)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) 10px max(4vw,16px,env(safe-area-inset-left,0px))}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+h1{font-size:clamp(22px,3.4vw,32px);margin:0;letter-spacing:.06em}
+select,button,input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.primary{background:var(--shu);color:#fff;border-color:var(--shu)}
+label{display:inline-flex;gap:6px;align-items:center;font-size:15px}
+#status{font-size:14px;color:var(--soft)}
+main{max-width:1100px;margin:0 auto;padding:18px max(4vw,16px) 60px}
+.title{font-size:clamp(26px,4vw,40px);letter-spacing:.12em;margin:8px 0 2px}
+.note{color:var(--soft);font-size:15px;margin:0 0 18px}
+.line{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.line.now{border-color:var(--shu)}
+.ctl{display:flex;flex-direction:column;gap:6px}.ctl button{min-width:44px;padding:4px}
+.chant{font-size:clamp(26px,3.6vw,36px);line-height:2.1;letter-spacing:.08em}
+.ph{display:inline-block;margin-right:.6em}
+ruby rt{font-size:13px;letter-spacing:0;color:var(--soft)}
+.c{border-bottom:3px solid transparent;transition:border-color .05s}
+.c.on{border-bottom-color:var(--shu)}.c.on rt{color:var(--shu)}
+.kun{font-size:17px;color:var(--ink)}.kk{font-size:15px;color:var(--soft)}
+.en{font:16px/1.5 Georgia,"Times New Roman",serif;color:var(--ink);border-left:3px solid var(--shu);padding:2px 0 2px 10px;margin-top:6px}
+.line:not(.show-en) .en{display:none}body.all-en .line .en{display:block}
+body.hide-on rt{visibility:hidden}body.hide-kun .kun,body.hide-kk .kk{display:none}
+body.recall .chant rb,body.recall .chant .k{color:transparent;text-shadow:none}
+body.recall .chant .c.on .k{color:var(--ink)}
+.guide{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.guide section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.guide h2{font-size:19px;margin:0 0 6px}.guide p,.guide li{font-size:16px;margin:4px 0}
+@media(max-width:600px){header{position:static}.row{gap:6px 8px}header button,header select{min-height:36px;padding:4px 8px;font-size:15px}.line{grid-template-columns:1fr;padding:12px}.ctl{flex-direction:row}}
+@media(prefers-reduced-motion:reduce){.c{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>読経 · Chant</h1>
+    <select id="pick" aria-label="Sutra"></select>
+    <button id="all" class="primary">▶ Chant all</button>
+    <button id="stop">■ Stop</button>
+    <label>Beat <input id="bpm" type="range" min="40" max="160" value="80"> <span id="bpmv">80</span>/min</label>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button id="t-moku" aria-pressed="true">Mokugyo 木魚</button>
+    <button id="t-voice" aria-pressed="true">Voice 声</button>
+    <button id="t-shadow" aria-pressed="false">Shadow: then your turn</button>
+    <button id="t-on" aria-pressed="true">音 on</button>
+    <button id="t-kun" aria-pressed="true">訓 kun</button>
+    <button id="t-kk" aria-pressed="false">訓 kana</button>
+    <button id="t-recall" aria-pressed="false">Recall: hide text</button>
+    <button id="t-en" aria-pressed="false">English, all lines</button>
+    <span id="status">checking voice…</span>
+  </div>
+</header>
+<main>
+  <div class="title" id="ttl"></div>
+  <p class="note" id="note"></p>
+  <div id="lines"></div>
+  <div class="guide">
+    <section><h2>One beat per character</h2><p>Each character gets one strike of the mokugyo (木魚), whatever its reading's length: 観 (かん) and 自 (じ) take the same time. Keep the beat even. Speed comes from the beat, never from rushing words.</p></section>
+    <section><h2>One low, level note</h2><p>Chant on a single comfortable low pitch from the belly, without Japanese word accent. The voice here is set to monotone (intonation 0) to show it. Lean into the vowel, let consonants be short.</p></section>
+    <section><h2>Breathe at the gaps</h2><p>The spaces between phrases are one-beat rests: breathe there, quickly and quietly. In a group, keep chanting through your own breath so the sound never stops; stagger breaths with your neighbours.</p></section>
+    <section><h2>Two readings</h2><p><b>音読み</b> above each character is how the text is chanted. <b>訓読み</b> below is the yomikudashi, the same line read as classical Japanese, which is how you learn what it says. Hover any word with Yomitan for its own on and kun readings.</p></section>
+    <section><h2>Understand it</h2><p>Tap <b>EN</b> on a line for a plain English translation, or <b>English, all lines</b> to show every one. Tap <b>訓▶</b> to hear the 訓読み spoken as ordinary Japanese, so you learn what you chant. Translations here are plain renderings written for this trainer; mantras stay untranslated in the chant.</p></section>
+    <section><h2>Practice order</h2><ol><li>Listen to a line with the text.</li><li>Shadow: chant with the voice.</li><li>Shadow mode: the voice, then a silent turn for you.</li><li>Recall: text hidden, the beat shows each character as you reach it.</li></ol></section>
+    <section><h2>Posture and pace</h2><p>Sit upright, hands together or the book held at chest height. Common pace is 60–100 beats a minute; start slow. Traditions differ in small readings and tempo: follow your temple's text where it differs from this one.</p></section>
+  </div>
+</main>
+<script type="application/json" id="sutras">{"_doc":"Chant texts for /sutra. Each line: chars and on (the chanted 音読み) are parallel, one unit per character, '|' between characters and '/' between phrases (a phrase break is a one-beat breath). kun is the 訓読み yomikudashi (classical Japanese reading) and kunKana its kana. Readings follow one common Japanese liturgical tradition; lineages differ in small places, so check against your teacher's text. All three texts are centuries old and public domain. Add lines or texts here; the page reads this file as is. en is a plain English translation written for this trainer (not copied from a published translation); mantras are left untranslated in the chant.","sutras":[{"id":"heart","title":"摩訶般若波羅蜜多心経","titleOn":"まかはんにゃはらみったしんぎょう","name":"Heart Sutra","note":"Full text as chanted in Japanese Zen and other schools. Some editions omit 一切 in 遠離一切顛倒夢想.","lines":[{"chars":"摩|訶|般|若|波|羅|蜜|多|心|経","on":"ま|か|はん|にゃ|は|ら|みっ|た|しん|ぎょう","kun":"摩訶般若波羅蜜多心経","kunKana":"まかはんにゃはらみったしんぎょう","en":"The Heart of the Great Perfection of Wisdom Sutra."},{"chars":"観|自|在|菩|薩/行|深|般|若|波|羅|蜜|多|時/照|見|五|蘊|皆|空/度|一|切|苦|厄","on":"かん|じ|ざい|ぼ|さつ/ぎょう|じん|はん|にゃ|は|ら|みっ|た|じ/しょう|けん|ご|うん|かい|くう/ど|いっ|さい|く|やく","kun":"観自在菩薩、深般若波羅蜜多を行ずる時、五蘊は皆空なりと照見して、一切の苦厄を度したまえり。","kunKana":"かんじざいぼさつ、じんはんにゃはらみったをぎょうずるとき、ごうんはみなくうなりとしょうけんして、いっさいのくやくをどしたまえり。","en":"Avalokiteshvara Bodhisattva, practising the deep perfection of wisdom, saw clearly that all five aggregates are empty, and passed beyond all suffering and distress."},{"chars":"舎|利|子/色|不|異|空/空|不|異|色/色|即|是|空/空|即|是|色","on":"しゃ|り|し/しき|ふ|い|くう/くう|ふ|い|しき/しき|そく|ぜ|くう/くう|そく|ぜ|しき","kun":"舎利子よ、色は空に異ならず、空は色に異ならず。色は即ち是れ空、空は即ち是れ色なり。","kunKana":"しゃりしよ、しきはくうにことならず、くうはしきにことならず。しきはすなわちこれくう、くうはすなわちこれしきなり。","en":"Shariputra, form is not other than emptiness, and emptiness is not other than form. Form is exactly emptiness; emptiness is exactly form."},{"chars":"受|想|行|識/亦|復|如|是","on":"じゅ|そう|ぎょう|しき/やく|ぶ|にょ|ぜ","kun":"受想行識も亦復是の如し。","kunKana":"じゅそうぎょうしきもまたまたかくのごとし。","en":"Feeling, perception, mental formations and consciousness are also like this."},{"chars":"舎|利|子/是|諸|法|空|相/不|生|不|滅/不|垢|不|浄/不|増|不|減","on":"しゃ|り|し/ぜ|しょ|ほう|くう|そう/ふ|しょう|ふ|めつ/ふ|く|ふ|じょう/ふ|ぞう|ふ|げん","kun":"舎利子よ、是の諸法は空相にして、生ぜず滅せず、垢つかず浄からず、増さず減らず。","kunKana":"しゃりしよ、このしょほうはくうそうにして、しょうぜずめっせず、あかつかずきよからず、まさずへらず。","en":"Shariputra, all things are marked by emptiness: they are not born and do not perish, are not defiled and not pure, do not grow and do not shrink."},{"chars":"是|故|空|中/無|色/無|受|想|行|識","on":"ぜ|こ|くう|ちゅう/む|しき/む|じゅ|そう|ぎょう|しき","kun":"是の故に空の中には、色も無く、受想行識も無く、","kunKana":"このゆえにくうのなかには、しきもなく、じゅそうぎょうしきもなく、","en":"So in emptiness there is no form, and no feeling, perception, formations or consciousness;"},{"chars":"無|眼|耳|鼻|舌|身|意/無|色|声|香|味|触|法","on":"む|げん|に|び|ぜっ|しん|い/む|しき|しょう|こう|み|そく|ほう","kun":"眼耳鼻舌身意も無く、色声香味触法も無し。","kunKana":"げんにびぜっしんいもなく、しきしょうこうみそくほうもなし。","en":"no eye, ear, nose, tongue, body or mind; no colour, sound, smell, taste, touch or object of mind;"},{"chars":"無|眼|界/乃|至|無|意|識|界","on":"む|げん|かい/ない|し|む|い|しき|かい","kun":"眼界も無く、乃至、意識界も無し。","kunKana":"げんかいもなく、ないし、いしきかいもなし。","en":"no realm of sight, and so on, up to no realm of mind-consciousness."},{"chars":"無|無|明/亦|無|無|明|尽/乃|至|無|老|死/亦|無|老|死|尽","on":"む|む|みょう/やく|む|む|みょう|じん/ない|し|む|ろう|し/やく|む|ろう|し|じん","kun":"無明も無く、亦、無明の尽くることも無く、乃至、老死も無く、亦、老死の尽くることも無し。","kunKana":"むみょうもなく、また、むみょうのつくることもなく、ないし、ろうしもなく、また、ろうしのつくることもなし。","en":"There is no ignorance and no end of ignorance, and so on, up to no old age and death and no end of old age and death."},{"chars":"無|苦|集|滅|道/無|智|亦|無|得/以|無|所|得|故","on":"む|く|しゅう|めつ|どう/む|ち|やく|む|とく/い|む|しょ|とく|こ","kun":"苦集滅道も無く、智も無く、亦、得も無し。所得無きを以ての故に。","kunKana":"くしゅうめつどうもなく、ちもなく、また、とくもなし。しょとくなきをもってのゆえに。","en":"There is no suffering, no cause, no ending and no path; no wisdom and no gaining, because there is nothing to gain."},{"chars":"菩|提|薩|埵/依|般|若|波|羅|蜜|多|故/心|無|罣|礙","on":"ぼ|だい|さっ|た/え|はん|にゃ|は|ら|みっ|た|こ/しん|む|けい|げ","kun":"菩提薩埵は、般若波羅蜜多に依るが故に、心に罣礙無し。","kunKana":"ぼだいさったは、はんにゃはらみったによるがゆえに、こころにけいげなし。","en":"Bodhisattvas rely on the perfection of wisdom, so their minds have no obstruction."},{"chars":"無|罣|礙|故/無|有|恐|怖/遠|離|一|切|顛|倒|夢|想/究|竟|涅|槃","on":"む|けい|げ|こ/む|う|く|ふ/おん|り|いっ|さい|てん|どう|む|そう/く|きょう|ね|はん","kun":"罣礙無きが故に、恐怖有ること無く、一切の顛倒夢想を遠離して、涅槃を究竟す。","kunKana":"けいげなきがゆえに、くふあることなく、いっさいのてんどうむそうをおんりして、ねはんをくきょうす。","en":"With no obstruction there is no fear; far beyond every upside-down view and dream, they reach complete nirvana."},{"chars":"三|世|諸|仏/依|般|若|波|羅|蜜|多|故/得|阿|耨|多|羅|三|藐|三|菩|提","on":"さん|ぜ|しょ|ぶつ/え|はん|にゃ|は|ら|みっ|た|こ/とく|あ|のく|た|ら|さん|みゃく|さん|ぼ|だい","kun":"三世の諸仏も、般若波羅蜜多に依るが故に、阿耨多羅三藐三菩提を得たまえり。","kunKana":"さんぜのしょぶつも、はんにゃはらみったによるがゆえに、あのくたらさんみゃくさんぼだいをえたまえり。","en":"All Buddhas of past, present and future rely on the perfection of wisdom and attain supreme, perfect awakening."},{"chars":"故|知|般|若|波|羅|蜜|多/是|大|神|呪/是|大|明|呪/是|無|上|呪/是|無|等|等|呪","on":"こ|ち|はん|にゃ|は|ら|みっ|た/ぜ|だい|じん|しゅ/ぜ|だい|みょう|しゅ/ぜ|む|じょう|しゅ/ぜ|む|とう|どう|しゅ","kun":"故に知るべし、般若波羅蜜多は是れ大神呪なり、是れ大明呪なり、是れ無上呪なり、是れ無等等呪なり。","kunKana":"ゆえにしるべし、はんにゃはらみったはこれだいじんしゅなり、これだいみょうしゅなり、これむじょうしゅなり、これむとうどうしゅなり。","en":"So know that the perfection of wisdom is the great sacred mantra, the great bright mantra, the supreme mantra, the mantra without equal."},{"chars":"能|除|一|切|苦/真|実|不|虚","on":"のう|じょ|いっ|さい|く/しん|じつ|ふ|こ","kun":"能く一切の苦を除き、真実にして虚しからず。","kunKana":"よくいっさいのくをのぞき、しんじつにしてむなしからず。","en":"It removes all suffering; it is true, not empty."},{"chars":"故|説|般|若|波|羅|蜜|多|呪/即|説|呪|曰","on":"こ|せつ|はん|にゃ|は|ら|みっ|た|しゅ/そく|せつ|しゅ|わっ","kun":"故に般若波羅蜜多の呪を説く。即ち呪を説いて曰く、","kunKana":"ゆえにはんにゃはらみったのしゅをとく。すなわちしゅをといていわく、","en":"So the mantra of the perfection of wisdom is proclaimed. The mantra says:"},{"chars":"羯|諦|羯|諦/波|羅|羯|諦/波|羅|僧|羯|諦/菩|提|薩|婆|訶","on":"ぎゃ|てい|ぎゃ|てい/は|ら|ぎゃ|てい/は|ら|そう|ぎゃ|てい/ぼ|じ|そ|わ|か","kun":"羯諦羯諦 波羅羯諦 波羅僧羯諦 菩提薩婆訶（真言は訓読しない）","kunKana":"ぎゃていぎゃてい はらぎゃてい はらそうぎゃてい ぼじそわか","en":"Gone, gone, gone beyond, gone wholly beyond: awakening, so be it! (Sanskrit: gate gate pāragate pārasaṃgate bodhi svāhā; mantras are chanted, not translated.)"},{"chars":"般|若|心|経","on":"はん|にゃ|しん|ぎょう","kun":"般若心経","kunKana":"はんにゃしんぎょう","en":"The Heart Sutra."}]},{"id":"kannon","title":"延命十句観音経","titleOn":"えんめいじっくかんのんぎょう","name":"Kanzeon Sutra (Ten-Phrase Life-Prolonging Kannon Sutra)","note":"Full text. Often chanted three, seven or thirty-three times in a row.","lines":[{"chars":"観|世|音/南|無|仏","on":"かん|ぜ|おん/な|む|ぶつ","kun":"観世音、仏に南無したてまつる。","kunKana":"かんぜおん、ほとけになむしたてまつる。","en":"Kanzeon! I take refuge in the Buddha."},{"chars":"与|仏|有|因/与|仏|有|縁","on":"よ|ぶつ|う|いん/よ|ぶつ|う|えん","kun":"仏と因有り、仏と縁有り。","kunKana":"ほとけといんあり、ほとけとえんあり。","en":"With the Buddha I have a cause; with the Buddha I have a bond."},{"chars":"仏|法|僧|縁/常|楽|我|浄","on":"ぶっ|ぽう|そう|えん/じょう|らく|が|じょう","kun":"仏法僧の縁あって、常楽我浄なり。","kunKana":"ぶっぽうそうのえんあって、じょうらくがじょうなり。","en":"Through Buddha, Dharma and Sangha comes the eternal, joyful, true and pure."},{"chars":"朝|念|観|世|音/暮|念|観|世|音","on":"ちょう|ねん|かん|ぜ|おん/ぼ|ねん|かん|ぜ|おん","kun":"朝に観世音を念じ、暮に観世音を念ず。","kunKana":"あしたにかんぜおんをねんじ、ゆうべにかんぜおんをねんず。","en":"In the morning I hold Kanzeon in mind; in the evening I hold Kanzeon in mind."},{"chars":"念|念|従|心|起/念|念|不|離|心","on":"ねん|ねん|じゅう|しん|き/ねん|ねん|ふ|り|しん","kun":"念念心より起こり、念念心を離れず。","kunKana":"ねんねんこころよりおこり、ねんねんこころをはなれず。","en":"Each thought arises from the mind; each thought is never apart from the mind."}]},{"id":"lotus-jigage","title":"妙法蓮華経如来寿量品偈（自我偈）","titleOn":"みょうほうれんげきょうにょらいじゅりょうほんげ（じがげ）","name":"Lotus Sutra: Jigage (chapter 16 verse, complete)","note":"The full Jigage, the 510-character verse of chapter 16 (102 phrases of five characters), chanted daily in Tendai and Nichiren practice. On readings follow the common Nichiren chant; kun is one common yomikudashi.","lines":[{"chars":"自|我|得|仏|来/所|経|諸|劫|数/無|量|百|千|万/億|載|阿|僧|祇","on":"じ|が|とく|ぶつ|らい/しょ|きょう|しょ|こっ|しゅ/む|りょう|ひゃく|せん|まん/おく|さい|あ|そう|ぎ","kun":"我仏を得てより来、経たる所の諸の劫数、無量百千万億載阿僧祇なり。","kunKana":"われほとけをえてよりこのかた、へたるところのもろもろのこうしゅ、むりょうひゃくせんまんおくさいあそうぎなり。","en":"Since I attained Buddhahood, the kalpas that have passed number countless hundreds, thousands, millions, trillions of asamkhyas."},{"chars":"常|説|法|教|化/無|数|億|衆|生/令|入|於|仏|道/爾|来|無|量|劫","on":"じょう|せっ|ぽう|きょう|け/む|しゅ|おく|しゅ|じょう/りょう|にゅう|お|ぶつ|どう/に|らい|む|りょう|こう","kun":"常に法を説いて、無数億の衆生を教化して、仏道に入らしむ。爾しより来無量劫なり。","kunKana":"つねにほうをといて、むしゅおくのしゅじょうをきょうけして、ぶつどうにいらしむ。それよりこのかたむりょうこうなり。","en":"All that time I have preached the Law and taught countless millions of beings, leading them into the Buddha way, through immeasurable kalpas."},{"chars":"為|度|衆|生|故/方|便|現|涅|槃/而|実|不|滅|度/常|住|此|説|法","on":"い|ど|しゅ|じょう|こ/ほう|べん|げん|ね|はん/に|じつ|ふ|めつ|ど/じょう|じゅう|し|せっ|ぽう","kun":"衆生を度せんが為の故に、方便して涅槃を現ず。而も実には滅度せず、常に此に住して法を説く。","kunKana":"しゅじょうをどせんがためのゆえに、ほうべんしてねはんをげんず。しかもじつにはめつどせず、つねにここにじゅうしてほうをとく。","en":"To save living beings I appear, as a skilful means, to enter nirvana; but in truth I do not pass away. I am always here, preaching the Law."},{"chars":"我|常|住|於|此/以|諸|神|通|力/令|顛|倒|衆|生/雖|近|而|不|見","on":"が|じょう|じゅう|お|し/い|しょ|じん|ずう|りき/りょう|てん|どう|しゅ|じょう/すい|ごん|に|ふ|けん","kun":"我常に此に住すれども、諸の神通力を以て、顛倒の衆生をして、近しと雖も而も見ざらしむ。","kunKana":"われつねにここにじゅうすれども、もろもろのじんずうりきをもって、てんどうのしゅじょうをして、ちかしといえどもしかもみざらしむ。","en":"I am always here, yet by my transcendent powers I let beings with upside-down views not see me, though I am near."},{"chars":"衆|見|我|滅|度/広|供|養|舎|利/咸|皆|懐|恋|慕/而|生|渇|仰|心","on":"しゅ|けん|が|めつ|ど/こう|く|よう|しゃ|り/げん|かい|え|れん|ぼ/に|しょう|かつ|ごう|しん","kun":"衆、我が滅度を見て、広く舎利を供養し、咸く皆恋慕を懐いて、渇仰の心を生ず。","kunKana":"しゅう、わがめつどをみて、ひろくしゃりをくようし、ことごとくみなれんぼをいだいて、かつごうのこころをしょうず。","en":"When people see me seem to pass away, they honour my relics; all are filled with longing, and their hearts thirst for me."},{"chars":"衆|生|既|信|伏/質|直|意|柔|軟/一|心|欲|見|仏/不|自|惜|身|命","on":"しゅ|じょう|き|しん|ぷく/しち|じき|い|にゅう|なん/いっ|しん|よっ|けん|ぶつ/ふ|じ|しゃく|しん|みょう","kun":"衆生既に信伏し、質直にして意柔軟に、一心に仏を見たてまつらんと欲して、自ら身命を惜まず。","kunKana":"しゅじょうすでにしんぷくし、しちじきにしてこころにゅうなんに、いっしんにほとけをみたてまつらんとほっして、みずからしんみょうをおしまず。","en":"When beings have come to faith, honest and upright, gentle in mind, wishing with one heart to see the Buddha, not sparing their own lives,"},{"chars":"時|我|及|衆|僧/倶|出|霊|鷲|山/我|時|語|衆|生/常|在|此|不|滅","on":"じ|が|ぎっ|しゅ|そう/く|しゅつ|りょう|じゅ|せん/が|じ|ご|しゅ|じょう/じょう|ざい|し|ふ|めつ","kun":"時に我及び衆僧、倶に霊鷲山に出ず。我時に衆生に語る、常に此にあって滅せず。","kunKana":"ときにわれおよびしゅそう、ともにりょうじゅせんにいず。われときにしゅじょうにかたる、つねにここにあってめっせず。","en":"then I and the assembly of monks appear together on Eagle Peak, and I tell them I am always here and never pass away."},{"chars":"以|方|便|力|故/現|有|滅|不|滅/余|国|有|衆|生/恭|敬|信|楽|者","on":"い|ほう|べん|りき|こ/げん|う|めっ|ぷ|めつ/よ|こく|う|しゅ|じょう/く|ぎょう|しん|ぎょう|しゃ","kun":"方便力を以ての故に、滅不滅有りと現ず。余国に衆生の、恭敬し信楽する者有れば、","kunKana":"ほうべんりきをもってのゆえに、めつふめつありとげんず。よこくにしゅじょうの、くぎょうししんぎょうするものあれば、","en":"By the power of skilful means I appear to pass away and not to pass away. If in other lands there are beings who revere me and believe with joy,"},{"chars":"我|復|於|彼|中/為|説|無|上|法/汝|等|不|聞|此/但|謂|我|滅|度","on":"が|ぶ|お|ひ|ちゅう/い|せつ|む|じょう|ほう/にょ|とう|ふ|もん|し/たん|に|が|めつ|ど","kun":"我復彼の中に於て、為に無上の法を説く。汝等此れを聞かずして、但我滅度すと謂えり。","kunKana":"われまたかのなかにおいて、ためにむじょうのほうをとく。なんだちこれをきかずして、ただわれめつどすとおもえり。","en":"there too I preach for them the highest Law. You have not heard this, and so you think that I have passed away."},{"chars":"我|見|諸|衆|生/没|在|於|苦|海/故|不|為|現|身/令|其|生|渇|仰","on":"が|けん|しょ|しゅ|じょう/もつ|ざい|お|く|かい/こ|ふ|い|げん|しん/りょう|ご|しょう|かつ|ごう","kun":"我諸の衆生を見れば、苦海に没在せり。故に為に身を現ぜずして、其れをして渇仰を生ぜしむ。","kunKana":"われもろもろのしゅじょうをみれば、くかいにもつざいせり。ゆえにためにみをげんぜずして、それをしてかつごうをしょうぜしむ。","en":"When I look at living beings I see them sunk in a sea of suffering, so I do not show myself, and let them thirst for me."},{"chars":"因|其|心|恋|慕/乃|出|為|説|法/神|通|力|如|是/於|阿|僧|祇|劫","on":"いん|ご|しん|れん|ぼ/ない|しゅつ|い|せっ|ぽう/じん|ずう|りき|にょ|ぜ/お|あ|そう|ぎ|こう","kun":"其の心恋慕するに因って、乃ち出でて為に法を説く。神通力是の如し。阿僧祇劫に於て、","kunKana":"そのこころれんぼするによって、すなわちいでてためにほうをとく。じんずうりきかくのごとし。あそうぎこうにおいて、","en":"When their hearts are full of longing, I come out at last and preach the Law. Such are my transcendent powers. Through asamkhya kalpas"},{"chars":"常|在|霊|鷲|山/及|余|諸|住|処/衆|生|見|劫|尽/大|火|所|焼|時","on":"じょう|ざい|りょう|じゅ|せん/ぎゅう|よ|しょ|じゅう|しょ/しゅ|じょう|けん|こう|じん/だい|か|しょ|しょう|じ","kun":"常に霊鷲山、及び余の諸の住処に在り。衆生劫尽きて、大火に焼かるると見る時も、","kunKana":"つねにりょうじゅせん、およびよのもろもろのじゅうしょにあり。しゅじょうこうつきて、だいかにやかるるとみるときも、","en":"I am always on Eagle Peak and in my other dwelling places. When beings see the age end and everything burn in a great fire,"},{"chars":"我|此|土|安|穏/天|人|常|充|満/園|林|諸|堂|閣/種|種|宝|荘|厳","on":"が|し|ど|あん|のん/てん|にん|じょう|じゅう|まん/おん|りん|しょ|どう|かく/しゅ|じゅ|ほう|しょう|ごん","kun":"我が此の土は安穏にして、天人常に充満せり。園林諸の堂閣、種種の宝をもって荘厳し、","kunKana":"わがこのどはあんのんにして、てんにんつねにじゅうまんせり。おんりんもろもろのどうかく、しゅじゅのたからをもってしょうごんし、","en":"this land of mine is safe and at peace, always full of gods and people; its gardens, groves and halls are adorned with every kind of jewel,"},{"chars":"宝|樹|多|花|菓/衆|生|所|遊|楽/諸|天|撃|天|鼓/常|作|衆|伎|楽","on":"ほう|じゅ|た|け|か/しゅ|じょう|しょ|ゆう|らく/しょ|てん|ぎゃく|てん|く/じょう|さ|しゅ|ぎ|がく","kun":"宝樹花菓多くして、衆生の遊楽する所なり。諸天天鼓を撃って、常に衆の伎楽を作し、","kunKana":"ほうじゅけかおおくして、しゅじょうのゆうらくするところなり。しょてんてんくをうって、つねにもろもろのぎがくをなし、","en":"its jewel trees heavy with flowers and fruit, where beings take their joy; the gods beat heavenly drums and always make music of every kind,"},{"chars":"雨|曼|陀|羅|華/散|仏|及|大|衆/我|浄|土|不|毀/而|衆|見|焼|尽","on":"う|まん|だ|ら|け/さん|ぶつ|ぎゅう|だい|しゅ/が|じょう|ど|ふ|き/に|しゅ|けん|しょう|じん","kun":"曼陀羅華を雨らして、仏及び大衆に散ず。我が浄土は毀れざるに、而も衆は焼け尽きて、","kunKana":"まんだらけをふらして、ほとけおよびだいしゅにさんず。わがじょうどはやぶれざるに、しかもしゅはやけつきて、","en":"mandarava flowers rain down on the Buddha and the great assembly. My pure land is never destroyed, yet the crowd sees it burned away,"},{"chars":"憂|怖|諸|苦|悩/如|是|悉|充|満/是|諸|罪|衆|生/以|悪|業|因|縁","on":"う|ふ|しょ|く|のう/にょ|ぜ|しつ|じゅう|まん/ぜ|しょ|ざい|しゅ|じょう/い|あく|ごう|いん|ねん","kun":"憂怖諸の苦悩、是の如く悉く充満せりと見る。是の諸の罪の衆生は、悪業の因縁を以て、","kunKana":"うふもろもろのくのう、かくのごとくことごとくじゅうまんせりとみる。このもろもろのつみのしゅじょうは、あくごうのいんねんをもって、","en":"and sees grief, fear and suffering filling it everywhere. These beings, bound by their offences and the causes of their evil deeds,"},{"chars":"過|阿|僧|祇|劫/不|聞|三|宝|名/諸|有|修|功|徳/柔|和|質|直|者","on":"か|あ|そう|ぎ|こう/ふ|もん|さん|ぼう|みょう/しょ|う|しゅ|く|どく/にゅう|わ|しち|じき|しゃ","kun":"阿僧祇劫を過ぐれども、三宝の名を聞かず。諸の有ゆる功徳を修し、柔和質直なる者は、","kunKana":"あそうぎこうをすぐれども、さんぼうのみなをきかず。もろもろのあらゆるくどくをしゅし、にゅうわしちじきなるものは、","en":"pass asamkhya kalpas without hearing the name of the Three Treasures. But those who do good of every kind, who are gentle, peaceful, honest and upright,"},{"chars":"則|皆|見|我|身/在|此|而|説|法/或|時|為|此|衆/説|仏|寿|無|量","on":"そっ|かい|けん|が|しん/ざい|し|に|せっ|ぽう/わく|じ|い|し|しゅ/せつ|ぶつ|じゅ|む|りょう","kun":"則ち皆我が身、此に在って法を説くと見る。或る時は此の衆の為に、仏寿無量なりと説く。","kunKana":"すなわちみなわがみ、ここにあってほうをとくとみる。あるときはこのしゅのために、ぶつじゅむりょうなりととく。","en":"all see me here, preaching the Law. At times, for this assembly, I teach that the Buddha's life is without measure,"},{"chars":"久|乃|見|仏|者/為|説|仏|難|値/我|智|力|如|是/慧|光|照|無|量","on":"く|ない|けん|ぶっ|しゃ/い|せつ|ぶつ|なん|ち/が|ち|りき|にょ|ぜ/え|こう|しょう|む|りょう","kun":"久しくあって乃し仏を見たてまつる者には、為に仏には値い難しと説く。我が智力是の如し、慧光照らすこと無量に、","kunKana":"ひさしくあっていましほとけをみたてまつるものには、ためにほとけにはあいがたしととく。わがちりきかくのごとし、えこうてらすことむりょうに、","en":"and to those who meet the Buddha only after long ages I teach how rare it is to meet one. Such is my power of wisdom; its light shines without measure,"},{"chars":"寿|命|無|数|劫/久|修|業|所|得/汝|等|有|智|者/勿|於|此|生|疑","on":"じゅ|みょう|む|しゅ|こう/く|しゅ|ごう|しょ|とく/にょ|とう|う|ち|しゃ/もつ|お|し|しょう|ぎ","kun":"寿命無数劫、久しく業を修して得る所なり。汝等智有らん者、此に於て疑を生ずること勿れ。","kunKana":"じゅみょうむしゅこう、ひさしくごうをしゅしてうるところなり。なんだちちあらんもの、ここにおいてうたがいをしょうずることなかれ。","en":"my life lasts countless kalpas, the fruit of long practice. You who are wise, have no doubt of this;"},{"chars":"当|断|令|永|尽/仏|語|実|不|虚/如|医|善|方|便/為|治|狂|子|故","on":"とう|だん|りょう|よう|じん/ぶつ|ご|じっ|ぷ|こ/にょ|い|ぜん|ほう|べん/い|じ|おう|し|こ","kun":"当に断じて永く尽きしむべし、仏語は実にして虚しからず。医の善き方便をもって、狂子を治せんが為の故に、","kunKana":"まさにだんじてながくつきしむべし、ぶつごはじつにしてむなしからず。いのよきほうべんをもって、おうしをじせんがためのゆえに、","en":"cut doubt off and end it forever, for the Buddha's words are true, not empty. Like the good doctor who, as a skilful means to cure his deluded sons,"},{"chars":"実|在|而|言|死/無|能|説|虚|妄/我|亦|為|世|父/救|諸|苦|患|者","on":"じつ|ざい|に|ごん|し/む|のう|せっ|こ|もう/が|やく|い|せ|ぶ/く|しょ|く|げん|じゃ","kun":"実には在れども而も死すと言うに、能く虚妄を説くもの無きが如く、我も亦為れ世の父、諸の苦患を救う者なり。","kunKana":"じつにはあれどもしかもしすというに、よくこもうをとくものなきがごとく、われもまたこれよのちち、もろもろのくげんをすくうものなり。","en":"though alive, let it be said that he had died, and no one could call that a lie, I too am the father of the world, saving all who suffer."},{"chars":"為|凡|夫|顛|倒/実|在|而|言|滅/以|常|見|我|故/而|生|憍|恣|心","on":"い|ぼん|ぷ|てん|どう/じつ|ざい|に|ごん|めつ/い|じょう|けん|が|こ/に|しょう|きょう|し|しん","kun":"凡夫の顛倒せるを為て、実には在れども而も滅すと言う。常に我を見るを以ての故に、而も憍恣の心を生じ、","kunKana":"ぼんぷのてんどうせるをもって、じつにはあれどもしかもめっすという。つねにわれをみるをもってのゆえに、しかもきょうしのこころをしょうじ、","en":"Because ordinary people see upside down, though I truly live, I say I pass away; for if they always saw me, pride and carelessness would grow in them,"},{"chars":"放|逸|著|五|欲/堕|於|悪|道|中/我|常|知|衆|生/行|道|不|行|道","on":"ほう|いつ|じゃく|ご|よく/だ|お|あく|どう|ちゅう/が|じょう|ち|しゅ|じょう/ぎょう|どう|ふ|ぎょう|どう","kun":"放逸にして五欲に著し、悪道の中に堕ちなん。我常に衆生の、道を行じ道を行ぜざるを知って、","kunKana":"ほういつにしてごよくにじゃくし、あくどうのなかにおちなん。われつねにしゅじょうの、どうをぎょうじどうをぎょうぜざるをしって、","en":"they would grow lax, cling to the five desires and fall into the evil paths. I always know which beings walk the way and which do not,"},{"chars":"随|応|所|可|度/為|説|種|種|法/毎|自|作|是|意/以|何|令|衆|生","on":"ずい|おう|しょ|か|ど/い|せつ|しゅ|じゅ|ほう/まい|じ|さ|ぜ|い/い|が|りょう|しゅ|じょう","kun":"度すべき所に随応して、為に種種の法を説く。毎に自ら是の意を作す、何を以てか衆生をして、","kunKana":"どすべきところにずいおうして、ためにしゅじゅのほうをとく。つねにみずからこのいをなす、なにをもってかしゅじょうをして、","en":"and as each can be saved, I teach them in many ways. At all times I think: how can I lead living beings"},{"chars":"得|入|無|上|道/速|成|就|仏|身","on":"とく|にゅう|む|じょう|どう/そく|じょう|じゅ|ぶっ|しん","kun":"無上道に入り、速かに仏身を成就することを得せしめんと。","kunKana":"むじょうどうにいり、すみやかにぶっしんをじょうじゅすることをえせしめんと。","en":"to enter the highest way and quickly become Buddhas themselves?"}]}]}</script>
+<script>
+// The device-voice player for the static build of /sutra (no server: speechSynthesis, one utterance per beat).
+// scripts/build-static.mjs swaps it for the worker's VOICEVOX player in src/pages/sutra.html.
+{
+const $ = (id) => document.getElementById(id);
+const jaVoice = () => (window.speechSynthesis ? speechSynthesis.getVoices().find((v) => /^ja/i.test(v.lang)) : null);
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let data = null, sutra = null, run = 0, voiceOk = false, ctx = null;
+const cache = new Map();
+
+function toggle(id, cls, on) {
+  const b = $(id);
+  const set = (v) => { b.setAttribute('aria-pressed', String(v)); if (cls) document.body.classList.toggle(cls, cls.startsWith('hide') ? !v : v); };
+  set(on);
+  b.onclick = () => set(b.getAttribute('aria-pressed') !== 'true');
+}
+const pressed = (id) => $(id).getAttribute('aria-pressed') === 'true';
+
+function units(line) {
+  const cp = line.chars.split('/'), op = line.on.split('/');
+  return cp.map((p, i) => p.split('|').map((ch, j) => ({ ch, on: op[i].split('|')[j] })));
+}
+
+function render() {
+  $('ttl').textContent = sutra.title;
+  $('note').textContent = `${sutra.name} · ${sutra.titleOn} · ${sutra.note}`;
+  $('lines').innerHTML = sutra.lines.map((line, i) => {
+    const chant = units(line).map((ph) => '<span class="ph">' + ph.map((u) =>
+      `<ruby class="c"><span class="k">${esc(u.ch)}</span><rt>${esc(u.on)}</rt></ruby>`).join('') + '</span>').join('');
+    return `<div class="line" id="l${i}"><div class="ctl"><button data-play="${i}" aria-label="Chant line ${i + 1}">▶</button>` +
+      `<button data-loop="${i}" aria-label="Loop line ${i + 1}">↻</button>` +
+      `<button data-kun="${i}" aria-label="Speak the kun reading of line ${i + 1}" title="Speak the 訓読み as natural Japanese">訓▶</button>` +
+      `<button data-en="${i}" aria-label="Show English for line ${i + 1}" aria-pressed="false">EN</button></div><div><div class="chant">${chant}</div>` +
+      `<div class="kun">${esc(line.kun)}</div><div class="kk">${esc(line.kunKana)}</div><div class="en" lang="en">${esc(line.en || '')}</div></div></div>`;
+  }).join('');
+  const done = store.get('done:' + sutra.id, {});
+  sutra.lines.forEach((_, i) => { if (done[i]) $('l' + i).title = `Chanted ${done[i]} times`; });
+}
+
+function audioCtx() { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); return ctx; }
+function mokugyo(at) {
+  const a = audioCtx(), o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(820, at); o.frequency.exponentialRampToValueAtTime(420, at + 0.08);
+  g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.6, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.12);
+  o.connect(g).connect(a.destination); o.start(at); o.stop(at + 0.14);
+}
+
+// Browser voice (no server in an artifact): one short utterance per character, fired on its beat.
+function sayAt(text, atMs, rate) {
+  const v = jaVoice(); if (!v) return;
+  setTimeout(() => { const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = rate; u.pitch = 0.6; speechSynthesis.cancel(); speechSynthesis.speak(u); }, Math.max(0, atMs));
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function playLine(i, token) {
+  const bpm = Number($('bpm').value), beat = 60 / bpm, a = audioCtx();
+  await a.resume();
+  document.querySelectorAll('.line.now').forEach((e) => e.classList.remove('now'));
+  const el = $('l' + i); el.classList.add('now'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (token !== run) return;
+  const t0 = a.currentTime + 0.15, voice = pressed('t-voice') && voiceOk, rate = Math.min(2, Math.max(0.6, bpm / 70));
+  const cells = [...el.querySelectorAll('.c')], phs = units(sutra.lines[i]);
+  let k = 0, t = t0;
+  const plan = [];
+  phs.forEach((ph, p) => { ph.forEach(() => { plan.push([cells[k++], t]); t += beat; }); if (p < phs.length - 1) t += beat; });
+  if (pressed('t-moku')) plan.forEach(([, at]) => mokugyo(at));
+  if (voice) { const ons = phs.flat().map((u) => u.on); plan.forEach(([, at], n) => sayAt(ons[n], (at - a.currentTime) * 1000, rate)); }
+  for (const [cell, at] of plan) {
+    await sleep(Math.max(0, (at - a.currentTime) * 1000));
+    if (token !== run) return;
+    cells.forEach((c) => c.classList.remove('on')); cell.classList.add('on');
+  }
+  await sleep(beat * 1000);
+  cells.forEach((c) => c.classList.remove('on'));
+  const done = store.get('done:' + sutra.id, {}); done[i] = (done[i] || 0) + 1; store.set('done:' + sutra.id, done);
+  if (pressed('t-shadow') && token === run) { $('status').textContent = 'your turn'; await sleep((t - t0) * 1000); $('status').textContent = voiceOk ? 'voice ready' : 'beat only'; }
+}
+
+// Spoken comprehension: the yomikudashi as natural Japanese (word voice, normal intonation), not the chant.
+function speakKun(i) {
+  run++; const line = sutra.lines[i], v = jaVoice();
+  if (!v) { $('status').textContent = 'no Japanese voice in this browser: beat only'; return; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(line.kunKana || line.kun); u.voice = v; u.lang = v.lang; u.rate = 0.95; speechSynthesis.speak(u);
+}
+
+async function playFrom(i, loop) {
+  const token = ++run;
+  do { for (let j = i; j < (loop ? i + 1 : sutra.lines.length); j++) { await playLine(j, token); if (token !== run) return; } } while (loop && token === run);
+}
+
+function pick(id) {
+  run++; sutra = data.sutras.find((s) => s.id === id) || data.sutras[0];
+  $('pick').value = sutra.id; store.set('sutra', sutra.id); render();
+}
+
+function checkVoice() {
+  const set = () => { voiceOk = !!jaVoice(); $('status').textContent = voiceOk ? 'voice ready (this device\'s Japanese voice)' : 'beat only: this device has no Japanese voice'; };
+  set(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = set;
+}
+
+async function start() {
+  data = JSON.parse(document.getElementById('sutras').textContent);
+  $('pick').innerHTML = data.sutras.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${esc(s.name)}</option>`).join('');
+  $('pick').onchange = (e) => pick(e.target.value);
+  toggle('t-moku', null, true); toggle('t-voice', null, true); toggle('t-shadow', null, false);
+  toggle('t-on', 'hide-on', true); toggle('t-kun', 'hide-kun', true); toggle('t-kk', 'hide-kk', false); toggle('t-recall', 'recall', false); toggle('t-en', 'all-en', false);
+  $('bpm').value = store.get('bpm', 80); $('bpmv').textContent = $('bpm').value;
+  $('bpm').oninput = (e) => { $('bpmv').textContent = e.target.value; store.set('bpm', Number(e.target.value)); };
+  $('all').onclick = () => playFrom(0, false);
+  $('stop').onclick = () => { run++; if (window.speechSynthesis) speechSynthesis.cancel(); document.querySelectorAll('.c.on').forEach((c) => c.classList.remove('on')); };
+  $('lines').onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.play) playFrom(Number(b.dataset.play), false); if (b.dataset.loop) playFrom(Number(b.dataset.loop), true);
+    if (b.dataset.kun) speakKun(Number(b.dataset.kun));
+    if (b.dataset.en) { const el = $('l' + b.dataset.en), on = !el.classList.contains('show-en'); el.classList.toggle('show-en', on); b.setAttribute('aria-pressed', String(on)); } };
+  pick(store.get('sutra', 'heart'));
+  checkVoice();
+}
+start();
+}
+</script>
+</body>
+</html>
