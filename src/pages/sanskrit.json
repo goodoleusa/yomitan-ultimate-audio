@@ -1,0 +1,187 @@
+{
+ "_doc": "Light Sanskrit layer, secondary to the Japanese. Each quote is verbatim from its source (checked against the fetched page on the accessed date); the reading text (dev/iast) is derived from the quote by sa.js, and a test re-derives it. Sources that are volunteer-encoded files are quoted briefly, never in full.",
+ "notFound": [
+  "Mahākālī sahasranāma / aṣṭottaraśatanāma: no open text located and verified yet (the Kālīśatanāma above is the nearest verified list of Kālī's names)",
+  "Hymns to Avalokiteśvara or Tārā: no open, verifiable text located yet",
+  "Full Ādyā Stotram: the source file forbids reposting without permission; only short extracts are used"
+ ],
+ "sources": {
+  "ananda-hrdaya": {
+   "school": "sa",
+   "author": "Edward Conze（校訂）、Ānandajoti Bhikkhu（英訳）",
+   "title": "Prajñāpāramitā-Hṛdayam: The Heart of the Perfection of Wisdom",
+   "site": "ancient-buddhist-texts.net",
+   "year": "2013",
+   "url": "https://www.ancient-buddhist-texts.net/Texts-and-Translations/Short-Pieces-in-Sanskrit/Prajnaparamita-Hrdaya.htm",
+   "accessed": "2026-12-01",
+   "note": "短い引用のみ。全文はリンク先"
+  },
+  "sd-adya": {
+   "school": "sa",
+   "author": "Kunal Mukherjee、Sunder Hattangadi（入力・校正）",
+   "title": "AdyA Stotram（आद्यास्तोत्रम्、ब्रह्मयामले ब्रह्मनारदसंवादे）",
+   "site": "Sanskrit Documents",
+   "year": "2022",
+   "url": "https://sanskritdocuments.org/doc_devii/AdyA.html",
+   "accessed": "2026-12-01",
+   "note": "ボランティア入力のファイルのため、短い抜粋のみ。全文はリンク先"
+  },
+  "sd-kali": {
+   "school": "sa",
+   "author": "Shree Devi Kumar、PSA Easwaran（入力・校正）",
+   "title": "Shri Kali Shatanama Stotram（श्रीकालीशतनामस्तोत्रम्）",
+   "site": "Sanskrit Documents",
+   "year": "2017",
+   "url": "https://sanskritdocuments.org/doc_devii/kAlIshatanAmastotram.html",
+   "accessed": "2026-12-01",
+   "note": "ボランティア入力のファイルのため、名称の抜粋のみ。全文はリンク先"
+  }
+ },
+ "entries": [
+  {
+   "id": "heart-open",
+   "title": "Heart Sutra: homage",
+   "where": {
+    "sutra": "heart",
+    "section": 0
+   },
+   "quote": "Oṁ! Namo Bhagavatyai Ārya-Prajñāpāramitāyai!",
+   "script": "iast",
+   "dev": "ॐ नमो भगवत्यै आर्य प्रज्ञापारमितायै",
+   "iast": "oṃ namo bhagavatyai ārya prajñāpāramitāyai",
+   "gloss": "Homage to the Blessed, Noble Perfection of Wisdom (Prajñāpāramitā).",
+   "source": "ananda-hrdaya",
+   "comparison": false
+  },
+  {
+   "id": "heart-avalokita",
+   "title": "Heart Sutra: Avalokiteśvara",
+   "where": {
+    "sutra": "heart",
+    "section": 0
+   },
+   "quote": "Ārya-Avalokiteśvaro Bodhisattvo,",
+   "script": "iast",
+   "dev": "आर्य अवलोकितेश्वरो बोधिसत्त्वो",
+   "iast": "ārya avalokiteśvaro bodhisattvo",
+   "gloss": "The noble bodhisattva Avalokiteśvara, \"the lord who looks down (on the world)\": 観自在 (Xuanzang) and 観世音 (Kumārajīva) are two Chinese renderings of the name.",
+   "source": "ananda-hrdaya",
+   "comparison": false
+  },
+  {
+   "id": "heart-form",
+   "title": "Heart Sutra: form is emptiness",
+   "where": {
+    "sutra": "heart",
+    "section": 1
+   },
+   "quote": "Iha, Śāriputra, rūpaṁ śūnyatā, śūnyataiva rūpaṁ;",
+   "script": "iast",
+   "dev": "इह शारिपुत्र रूपं शून्यता शून्यतैव रूपं",
+   "iast": "iha śāriputra rūpaṃ śūnyatā śūnyataiva rūpaṃ",
+   "gloss": "Here, Śāriputra, form is emptiness, and emptiness is just form: 色即是空 空即是色.",
+   "source": "ananda-hrdaya",
+   "comparison": false
+  },
+  {
+   "id": "heart-mantra",
+   "title": "Heart Sutra: the mantra",
+   "where": {
+    "sutra": "heart",
+    "section": 3
+   },
+   "quote": "gate, gate, pāragate, pārasaṁgate, Bodhi, svāhā!",
+   "script": "iast",
+   "dev": "गते गते पारगते पारसंगते बोधि स्वाहा",
+   "iast": "gate gate pāragate pārasaṃgate bodhi svāhā",
+   "gloss": "Gone, gone, gone beyond, gone completely beyond: awakening, hail! (羯諦羯諦 波羅羯諦 波羅僧羯諦 菩提薩婆訶)",
+   "source": "ananda-hrdaya",
+   "comparison": false
+  },
+  {
+   "id": "adya-open",
+   "title": "Ādyā Stotram: opening",
+   "where": null,
+   "quote": "ॐ नम आद्यायै ।",
+   "script": "dev",
+   "dev": "ॐ नम आद्यायै",
+   "iast": "oṃ nama ādyāyai",
+   "gloss": "Oṃ, homage to Ādyā, the Primal One.",
+   "source": "sd-adya",
+   "comparison": true
+  },
+  {
+   "id": "adya-1",
+   "title": "Ādyā Stotram: verse 1",
+   "where": null,
+   "quote": "श‍ृणु वत्स प्रवक्ष्यामि आद्यास्तोत्रं महाफलम् ।",
+   "script": "dev",
+   "dev": "शृणु वत्स प्रवक्ष्यामि आद्यास्तोत्रं महाफलम्",
+   "iast": "śṛṇu vatsa pravakṣyāmi ādyāstotraṃ mahāphalam",
+   "gloss": "Listen, child: I shall tell the Ādyā hymn, of great fruit. (From the Brahmayāmala, a dialogue of Brahmā and Nārada.)",
+   "source": "sd-adya",
+   "comparison": true
+  },
+  {
+   "id": "kali-names-1",
+   "title": "Kālī's names (Kālīśatanāma, verse 2, first line)",
+   "where": null,
+   "quote": "ॐ काली कपालिनी कान्ता कामदा कामसुन्दरी ।",
+   "script": "dev",
+   "dev": "काली कपालिनी कान्ता कामदा कामसुन्दरी",
+   "iast": "kālī kapālinī kāntā kāmadā kāmasundarī",
+   "gloss": "Kālī, Kapālinī, Kāntā, Kāmadā, Kāmasundarī.",
+   "names": [
+    [
+     "काली",
+     "Kālī: the dark one, Time"
+    ],
+    [
+     "कपालिनी",
+     "Kapālinī: she who bears the skull-bowl"
+    ],
+    [
+     "कान्ता",
+     "Kāntā: the beloved, the radiant"
+    ],
+    [
+     "कामदा",
+     "Kāmadā: giver of what is wished for"
+    ],
+    [
+     "कामसुन्दरी",
+     "Kāmasundarī: beautiful desire"
+    ]
+   ],
+   "source": "sd-kali",
+   "comparison": true,
+   "read": "काली कपालिनी कान्ता कामदा कामसुन्दरी"
+  },
+  {
+   "id": "kali-names-2",
+   "title": "Kālī's names (verse 2, second line)",
+   "where": null,
+   "quote": "कालरात्रिः कालिका च कालभैरवपूजिता ॥",
+   "script": "dev",
+   "dev": "कालरात्रिः कालिका च कालभैरवपूजिता",
+   "iast": "kālarātriḥ kālikā ca kālabhairavapūjitā",
+   "gloss": "Kālarātri, and Kālikā, worshipped by Kālabhairava.",
+   "names": [
+    [
+     "कालरात्रिः",
+     "Kālarātriḥ: the night of time"
+    ],
+    [
+     "कालिका",
+     "Kālikā: the dark mother"
+    ],
+    [
+     "कालभैरवपूजिता",
+     "Kālabhairava-pūjitā: worshipped by Kālabhairava"
+    ]
+   ],
+   "source": "sd-kali",
+   "comparison": true
+  }
+ ]
+}
