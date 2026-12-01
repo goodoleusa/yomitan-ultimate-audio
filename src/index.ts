@@ -3,6 +3,9 @@ import { router as audioRouter } from './routes/audio';
 import { errorHandler } from './lib/logger';
 import sutraPage from './pages/sutra.html';
 import sutras from './pages/sutras.json';
+import kanji from './pages/kanji.json';
+import commentary from './pages/commentary.json';
+import sutraUi from './pages/sutra.ui.js';
 
 const router = AutoRouter({ catch: errorHandler });
 
@@ -10,6 +13,9 @@ router
     .get('/audio/*', audioRouter.fetch)
     .get('/sutra', () => new Response(sutraPage, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))
     .get('/sutra/sutras.json', () => Response.json(sutras))
+    .get('/sutra/kanji.json', () => Response.json(kanji))
+    .get('/sutra/commentary.json', () => Response.json(commentary))
+    .get('/sutra/ui.js', () => new Response(sutraUi, { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } }))
     .all('*', () => error(400));
 
 export default router;

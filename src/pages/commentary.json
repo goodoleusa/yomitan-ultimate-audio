@@ -1,0 +1,272 @@
+{
+ "_doc": "Commentaries for the sutra page. Quotes are verbatim from the named source (checked against the fetched page text on the accessed date); classical texts are public domain, modern pages are short excerpts (Japanese Copyright Act art. 32) with a citation line. A school with no quote for a sutra shows the missing label, never an invented commentary. Passages (sections) are line ranges of sutras.json.",
+ "schools": [
+  {
+   "id": "tendai",
+   "ja": "天台宗",
+   "en": "Tendai"
+  },
+  {
+   "id": "shingon",
+   "ja": "真言宗",
+   "en": "Shingon"
+  },
+  {
+   "id": "jodo",
+   "ja": "浄土宗",
+   "en": "Jōdo"
+  },
+  {
+   "id": "shinshu",
+   "ja": "浄土真宗",
+   "en": "Jōdo Shinshū"
+  },
+  {
+   "id": "rinzai",
+   "ja": "臨済宗",
+   "en": "Rinzai"
+  },
+  {
+   "id": "soto",
+   "ja": "曹洞宗",
+   "en": "Sōtō"
+  },
+  {
+   "id": "obaku",
+   "ja": "黄檗宗",
+   "en": "Ōbaku"
+  },
+  {
+   "id": "nichiren",
+   "ja": "日蓮宗",
+   "en": "Nichiren"
+  }
+ ],
+ "missing": "この宗派によるこの経典の伝統的な注釈は、本ページでは未収録です。出典を確認できたものだけを載せ、確認できないものは作りません。",
+ "sources": {
+  "soto-keiten": {
+   "school": "soto",
+   "author": "曹洞宗宗務庁",
+   "title": "経典",
+   "site": "曹洞禅ネット（曹洞宗公式ページ）",
+   "year": "",
+   "url": "https://www.sotozen-net.or.jp/soto/sutra",
+   "accessed": "2026-12-01"
+  },
+  "tendai-houwa121": {
+   "school": "tendai",
+   "author": "堀越教之",
+   "title": "とらわれの心（法話集 No.121）",
+   "site": "天台宗公式サイト",
+   "year": "2014",
+   "url": "https://www.tendai.or.jp/houwashuu/kiji.php?nid=137",
+   "accessed": "2026-12-01"
+  },
+  "koufukuji-8": {
+   "school": "rinzai",
+   "author": "洪福寺（臨済宗建長寺派）",
+   "title": "般若心経翻訳",
+   "site": "洪福寺",
+   "year": "",
+   "url": "https://koufukuji.yokohama/scripture/8",
+   "accessed": "2026-12-01"
+  },
+  "koufukuji-533": {
+   "school": "rinzai",
+   "author": "洪福寺（臨済宗建長寺派）",
+   "title": "延命十句観音経",
+   "site": "洪福寺",
+   "year": "",
+   "url": "https://koufukuji.yokohama/scripture/533",
+   "accessed": "2026-12-01"
+  },
+  "nichiren-id36": {
+   "school": "nichiren",
+   "author": "日蓮宗",
+   "title": "如来寿量品（ざっくり納得 法華経のすべて）",
+   "site": "日蓮宗ポータルサイト",
+   "year": "",
+   "url": "https://www.nichiren.or.jp/hokekyo/id36/",
+   "accessed": "2026-12-01"
+  },
+  "butsuzozukan-33": {
+   "school": "ref",
+   "author": "仏像図鑑",
+   "title": "三十三応現身（さんじゅうさんおうげんしん）｜三十三身とはどんな仏か｜見分け方とご利益",
+   "site": "butsuzozukan.com",
+   "year": "",
+   "url": "https://butsuzozukan.com/bosatsu/sanjusan-ogenshin/",
+   "accessed": "2026-12-01"
+  },
+  "koufukuji-10": {
+   "school": "ref",
+   "author": "洪福寺（臨済宗建長寺派）",
+   "title": "観音経普門品翻訳",
+   "site": "洪福寺",
+   "year": "",
+   "url": "https://koufukuji.yokohama/scripture/10",
+   "accessed": "2026-12-01"
+  }
+ },
+ "further": [
+  {
+   "school": "soto",
+   "author": "酒井大岳",
+   "title": "延命十句観音経を味わう",
+   "site": "曹洞宗宗務庁",
+   "year": "2000",
+   "url": "",
+   "accessed": "",
+   "note": "参考書目。本文は引用していません"
+  },
+  {
+   "school": "rinzai",
+   "author": "白隠慧鶴（原田祖岳 校注）",
+   "title": "延命十句観音経霊験記／延命十句観音経講話",
+   "site": "大蔵出版",
+   "year": "1979",
+   "url": "",
+   "accessed": "",
+   "note": "参考書目。本文は引用していません"
+  }
+ ],
+ "pointers": {
+  "heart": {
+   "soto": "道元禅師『正法眼蔵』「摩訶般若波羅蜜」は、般若心経の冒頭の句を取り上げた巻です（本文は未収録）。",
+   "shingon": "空海『般若心経秘鍵』が真言宗の伝統的な注釈です（本文は、原文を確認できていないため未収録）。"
+  },
+  "kannon": {},
+  "lotus-jigage": {}
+ },
+ "sutras": {
+  "heart": {
+   "sections": [
+    {
+     "id": "s0",
+     "title": "題と序：般若心経とは",
+     "from": 0,
+     "to": 1,
+     "q": {
+      "soto": [
+       {
+        "text": "『般若心経』は膨大な『般若経』６００巻の精髄をまとめたもので、字数にしてわずか２６２文字の短い経典ですが、深遠な仏教の思想と広大な慈悲のいとなみである宗教的実践を簡潔に説いています。",
+        "source": "soto-keiten"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s1",
+     "title": "色即是空",
+     "from": 2,
+     "to": 3,
+     "q": {
+      "rinzai": [
+       {
+        "text": "ものの世界には実体がなく、実体がないからこそ、ものとして現れることが出来る。",
+        "source": "koufukuji-8"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "諸法空相、不生不滅、無",
+     "from": 4,
+     "to": 9,
+     "q": {
+      "tendai": [
+       {
+        "text": "般若心経の教えは、とらわれの心を無くすことだとよく言われます。",
+        "source": "tendai-houwa121"
+       },
+       {
+        "text": "般若心経の『諸法空想』の教えは、一切の執着や、とらわれることを否定して幸せになる方法です。",
+        "source": "tendai-houwa121",
+        "note": "原文のまま（原文は「諸法空想」と表記）"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "title": "無罣礙から真言まで",
+     "from": 10,
+     "to": 17,
+     "q": {
+      "rinzai": [
+       {
+        "text": "すべての分別、はからいを遠く離れて、平安に安住している。",
+        "source": "koufukuji-8"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "kannon": {
+   "sections": [
+    {
+     "id": "s0",
+     "title": "十句の全文",
+     "from": 0,
+     "to": 4,
+     "q": {
+      "rinzai": [
+       {
+        "text": "観世音菩薩は私たちの心からあらわれます。",
+        "source": "koufukuji-533"
+       },
+       {
+        "text": "観世音菩薩は私たちの心を離れずにいます。",
+        "source": "koufukuji-533"
+       }
+      ]
+     },
+     "refs": [
+      {
+       "text": "観音は、救う相手に応じて姿を変えて教えを説くとされます。",
+       "source": "butsuzozukan-33"
+      },
+      {
+       "text": "かの観音の力を念ずれば",
+       "source": "koufukuji-10"
+      }
+     ]
+    }
+   ]
+  },
+  "lotus-jigage": {
+   "sections": [
+    {
+     "id": "s0",
+     "title": "自我偈（寿量品の偈）",
+     "from": 0,
+     "to": 24,
+     "q": {
+      "nichiren": [
+       {
+        "text": "この寿量品は、法華経全28章の肝心であるとともに、お釈迦さまが説かれた一切経の肝心であり、特に「自我偈（じがげ）」の結びの一句に、久遠のお釈迦さまの切実な悲願が吐露されています。",
+        "source": "nichiren-id36"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s1",
+     "title": "結びの一句",
+     "from": 25,
+     "to": 25,
+     "q": {
+      "nichiren": [
+       {
+        "text": "この自我偈の結びの一句に、久遠のお釈迦さまの尊い御こころも、私たちが速やかに仏になる道も説き明かされているのです。",
+        "source": "nichiren-id36"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

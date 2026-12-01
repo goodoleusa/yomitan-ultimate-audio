@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
 <title>Sutra Chant Trainer</title>
 <style>
 /* A sutra book on washi: sumi ink, one vermilion mark for the beat. Served by the worker at /sutra.
@@ -42,7 +40,24 @@ body.recall .chant .c.on .k{color:var(--ink)}
 .guide section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .guide h2{font-size:19px;margin:0 0 6px}.guide p,.guide li{font-size:16px;margin:4px 0}
 @media(max-width:600px){header{position:static}.row{gap:6px 8px}header button,header select{min-height:36px;padding:4px 8px;font-size:15px}.line{grid-template-columns:1fr;padding:12px}.ctl{flex-direction:row}}
-@media(prefers-reduced-motion:reduce){.c{transition:none}}
+.c{cursor:pointer}.c:focus-visible{outline:2px solid var(--shu);outline-offset:2px}.c.sel{background:color-mix(in srgb,var(--shu) 16%,transparent)}
+.anchor{position:absolute;width:0;height:0}.line{position:relative;scroll-margin-top:230px}.line.here{border-color:var(--soft)}.line.now.here{border-color:var(--shu)}
+.comm,.sch,.biblio{scroll-margin-top:230px}.comm{margin:4px 0 22px;padding:2px 0 2px 10px;border-left:3px solid var(--line)}
+.comm h3{font-size:17px;margin:8px 0}.comm h3 small{font-size:14px;color:var(--soft);font-weight:400}
+details.sch{border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--card)}details.sch summary{cursor:pointer;padding:10px 12px;min-height:44px;font-size:16px}
+details.sch .en-n{color:var(--soft);font-size:14px}.tag{float:right;font-size:14px;color:var(--soft)}details.has .tag{color:var(--shu)}
+details.sch>*:not(summary){margin:8px 12px}blockquote{margin:8px 12px;padding:4px 0 4px 12px;border-left:3px solid var(--shu);font-size:16px}
+cite{display:block;margin:4px 12px 8px;font-size:14px;color:var(--soft);font-style:normal}cite a{color:var(--soft)}.fine,.missing{font-size:14px;color:var(--soft);margin:6px 12px}
+.biblio{margin-top:32px}.biblio h2{font-size:20px}.biblio h3{font-size:16px;margin:14px 0 4px}.biblio li{font-size:15px;margin:4px 0;word-break:break-word}.biblio small{font-size:14px;color:var(--soft)}
+#pop{position:fixed;z-index:20;left:8px;right:8px;bottom:60px;max-height:58vh;overflow:auto;background:var(--card);border:1px solid var(--ink);border-radius:10px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#pop[hidden]{display:none}#pop dl{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:16px}#pop dt{color:var(--soft);font-size:14px}#pop dd{margin:0}
+.pch{font-size:56px;line-height:1.2}.pclose{position:absolute;right:8px;top:8px;min-width:44px;min-height:44px}.pctx{font-size:15px;margin:8px 0}.pw{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:44px;min-height:44px;display:inline-flex;flex-direction:column;align-items:center;font-size:20px;padding:2px 8px}.chip small{font-size:14px;color:var(--soft)}.src{font-size:14px;color:var(--soft);margin:6px 0 0}
+#pnav{position:fixed;z-index:15;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px max(4vw,12px);background:var(--paper);border-top:1px solid var(--line)}
+#pnav button{min-height:44px;min-width:96px}#pn-at{font-size:15px;color:var(--soft)}main{padding-bottom:90px}
+@media(max-width:600px){.line,.comm,.sch,.biblio{scroll-margin-top:12px}}
+@media(min-width:760px){#pop{left:auto;right:16px;width:30rem;bottom:64px}}
+@media(prefers-reduced-motion:reduce){.c{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -80,6 +95,7 @@ body.recall .chant .c.on .k{color:var(--ink)}
     <section><h2>Posture and pace</h2><p>Sit upright, hands together or the book held at chest height. Common pace is 60–100 beats a minute; start slow. Traditions differ in small readings and tempo: follow your temple's text where it differs from this one.</p></section>
   </div>
 </main>
+<script src="/sutra/ui.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -117,6 +133,7 @@ function render() {
   }).join('');
   const done = store.get('done:' + sutra.id, {});
   sutra.lines.forEach((_, i) => { if (done[i]) $('l' + i).title = `Chanted ${done[i]} times`; });
+  SutraUI.decorate(sutra);
 }
 
 function audioCtx() { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); return ctx; }
@@ -192,6 +209,8 @@ async function checkVoice() {
 
 async function start() {
   data = await (await fetch('/sutra/sutras.json')).json();
+  const [kanji, comm] = await Promise.all(['/sutra/kanji.json', '/sutra/commentary.json'].map((u) => fetch(u).then((r) => r.json())));
+  SutraUI.init({ kanji, comm, store, pick: (id) => pick(id) });
   $('pick').innerHTML = data.sutras.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${esc(s.name)}</option>`).join('');
   $('pick').onchange = (e) => pick(e.target.value);
   toggle('t-moku', null, true); toggle('t-voice', null, true); toggle('t-shadow', null, false);
