@@ -9,7 +9,7 @@ sit in with a bell and a mala. It began as one person's practice tool and is ope
 > 「ひびき - お経をよむ・きく・となえる」, with 「音を観る」 as the tagline. Reasons are under
 > [Naming](#naming-and-the-japanese-app-landscape).
 
-**日本語の概要は[下](#日本語)にあります。**
+**日本語の概要は[下](#日本語)にあります。** Brand copy in both languages (store listing, tagline, in-app lines, voice): [`brand-copy.md`](brand-copy.md) · ブランド文言（日英）は [`brand-copy.md`](brand-copy.md)。
 
 ---
 
@@ -167,6 +167,10 @@ Searching the Japanese App Store for お経, 般若心経 and 写経 finds a rea
 - The basics are taken: furigana plus audio, Heart Sutra meaning and finger tracing all exist, often free, sometimes made by monks.
 - Almost everything is **single-purpose and single-school**, and **iPhone-first**; Android is less served.
 - Nothing found combines several schools' texts and commentaries, verbatim sources, the Sanskrit behind the chant and a Devanagari trainer. Position the app as **the one place to read across schools and back to the Sanskrit, with every line explained and sourced**, not as "a sutra app".
+
+### Finding your way around the Japanese internet
+
+The sites and apps to be on (LINE, X, note, hasunoha and more), the tools that make Japanese pages readable, and the etiquette that matters: [`japanese-internet-guide.md`](japanese-internet-guide.md).
 
 ### Finding Japanese apps from outside Japan
 
