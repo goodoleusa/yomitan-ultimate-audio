@@ -50,7 +50,24 @@ test('a school with no source says so and nothing is invented: only schools with
     assert.match(c.missing, /未収録/);
     const quoted: Record<string, Set<string>> = {};
     for (const [sid, sut] of Object.entries<any>(c.sutras)) for (const sec of sut.sections) for (const k of Object.keys(sec.q || {})) (quoted[sid] ||= new Set()).add(k);
-    assert.deepEqual([...quoted['heart']].sort(), ['rinzai', 'soto', 'tendai']);
-    assert.deepEqual([...quoted['kannon']], ['rinzai']);
-    assert.deepEqual([...quoted['lotus-jigage']], ['nichiren']);
+    assert.deepEqual([...quoted['heart']].sort(), ['rinzai', 'shingon', 'soto', 'tendai']);
+    assert.deepEqual([...quoted['kannon']].sort(), ['jodo', 'rinzai', 'shinshu']);
+    assert.deepEqual([...quoted['lotus-jigage']].sort(), ['nichiren', 'rinzai', 'tendai']);
+});
+
+test('classical voices: each is the author\'s own work in the Taishō canon, quoted verbatim with chapter and T-volume locus, and the unsourced are named', () => {
+    const want: Record<string, string> = { 'kukai-hiken': '空海', 'dogen-maka': '道元', 'eisai-kozen': '栄西', 'nichiren-kaimoku': '日蓮', 'saicho-gakusho': '最澄', 'honen-senchaku': '法然', 'shinran-wasan': '親鸞' };
+    for (const [id, who] of Object.entries(want)) {
+        const s = c.sources[id];
+        assert.ok(s && s.classical, id); assert.ok(s.author.startsWith(who), `${id}: ${who}`);
+        assert.match(s.url, /^https:\/\/21dzk\.l\.u-tokyo\.ac\.jp\/SAT2018\//); assert.match(s.title, /大正蔵 No\.\d{4}/); assert.ok(s.license);
+    }
+    let n = 0;
+    for (const sut of Object.values<any>(c.sutras)) for (const sec of sut.sections) for (const qs of Object.values<any>(sec.q || {})) for (const q of qs) {
+        if (!c.sources[q.source].classical) continue;
+        n++; assert.match(q.loc, /^T\d{2}, \d+[abc]\d\d(–\d*[abc]?\d\d)?$/, q.loc); assert.ok(q.chapter, `${q.source}: chapter`);
+        assert.ok(q.text.length <= 80, `${q.source}: a short quote`); assert.doesNotMatch(q.text, /[0-9０-９]/, 'no apparatus numbers inside a quote');
+    }
+    assert.equal(n, 10);
+    assert.ok(c.classicalNote && c.notSourced.some((x: string) => /白隠/.test(x)), 'Hakuin, not verified, is said so');
 });

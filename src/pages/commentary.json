@@ -1,5 +1,5 @@
 {
- "_doc": "Commentaries for the sutra page. Quotes are verbatim from the named source (checked against the fetched page text on the accessed date); classical texts are public domain, modern pages are short excerpts (Japanese Copyright Act art. 32) with a citation line. A school with no quote for a sutra shows the missing label, never an invented commentary. Passages (sections) are line ranges of sutras.json.",
+ "_doc": "Commentaries for the sutra page. Quotes are verbatim from the named source (checked against the fetched page text on the accessed date); classical texts are public domain, modern pages are short excerpts (Japanese Copyright Act art. 32) with a citation line. A school with no quote for a sutra shows the missing label, never an invented commentary. Passages (sections) are line ranges of sutras.json. Classical sources (classical: true) are the authors' own words from the Taishō canon via SAT, quoted verbatim with volume, page, register and line (loc) and the work's chapter; notSourced says which classical voices could not be verified and why.",
  "schools": [
   {
    "id": "tendai",
@@ -106,6 +106,84 @@
    "year": "",
    "url": "https://koufukuji.yokohama/scripture/10",
    "accessed": "2026-12-01"
+  },
+  "kukai-hiken": {
+   "school": "shingon",
+   "author": "空海（遍照金剛）",
+   "title": "般若心經祕鍵（大正蔵 No.2203A、第57巻）",
+   "site": "SAT大蔵経テキストデータベース2018（大正新脩大蔵経）",
+   "year": "弘仁9年（818）頃と伝わる",
+   "url": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&useid=2203A_,57,0011a10",
+   "accessed": "2026-12-01",
+   "classical": true,
+   "license": "原典は公有（数百年前の古典）。SAT のデータ利用条件は確認できていないため、短い引用のみ"
+  },
+  "dogen-maka": {
+   "school": "soto",
+   "author": "道元",
+   "title": "正法眼藏「摩訶般若波羅蜜」（大正蔵 No.2582、第82巻）",
+   "site": "SAT大蔵経テキストデータベース2018（大正新脩大蔵経）",
+   "year": "天福元年（1233）",
+   "url": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&useid=2582_,82,0022b24",
+   "accessed": "2026-12-01",
+   "classical": true,
+   "license": "原典は公有（数百年前の古典）。SAT のデータ利用条件は確認できていないため、短い引用のみ"
+  },
+  "eisai-kozen": {
+   "school": "rinzai",
+   "author": "栄西",
+   "title": "興禪護國論（大正蔵 No.2543、第80巻）",
+   "site": "SAT大蔵経テキストデータベース2018（大正新脩大蔵経）",
+   "year": "建久9年（1198）",
+   "url": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&useid=2543_,80,0004a04",
+   "accessed": "2026-12-01",
+   "classical": true,
+   "license": "原典は公有（数百年前の古典）。SAT のデータ利用条件は確認できていないため、短い引用のみ"
+  },
+  "nichiren-kaimoku": {
+   "school": "nichiren",
+   "author": "日蓮",
+   "title": "開目抄（大正蔵 No.2689、第84巻）",
+   "site": "SAT大蔵経テキストデータベース2018（大正新脩大蔵経）",
+   "year": "文永9年（1272）",
+   "url": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&useid=2689_,84,0210a03",
+   "accessed": "2026-12-01",
+   "classical": true,
+   "license": "原典は公有（数百年前の古典）。SAT のデータ利用条件は確認できていないため、短い引用のみ"
+  },
+  "saicho-gakusho": {
+   "school": "tendai",
+   "author": "最澄",
+   "title": "山家學生式「天台法華宗年分學生式」（大正蔵 No.2377、第74巻）",
+   "site": "SAT大蔵経テキストデータベース2018（大正新脩大蔵経）",
+   "year": "弘仁9年（818）",
+   "url": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&useid=2377_,74,0624a11",
+   "accessed": "2026-12-01",
+   "classical": true,
+   "license": "原典は公有（数百年前の古典）。SAT のデータ利用条件は確認できていないため、短い引用のみ"
+  },
+  "honen-senchaku": {
+   "school": "jodo",
+   "author": "法然（源空）",
+   "title": "選擇本願念佛集（大正蔵 No.2608、第83巻）",
+   "site": "SAT大蔵経テキストデータベース2018（大正新脩大蔵経）",
+   "year": "建久9年（1198）",
+   "url": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&useid=2608_,83,0014b26",
+   "accessed": "2026-12-01",
+   "classical": true,
+   "license": "原典は公有（数百年前の古典）。SAT のデータ利用条件は確認できていないため、短い引用のみ"
+  },
+  "shinran-wasan": {
+   "school": "shinshu",
+   "author": "親鸞",
+   "title": "淨土和讃「現世利益和讃」（大正蔵 No.2650、第83巻）",
+   "site": "SAT大蔵経テキストデータベース2018（大正新脩大蔵経）",
+   "year": "宝治2年（1248）",
+   "url": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&useid=2650_,83,0659b23",
+   "accessed": "2026-12-01",
+   "classical": true,
+   "license": "原典は公有（数百年前の古典）。SAT のデータ利用条件は確認できていないため、短い引用のみ",
+   "note": "原文の注記番号は除きました"
   }
  },
  "further": [
@@ -132,10 +210,12 @@
  ],
  "pointers": {
   "heart": {
-   "soto": "道元禅師『正法眼蔵』「摩訶般若波羅蜜」は、般若心経の冒頭の句を取り上げた巻です（本文は未収録）。",
-   "shingon": "空海『般若心経秘鍵』が真言宗の伝統的な注釈です（本文は、原文を確認できていないため未収録）。"
+   "soto": "道元『正法眼蔵』「摩訶般若波羅蜜」は、般若心経の冒頭の句をそのまま取り上げた巻です。原文の全文はリンク先（SAT）で読めます。",
+   "shingon": "空海『般若心経秘鍵』は真言宗の伝統的な注釈です。原文の全文はリンク先（SAT）で読めます。"
   },
-  "kannon": {},
+  "kannon": {
+   "rinzai": "白隠『延命十句観音経霊験記』が臨済宗の伝統的な注釈ですが、公開された原文を確認できていないため未収録です。"
+  },
   "lotus-jigage": {}
  },
  "sutras": {
@@ -151,6 +231,28 @@
        {
         "text": "『般若心経』は膨大な『般若経』６００巻の精髄をまとめたもので、字数にしてわずか２６２文字の短い経典ですが、深遠な仏教の思想と広大な慈悲のいとなみである宗教的実践を簡潔に説いています。",
         "source": "soto-keiten"
+       },
+       {
+        "text": "觀自在菩薩ノ行深般若波羅蜜多時ハ。渾身ノ照見五蘊皆空ナリ。",
+        "source": "dogen-maka",
+        "loc": "T82, 22b25–26",
+        "chapter": "摩訶般若波羅蜜（冒頭）"
+       }
+      ],
+      "shingon": [
+       {
+        "text": "夫佛法非遙。心中即近。眞如非外。棄身何求。",
+        "source": "kukai-hiken",
+        "loc": "T57, 11a10–11",
+        "chapter": "序"
+       }
+      ],
+      "rinzai": [
+       {
+        "text": "然則案般若法華涅槃三經。皆說末世坐禪觀行之法要。",
+        "source": "eisai-kozen",
+        "loc": "T80, 4a04–06",
+        "chapter": "世人決疑門"
        }
       ]
      }
@@ -165,6 +267,14 @@
        {
         "text": "ものの世界には実体がなく、実体がないからこそ、ものとして現れることが出来る。",
         "source": "koufukuji-8"
+       }
+      ],
+      "soto": [
+       {
+        "text": "色即是空ナリ。空即是色ナリ。色是色ナリ。空即空ナリ。百草ナリ。萬象ナリ。",
+        "source": "dogen-maka",
+        "loc": "T82, 22b29–c01",
+        "chapter": "摩訶般若波羅蜜"
        }
       ]
      }
@@ -199,6 +309,14 @@
         "text": "すべての分別、はからいを遠く離れて、平安に安住している。",
         "source": "koufukuji-8"
        }
+      ],
+      "shingon": [
+       {
+        "text": "眞言不思議　觀誦無明除　一字含千理　即身證法如",
+        "source": "kukai-hiken",
+        "loc": "T57, 12b22–23",
+        "chapter": "末尾の偈（祕藏眞言分）"
+       }
       ]
      }
     }
@@ -220,6 +338,22 @@
        {
         "text": "観世音菩薩は私たちの心を離れずにいます。",
         "source": "koufukuji-533"
+       }
+      ],
+      "jodo": [
+       {
+        "text": "念佛行者觀音勢至如影與形暫不捨離。",
+        "source": "honen-senchaku",
+        "loc": "T83, 14b27–28",
+        "chapter": "約對雜善讃歎念佛之文（第十一章）"
+       }
+      ],
+      "shinshu": [
+       {
+        "text": "南無阿彌陀佛ヲトナフレハ。觀音勢至ハモロトモニ。恒沙塵數ノ菩薩ト。カケノコトクニミニソヘリ",
+        "source": "shinran-wasan",
+        "loc": "T83, 659b23–25",
+        "chapter": "現世利益和讃"
        }
       ]
      },
@@ -248,6 +382,28 @@
        {
         "text": "この寿量品は、法華経全28章の肝心であるとともに、お釈迦さまが説かれた一切経の肝心であり、特に「自我偈（じがげ）」の結びの一句に、久遠のお釈迦さまの切実な悲願が吐露されています。",
         "source": "nichiren-id36"
+       },
+       {
+        "text": "一念三千ノ法門ハ但法華經ノ本門壽量品ノ文ノ底ニシツメタリ。",
+        "source": "nichiren-kaimoku",
+        "loc": "T84, 210a05–06",
+        "chapter": "開目抄 上"
+       }
+      ],
+      "tendai": [
+       {
+        "text": "凡止觀業者。年年毎日。長轉長講法華。金光。仁王。守護。諸大乘等。護國衆經",
+        "source": "saicho-gakusho",
+        "loc": "T74, 624a11–12",
+        "chapter": "天台法華宗年分學生式（六條式）"
+       }
+      ],
+      "rinzai": [
+       {
+        "text": "然則案般若法華涅槃三經。皆說末世坐禪觀行之法要。",
+        "source": "eisai-kozen",
+        "loc": "T80, 4a04–06",
+        "chapter": "世人決疑門"
        }
       ]
      }
@@ -268,5 +424,13 @@
     }
    ]
   }
- }
+ },
+ "classicalNote": "古典の原文からの短い引用です（大正新脩大蔵経の表記のまま、旧字・カタカナ送りがなを含む）。巻・頁・段・行は「T巻, 頁段行」。",
+ "notSourced": [
+  "白隠：『延命十句観音経霊験記』『坐禅和讃』『般若心経毒語』の公開原文を確認できず（Wikisource の『夜船閑話』は画像転写で、三経に触れる箇所を確認できなかった）。",
+  "最澄：般若心経・観音経に直接触れる原文を確認できず（法華経は『山家学生式』で収録）。",
+  "道元：『正法眼蔵』「観音」巻は所在の頁を特定できず未収録。",
+  "日蓮・親鸞・法然・栄西：Aozora Bunko と ja.wikisource に該当原文なし（『一枚起請文』は Wikisource にあるが、三経に触れないため不採用）。",
+  "SAT 大蔵経テキストデータベースのデータ利用条件は確認できていないため、各句は短い引用に留め、全文はリンク先としました。"
+ ]
 }

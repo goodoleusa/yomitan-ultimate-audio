@@ -244,6 +244,22 @@ test('Sanskrit: the step highlights one phoneme at a time inside an akṣara; fu
     } finally { await b.close(); }
 });
 
+test('classical voices: Kūkai under the Heart Sutra mantra, collapsed, with work, chapter, T-locus and SAT link; the not-sourced list is shown', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const { page, ctx, outside } = await open(b, '#heart.s3');
+        const d = page.locator('[id="heart.s3-shingon"]');
+        assert.equal(await d.evaluate((e: any) => e.open), false, 'collapsed by default');
+        await d.locator('summary').click();
+        const t = await d.textContent();
+        assert.match(t!, /眞言不思議　觀誦無明除/); assert.match(t!, /空海（遍照金剛）『般若心經祕鍵/); assert.match(t!, /T57, 12b22–23/); assert.match(t!, /古典の原文/);
+        assert.match(await d.locator('cite a').getAttribute('href') as string, /21dzk\.l\.u-tokyo\.ac\.jp\/SAT2018/);
+        assert.match(await page.textContent('#bibliography') as string, /未収録 · Not sourced[\s\S]*白隠/);
+        assert.deepEqual(outside, []);
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
 test('Sanskrit stays out of the meditate space', T, async () => {
     const b = await pw.chromium.launch();
     try {

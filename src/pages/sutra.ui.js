@@ -47,12 +47,14 @@
   // ─── END CHUNK: popup ───────────────────────────────────────────────────────────────────────────────────────────
 
   // ─── CHUNK: commentary ──────────────────────────────────────────────────────────────────────────────────────────
-  const cite = (src) => { const s = ctx.comm.sources[src]; return `<cite>— <a href="${esc(s.url)}" rel="noopener">${esc(s.site)}「${esc(s.title)}」</a>、${esc(s.author)}${s.year ? '、' + esc(s.year) : ''}、閲覧 ${esc(s.accessed)}</cite>`; };
-  const quote = (q) => `<blockquote lang="ja">「${esc(q.text)}」</blockquote>${cite(q.source)}${q.note ? `<p class="fine">${esc(q.note)}</p>` : ''}`;
+  const cite = (src, q) => { const s = ctx.comm.sources[src], at = q && q.chapter ? `「${esc(q.chapter)}」${q.loc ? '、' + esc(q.loc) : ''}、` : '';
+    return `<cite>— ${s.classical ? esc(s.author) + '『' + esc(s.title) + '』' + at + `<a href="${esc(s.url)}" rel="noopener">${esc(s.site)}</a>` : `<a href="${esc(s.url)}" rel="noopener">${esc(s.site)}「${esc(s.title)}」</a>、${esc(s.author)}`}${s.year ? '、' + esc(s.year) : ''}、閲覧 ${esc(s.accessed)}</cite>`; };
+  const quote = (q) => `<blockquote lang="ja"${ctx.comm.sources[q.source].classical ? ' class="classical"' : ''}>「${esc(q.text)}」</blockquote>${cite(q.source, q)}${q.note ? `<p class="fine">${esc(q.note)}</p>` : ''}`;
 
   function schoolBlock(sid, n, sch, sec, spec) {
     const quotes = (sec.q && sec.q[sch.id]) || [], ptr = (ctx.comm.pointers[sid] || {})[sch.id];
-    const body = quotes.length ? quotes.map(quote).join('') + '<p class="fine">現代のページからの短い引用です。全文はリンク先をご覧ください。</p>'
+    const old = quotes.filter((q) => ctx.comm.sources[q.source].classical).length, modern = quotes.length - old;
+    const body = quotes.length ? quotes.map(quote).join('') + (old ? `<p class="fine">${esc(ctx.comm.classicalNote)}</p>` : '') + (modern ? '<p class="fine">現代のページからの短い引用です。全文はリンク先をご覧ください。</p>' : '')
       : `<p class="missing">${esc(ctx.comm.missing)}</p>`;
     const tag = quotes.length ? '引用あり' : '未収録';
     return `<details class="sch${quotes.length ? ' has' : ''}" id="${esc(sid)}.s${n}-${sch.id}" data-s="${n}" data-school="${sch.id}"><summary>${esc(sch.ja)} <span class="en-n">${esc(sch.en)}</span> <span class="tag">${tag}</span></summary>${body}${ptr ? `<p class="fine">${esc(ptr)}</p>` : ''}</details>`;
@@ -76,7 +78,8 @@
     const k = ctx.kanji.credit;
     return `<section id="bibliography" class="biblio"><h2>出典・参考文献 <small>Sources</small></h2>` + order.map((key) => `<h3>${esc(name(key))}</h3><ul>${by[key].map(item).join('')}</ul>`).join('') +
       `<h3>辞書 · Dictionary</h3><ul><li><a href="${esc(k.url)}" rel="noopener">${esc(k.name)}</a>, ${esc(k.holder)}, <a href="${esc(k.licenseUrl)}" rel="noopener">${esc(k.license)}</a>。${esc(k.note)}</li></ul>` +
-      `<h3>経文 · Sutra texts</h3><ul><li>経文と訓読は数百年前の公有の文献です。英訳は本ページのために書き下ろしたものです。</li></ul></section>`;
+      `<h3>経文 · Sutra texts</h3><ul><li>経文と訓読は数百年前の公有の文献です。英訳は本ページのために書き下ろしたものです。</li></ul>` +
+      `<h3>未収録 · Not sourced</h3><ul>${(c.notSourced || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
   }
   // ─── END CHUNK: commentary ──────────────────────────────────────────────────────────────────────────────────────
 
