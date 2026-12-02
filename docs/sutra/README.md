@@ -9,7 +9,7 @@ sit in with a bell and a mala. It began as one person's practice tool and is ope
 > 「ひびき - お経をよむ・きく・となえる」, with 「音を観る」 as the tagline. Reasons are under
 > [Naming](#naming-and-the-japanese-app-landscape).
 
-**日本語の概要は[下](#日本語)にあります。**
+**日本語の概要は[下](#日本語)にあります。** Brand copy in both languages (store listing, tagline, in-app lines, voice): [`brand-copy.md`](brand-copy.md) · ブランド文言（日英）は [`brand-copy.md`](brand-copy.md)。
 
 ---
 
