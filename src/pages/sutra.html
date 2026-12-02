@@ -130,6 +130,23 @@ details.sa{border:1px solid var(--line);border-radius:8px;margin:18px 0;backgrou
 .sa-nl{font-size:14px;color:var(--soft);margin:2px 12px;line-height:1.7}
 .sa-nl small{color:var(--shu)}
 .sa-ws{margin:2px 12px}
+/* ── 写経 shakyo: trace over a faint model on washi; the paper takes the pointer (touch-action none), nothing else does ── */
+body.sk-on{overflow:hidden}
+.sk{position:fixed;inset:0;z-index:31;background:var(--paper);display:flex;flex-direction:column;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));overflow-y:auto}
+.sk[hidden]{display:none}.sk .zx{position:absolute;right:4px;top:0}.sk>.zat{padding:0 44px;text-align:center}.sk-work,.sk-sheet{display:flex;flex-direction:column;align-items:center;width:100%}.sk-work[hidden],.sk-sheet[hidden]{display:none}
+.sk-main{display:flex;flex-direction:column;align-items:center;gap:8px}
+.sk-col{display:flex;gap:1px;font-size:min(17px,calc((100vw - 40px) / 17.6));line-height:1.4;color:var(--soft);justify-content:center;max-width:100%}
+.sk-col span{min-width:1.03em;text-align:center;border-bottom:2px solid transparent}.sk-col .done{color:var(--ink)}.sk-col .cur{border-bottom-color:var(--shu);color:var(--shu)}
+.sk-paper{width:min(92vw,58vh,560px);aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.sk-grid{fill:none;stroke:var(--line);stroke-width:.4;stroke-dasharray:2 2}.sk-grid rect{stroke-dasharray:none}
+.sk-model path{fill:none;stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.sk-glyph{fill:color-mix(in srgb,var(--ink) 16%,transparent);font-size:92px;text-anchor:middle;dominant-baseline:middle}
+.sk-ink polyline{fill:none;stroke:var(--ink);stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}.sk-ink polyline.miss{stroke:var(--shu);opacity:.35;transition:opacity .6s}
+.sk-next{fill:none;stroke:var(--shu);stroke-width:3;stroke-linecap:round;opacity:.75}.sk-start{fill:var(--shu)}.sk-num{fill:var(--shu);font:8px sans-serif}
+.sk-ch{margin:4px 0 0;font-size:22px}.sk-ch small{font-size:14px;color:var(--soft);margin-left:8px}.sk-say{min-height:1.6em;margin:2px 0;font-size:15px;color:var(--soft);text-align:center}
+.sk-sheet-view{width:100%;max-width:1000px;overflow-x:auto;border:1px solid var(--line);border-radius:6px}.sk-sheet-view svg{display:block;height:min(70vh,900px);width:auto;margin-left:auto}
+@media(min-width:760px){.sk-main{flex-direction:row-reverse;align-items:flex-start}.sk-col{flex-direction:column;flex-wrap:nowrap;max-width:none;font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.sk-next{stroke-dasharray:1;animation:skdraw 1.4s ease-in-out infinite}@keyframes skdraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}}
 @media(max-width:600px){.line,.comm,.sch,.biblio,details.sa{scroll-margin-top:12px}}
 @media(min-width:760px){#pop{left:auto;right:16px;width:30rem;bottom:64px}}
 @media(prefers-reduced-motion:reduce){.c{transition:none}html{scroll-behavior:auto}}
@@ -171,6 +188,7 @@ details.sa{border:1px solid var(--line);border-radius:8px;margin:18px 0;backgrou
   </div>
 </main>
 <script src="/sutra/sa.js"></script>
+<script src="/sutra/shakyo.js"></script>
 <script src="/sutra/ui.js"></script>
 <script>
 {
@@ -286,8 +304,8 @@ async function checkVoice() {
 
 async function start() {
   data = await (await fetch('/sutra/sutras.json')).json();
-  const [kanji, comm, zen, sa] = await Promise.all(['/sutra/kanji.json', '/sutra/commentary.json', '/sutra/zen.json', '/sutra/sanskrit.json'].map((u) => fetch(u).then((r) => r.json())));
-  SutraUI.init({ kanji, comm, zen, sa, store, pick: (id) => pick(id), chant: (i) => playFrom(i, false), stop: () => { run++; active = 0; if (window.speechSynthesis) speechSynthesis.cancel(); document.querySelectorAll('.c.on').forEach((c) => c.classList.remove('on')); }, playing: () => active !== 0 && active === run });
+  const [kanji, comm, zen, sa, strokes] = await Promise.all(['/sutra/kanji.json', '/sutra/commentary.json', '/sutra/zen.json', '/sutra/sanskrit.json', '/sutra/strokes.json'].map((u) => fetch(u).then((r) => r.json())));
+  SutraUI.init({ kanji, comm, zen, sa, strokes, store, pick: (id) => pick(id), chant: (i) => playFrom(i, false), stop: () => { run++; active = 0; if (window.speechSynthesis) speechSynthesis.cancel(); document.querySelectorAll('.c.on').forEach((c) => c.classList.remove('on')); }, playing: () => active !== 0 && active === run });
   $('pick').innerHTML = data.sutras.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${esc(s.name)}</option>`).join('');
   $('pick').onchange = (e) => pick(e.target.value);
   toggle('t-moku', null, true); toggle('t-voice', null, true); toggle('t-shadow', null, false);

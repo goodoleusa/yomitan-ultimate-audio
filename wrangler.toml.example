@@ -5,7 +5,7 @@ compatibility_date = "2025-03-21"
 # The sutra trainer page is bundled as text.
 [[rules]]
 type = "Text"
-globs = ["**/*.html", "**/sutra.ui.js", "**/sa.js"]
+globs = ["**/*.html", "**/sutra.ui.js", "**/sa.js", "**/shakyo.js"]
 fallthrough = true
 
 [[rules]]

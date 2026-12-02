@@ -103,7 +103,7 @@ function checkVoice() {
 
 async function start() {
   data = JSON.parse(document.getElementById('sutras').textContent);
-  SutraUI.init({ kanji: JSON.parse(document.getElementById('kanji').textContent), comm: JSON.parse(document.getElementById('commentary').textContent), zen: JSON.parse(document.getElementById('zenjson').textContent), sa: JSON.parse(document.getElementById('sajson').textContent), store, pick: (id) => pick(id), chant: (i) => playFrom(i, false), stop: () => { run++; active = 0; if (window.speechSynthesis) speechSynthesis.cancel(); document.querySelectorAll('.c.on').forEach((c) => c.classList.remove('on')); }, playing: () => active !== 0 && active === run });
+  SutraUI.init({ kanji: JSON.parse(document.getElementById('kanji').textContent), comm: JSON.parse(document.getElementById('commentary').textContent), zen: JSON.parse(document.getElementById('zenjson').textContent), sa: JSON.parse(document.getElementById('sajson').textContent), strokes: JSON.parse(document.getElementById('strokes').textContent), store, pick: (id) => pick(id), chant: (i) => playFrom(i, false), stop: () => { run++; active = 0; if (window.speechSynthesis) speechSynthesis.cancel(); document.querySelectorAll('.c.on').forEach((c) => c.classList.remove('on')); }, playing: () => active !== 0 && active === run });
   $('pick').innerHTML = data.sutras.map((s) => `<option value="${esc(s.id)}">${esc(s.title)} · ${esc(s.name)}</option>`).join('');
   $('pick').onchange = (e) => pick(e.target.value);
   toggle('t-moku', null, true); toggle('t-voice', null, true); toggle('t-shadow', null, false);

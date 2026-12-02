@@ -97,6 +97,12 @@
     let h = decodeURIComponent(location.hash || ''), z = false;
     if (/^#zen(\.|$)/.test(h)) { z = true; h = h.replace(/^#zen\.?/, '#'); if (h === '#') h = '#p' + curP; }
     setZen(z);
+    const kk = SK_HASH.exec(h); setShakyo(!!kk);
+    if (kk) {
+      closePop(); const sid = kk[1] || sutra.id;
+      if (sid !== sutra.id) { if (!ctx.comm.sutras[sid]) return; after = location.hash; ctx.pick(sid); return; }
+      skOpen(kk[2] != null ? +kk[2] : null); return;
+    }
     const sm = SA_HASH.exec(h); if (sm) { closePop(); saOpen(sm[2]); ctx.store.set('pos', location.hash); return; }
     const m = HASH.exec(h);
     if (!m) { closePop(); return; }
@@ -220,6 +226,137 @@
     $('zen-open').onclick = () => go('#zen.' + sutra.id + '.p' + curP);
   }
   // ─── END CHUNK: zen ─────────────────────────────────────────────────────────────────────────────────────────────
+
+  // ─── CHUNK: shakyo ──────────────────────────────────────────────────────────────────────────────────────────────
+  // 写経: trace each character over a faint model, stroke by stroke in order (shakyo.js judges). Finger, stylus or mouse.
+  // Ink is kept after every accepted stroke in this browser only (localStorage 'shakyo:<sutra>'); the finished sheet saves as an SVG file.
+  // Anchors: #shakyo.heart (where you left off)   #shakyo.heart.c12 (its 13th character)
+  const SK = () => window.SutraShakyo, SK_HASH = /^#shakyo(?:\.([a-z0-9-]+))?(?:\.c(\d+))?$/, SVGNS = 'http://www.w3.org/2000/svg';
+  let skOn = false, skI = 0, skInk = [], skHint = false, skDraw = null, skChars = [], skPen = false, skFlash = 0;
+  const skKey = () => 'shakyo:' + sutra.id;
+  const skProg = () => SK().clean(ctx.store.get(skKey(), {}), skChars.length);
+  const skStrokes = () => (ctx.strokes.chars || {})[skChars[skI].ch] || null;
+  const skSay = (t) => { $('sk-say').textContent = t; };
+  const skPts = (pts) => pts.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
+  const skEl = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+  function skPaint() {
+    const s = skStrokes(), ch = skChars[skI].ch, n = skInk.length, model = $('sk-model'), ink = $('sk-ink');
+    model.innerHTML = s ? s.map((d, k) => `<path d="${esc(d)}" class="${k < n ? 'done' : ''}"/>`).join('') : `<text x="54.5" y="58" class="sk-glyph">${esc(ch)}</text>`;
+    ink.innerHTML = skInk.map((p) => `<polyline points="${esc(p)}"/>`).join('');
+    skHintPaint(skHint || Date.now() < skFlash);
+    const prog = skProg(), sum = SK().summary(skChars, prog), line = sutra.lines[skChars[skI].p];
+    const on = line.on.split('/').flatMap((x) => x.split('|'))[skChars[skI].c];
+    $('sk-at').textContent = `${sutra.title} · ${skI + 1} / ${skChars.length} · ${sum.done} traced`;
+    $('sk-ch').innerHTML = `<span lang="ja">${esc(ch)}</span> <small>${esc(on)}</small> <small>${s ? `${Math.min(n, s.length)} / ${s.length} strokes` : 'no stroke data: trace freely, then 済 done'}</small>`;
+    $('sk-col').innerHTML = SK().column(skI, skChars.length).map((i) => `<span class="${i === skI ? 'cur' : ''}${prog.done[i] ? ' done' : ''}">${esc(skChars[i].ch)}</span>`).join('');
+    $('sk-free').hidden = !!s; $('sk-svg').setAttribute('aria-label', `Trace ${ch}, stroke ${n + 1}`);
+  }
+
+  function skHintPaint(show) {
+    const g = $('sk-hint'), s = skStrokes(), n = skInk.length; g.innerHTML = '';
+    if (!show || !s || n >= s.length) return;
+    const p0 = SK().parse(s[n])[0];
+    g.append(skEl('path', { d: s[n], class: 'sk-next', pathLength: '1' }), skEl('circle', { cx: p0[0], cy: p0[1], r: 3.2, class: 'sk-start' }));
+    const t = skEl('text', { x: p0[0] + 4.5, y: p0[1] - 3.5, class: 'sk-num' }); t.textContent = String(n + 1); g.append(t);
+  }
+
+  function skShow(i) {
+    skI = Math.max(0, Math.min(skChars.length - 1, i)); skDraw = null;
+    const prog = skProg(); prog.at = skI; ctx.store.set(skKey(), prog);
+    skInk = (prog.ink[skI] || []).slice(); skPaint();
+    const h = `#shakyo.${sutra.id}.c${skI}`; if (location.hash !== h) history.replaceState(null, '', h);
+  }
+
+  function skKeep(done) {
+    const prog = skProg(); prog.ink[skI] = skInk.slice(); if (done) prog.done[skI] = 1; else delete prog.done[skI];
+    if (!skInk.length) delete prog.ink[skI];
+    const sum = SK().summary(skChars, prog);
+    if (sum.complete && !prog.finished) prog.finished = today();
+    ctx.store.set(skKey(), prog); return sum;
+  }
+
+  function skEnd() {
+    const d = skDraw; skDraw = null; if (!d) return;
+    const s = skStrokes(), r = SK().trace({ n: skInk.length }, d.pts, s), v = r.verdict;
+    if (v.kind === 'ok' || v.kind === 'free') {
+      skInk.push(SK().pack(d.pts));
+      const sum = skKeep(v.done); skPaint();
+      skSay(v.kind === 'free' ? 'Kept. Tap 済 when the character is done.' : v.done ? '✓' : `Stroke ${v.stroke + 2}${v.rev ? ' · that one ran the other way' : ''}`);
+      if (v.done) { if (sum.complete) { skSay('The sheet is complete. 清書 shows it.'); setTimeout(skSheet, 600); } else setTimeout(() => skOn && skShow(skNextOpen()), 450); }
+      return;
+    }
+    d.el.classList.add('miss'); setTimeout(() => d.el.remove(), 700);
+    skSay(v.kind === 'order' ? `That is stroke ${v.other + 1}; stroke ${v.stroke + 1} comes first.` : `Stroke ${v.stroke + 1}: start at the dot and follow the faint line.`);
+    skFlash = Date.now() + 1800; skHintPaint(true); setTimeout(() => { if (!skHint && Date.now() >= skFlash) skHintPaint(false); }, 1850);
+  }
+  const skNextOpen = () => { const prog = skProg(); for (let k = 1; k <= skChars.length; k++) { const j = (skI + k) % skChars.length; if (!prog.done[j]) return j; } return skI; };
+
+  function skPointer(svg) {
+    const pt = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * SK().GRID, (e.clientY - r.top) / r.height * SK().GRID]; };
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'pen') skPen = true;
+      if (skDraw || e.button > 0 || (skPen && e.pointerType === 'touch')) return;   // one stroke at a time; with a stylus, a resting palm draws nothing
+      e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (_) { /* synthetic pointer: capture is a nicety */ }
+      const el = skEl('polyline', { class: 'live' }); $('sk-ink').append(el);
+      skDraw = { id: e.pointerId, pts: [pt(e)], el }; el.setAttribute('points', skPts(skDraw.pts));
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!skDraw || e.pointerId !== skDraw.id) return;
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const ev of evs.length ? evs : [e]) skDraw.pts.push(pt(ev));
+      skDraw.el.setAttribute('points', skPts(skDraw.pts));
+    });
+    svg.addEventListener('pointerup', (e) => { if (skDraw && e.pointerId === skDraw.id) skEnd(); });
+    svg.addEventListener('pointercancel', () => { if (skDraw) { skDraw.el.remove(); skDraw = null; } });
+  }
+
+  function skSheet() {
+    const prog = skProg(), svg = SK().sheetSvg(sutra, skChars, prog, prog.finished || '');
+    $('sk-sheet-view').innerHTML = svg; $('sk-sheet').hidden = false; $('sk-work').hidden = true;
+    const sum = SK().summary(skChars, prog);
+    $('sk-sheet-at').textContent = prog.finished ? `Finished ${prog.finished} · kept in this browser` : `${sum.done} of ${sum.total} traced · the rest stays blank paper`;
+  }
+  function skSaveFile() {
+    const prog = skProg(), blob = new Blob([SK().sheetSvg(sutra, skChars, prog, prog.finished || '')], { type: 'image/svg+xml' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `shakyo-${sutra.id}-${prog.finished || today()}.svg`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  function setShakyo(on) {
+    if (on === skOn) return;
+    skOn = on; document.body.classList.toggle('sk-on', on); $('shakyo').hidden = !on; skDraw = null;
+    if (on) { $('sk-sheet').hidden = true; $('sk-work').hidden = false; }
+  }
+  function skOpen(i) { skChars = SK().charsOf(sutra); setShakyo(true); skShow(i != null ? i : skProg().at); }
+
+  function skBuild() {
+    const grid = '<line x1="54.5" y1="2" x2="54.5" y2="107"/><line x1="2" y1="54.5" x2="107" y2="54.5"/><rect x="1" y="1" width="107" height="107" rx="2"/>';
+    document.body.insertAdjacentHTML('beforeend',
+      '<div id="shakyo" class="sk" role="region" aria-label="Shakyo: trace the sutra" hidden><button id="sk-exit" class="zx" aria-label="Leave shakyo">×</button>' +
+      '<p id="sk-at" class="zat"></p><div id="sk-work" class="sk-work"><div class="sk-main"><div id="sk-col" class="sk-col" aria-hidden="true"></div>' +
+      `<svg id="sk-svg" class="sk-paper" viewBox="0 0 109 109" role="img"><g class="sk-grid">${grid}</g><g id="sk-model" class="sk-model"></g><g id="sk-hint"></g><g id="sk-ink" class="sk-ink"></g></svg></div>` +
+      '<p id="sk-ch" class="sk-ch"></p><p id="sk-say" class="sk-say" aria-live="polite"></p>' +
+      '<div class="ztools"><button id="sk-prev" aria-label="Previous character">‹ 前</button><button id="sk-hint-b" aria-pressed="false">筆順 hint</button><button id="sk-undo" aria-label="Undo the last stroke">戻 undo</button>' +
+      '<button id="sk-clear" aria-label="Clear this character">消 clear</button><button id="sk-free" hidden>済 done</button><button id="sk-next" aria-label="Next character">次 ›</button><button id="sk-sheet-b">清書 sheet</button></div></div>' +
+      '<div id="sk-sheet" class="sk-sheet" hidden><div id="sk-sheet-view" class="sk-sheet-view"></div><p id="sk-sheet-at" class="zat"></p>' +
+      '<div class="ztools"><button id="sk-back">‹ trace</button><button id="sk-save" class="primary">Save sheet (SVG)</button><button id="sk-new">New sheet</button></div></div></div>');
+    skPointer($('sk-svg'));
+    $('sk-exit').onclick = () => go(`#${sutra.id}.p${skChars[skI] ? skChars[skI].p : curP}`);
+    $('sk-prev').onclick = () => skShow(skI - 1); $('sk-next').onclick = () => skShow(skI + 1);
+    $('sk-hint-b').onclick = () => { skHint = !skHint; $('sk-hint-b').setAttribute('aria-pressed', String(skHint)); skHintPaint(skHint); };
+    $('sk-undo').onclick = () => { if (!skInk.length) return; skInk.pop(); skKeep(false); skPaint(); };
+    $('sk-clear').onclick = () => { skInk = []; skKeep(false); skPaint(); skSay('Cleared.'); };
+    $('sk-free').onclick = () => { if (!skInk.length) return skSay('Trace the character first.'); const sum = skKeep(true); if (sum.complete) skSheet(); else skShow(skNextOpen()); };
+    $('sk-sheet-b').onclick = skSheet; $('sk-back').onclick = () => { $('sk-sheet').hidden = true; $('sk-work').hidden = false; skPaint(); };
+    $('sk-save').onclick = skSaveFile;
+    let armed = 0;
+    $('sk-new').onclick = () => { if (!armed) { armed = 1; $('sk-new').textContent = 'erase this sheet? tap again'; setTimeout(() => { armed = 0; $('sk-new').textContent = 'New sheet'; }, 2500); return; }
+      armed = 0; $('sk-new').textContent = 'New sheet'; ctx.store.set(skKey(), {}); $('sk-back').click(); skShow(0); };
+    document.querySelector('header .row').insertAdjacentHTML('beforeend', '<button id="sk-open" aria-label="Trace the sutra (shakyo)">写経 Trace</button>');
+    $('sk-open').onclick = () => go('#shakyo.' + sutra.id);
+  }
+  // ─── END CHUNK: shakyo ──────────────────────────────────────────────────────────────────────────────────────────
 
   // ─── CHUNK: sanskrit ────────────────────────────────────────────────────────────────────────────────────────────
   // Secondary layer: Sanskrit beside the passages that have a known source, and a calm reading practice for Devanagari (never in the meditate space).
@@ -370,7 +507,7 @@
 
   UI.init = function (c) {
     ctx = c;
-    zenBuild(); saInit();
+    zenBuild(); skBuild(); saInit();
     document.body.insertAdjacentHTML('beforeend', '<div id="pop" role="dialog" aria-label="Character readings" hidden></div>' +
       '<nav id="pnav" aria-label="Passages"><button id="pn-prev" aria-label="Previous line">‹ 前 prev</button><span id="pn-at" aria-live="polite"></span><button id="pn-next" aria-label="Next line">次 next ›</button></nav>');
     $('pn-prev').onclick = () => step(-1); $('pn-next').onclick = () => step(1);
@@ -380,7 +517,7 @@
     document.addEventListener('toggle', (e) => { const d = e.target; if (!quiet && d.matches && d.matches('details.sch') && d.open) go(`#${sutra.id}.s${d.dataset.s}-${d.dataset.school}`, 'quiet'); }, true);
     document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; } if (e.target.closest('.pclose')) { const p = $('pop'); closePop(); if (curP != null) go(hashOf({ p: curP }), 'quiet'); } });
     document.addEventListener('pointerdown', (e) => { if (!$('pop').hidden && !e.target.closest('#pop') && !e.target.closest('.c') && !e.target.closest('.zc')) { closePop(); go(hashOf({ p: curP }), 'quiet'); } });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (closePop()) go(hashOf({ p: curP }), 'quiet'); else if (zenOn) go(`#${sutra.id}.p${curP}`); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (closePop()) go(hashOf({ p: curP }), 'quiet'); else if (zenOn) go(`#${sutra.id}.p${curP}`); else if (skOn) $('sk-exit').click(); } });
     window.addEventListener('popstate', route);
     if (!location.hash) { const last = ctx.store.get('pos', ''); if (HASH.test(last) || SA_HASH.test(last)) history.replaceState(null, '', last); }
   };

@@ -306,3 +306,152 @@ test('meditate on a narrow phone: the passage sits inside the hanging scroll\'s 
         }
     } finally { await b.close(); }
 });
+
+// ─── 写経 shakyo: trace over the faint model with touch, pen or mouse; ink and progress stay in this browser; the finished sheet saves ───
+const sk = req('../src/pages/shakyo.js'), SK_STROKES = req('../src/pages/strokes.json'), SK_SUTRAS = req('../src/pages/sutras.json');
+const skChars = (id: string) => sk.charsOf(SK_SUTRAS.sutras.find((s: any) => s.id === id));
+const skPts = (d: string, n = 10) => sk.resample(sk.parse(d), n);
+
+async function skOpen(browser: any, hash: string, o: any = {}) {
+    const ctx = await browser.newContext({ viewport: { width: o.w || 390, height: o.h || 844 }, hasTouch: !!o.touch, acceptDownloads: true });
+    const page = await ctx.newPage(), outside: string[] = [];
+    page.on('request', (r: any) => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) outside.push(r.url()); });
+    if (o.seed) await page.addInitScript((s: any) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem(s[0], JSON.stringify(s[1])); } }, o.seed);
+    await page.goto(PAGE + hash); await page.waitForSelector('#shakyo:not([hidden])');
+    const box = await page.locator('#sk-svg').boundingBox();
+    const at = ([x, y]: number[]) => [box.x + x / 109 * box.width, box.y + y / 109 * box.height];
+    return { ctx, page, outside, at };
+}
+async function skMouse(page: any, at: any, pts: number[][]) {
+    await page.mouse.move(...at(pts[0])); await page.mouse.down();
+    for (const p of pts.slice(1)) await page.mouse.move(...at(p));
+    await page.mouse.up();
+}
+async function skTouch(cdp: any, at: any, pts: number[][]) {
+    const tp = (p: number[]) => { const [x, y] = at(p); return [{ x, y }]; };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp(pts[0]) });
+    for (const p of pts.slice(1)) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp(p) });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
+test('shakyo with a finger (Android touch): each stroke of 観 in order traces, the character is kept, the next one opens, a reload keeps the ink', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const i = skChars('heart').findIndex((c: any) => c.ch === '観');
+        const { page, ctx, outside, at } = await skOpen(b, `#shakyo.heart.c${i}`, { touch: true });
+        assert.match(await page.textContent('#sk-ch'), /観.*かん.*0 \/ 18 strokes/);
+        assert.equal(await page.$$eval('#sk-model path', (e: any[]) => e.length), 18, 'the faint model is the 18 KanjiVG strokes');
+        const cdp = await ctx.newCDPSession(page);
+        for (const [k, d] of SK_STROKES.chars['観'].entries()) {
+            await skTouch(cdp, at, skPts(d));
+            if (k < 17) assert.match(await page.textContent('#sk-ch'), new RegExp(`${k + 1} / 18 strokes`), `stroke ${k + 1}`);
+        }
+        await page.waitForFunction((n: number) => location.hash === `#shakyo.heart.c${n}`, i + 1);
+        assert.match(await page.textContent('#sk-at'), /1 traced/);
+        await page.click('#sk-prev');
+        assert.equal(await page.$$eval('#sk-ink polyline', (e: any[]) => e.length), 18, 'the ink is there when you go back');
+        await page.reload(); await page.waitForSelector('#shakyo:not([hidden])');
+        assert.equal(new URL(page.url()).hash, `#shakyo.heart.c${i}`);
+        assert.equal(await page.$$eval('#sk-ink polyline', (e: any[]) => e.length), 18, 'kept in this browser across a reload');
+        assert.equal(await page.$$eval('#sk-col .done', (e: any[]) => e.map((x) => x.textContent).join('')), '観', 'per-character progress in the column strip');
+        assert.deepEqual(outside, [], 'no outside request');
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
+test('shakyo with a mouse on a desktop: the hint shows the next stroke and where it starts; a stroke out of order is named; undo takes one back', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const i = skChars('heart').findIndex((c: any) => c.ch === '三');
+        const { page, ctx, at } = await skOpen(b, `#shakyo.heart.c${i}`, { w: 1280, h: 800 });
+        const s = SK_STROKES.chars['三'];
+        await page.click('#sk-hint-b');
+        assert.equal(await page.getAttribute('#sk-hint .sk-next', 'd'), s[0]);
+        assert.equal(await page.textContent('#sk-hint .sk-num'), '1');
+        await skMouse(page, at, skPts(s[2]));
+        assert.match(await page.textContent('#sk-say'), /That is stroke 3; stroke 1 comes first/);
+        assert.match(await page.textContent('#sk-ch'), /0 \/ 3 strokes/);
+        await skMouse(page, at, skPts(s[0]));
+        assert.equal(await page.getAttribute('#sk-hint .sk-next', 'd'), s[1], 'the hint moves on to stroke 2');
+        await page.click('#sk-undo');
+        assert.match(await page.textContent('#sk-ch'), /0 \/ 3 strokes/);
+        await skMouse(page, at, [...skPts(s[0])].reverse());
+        assert.match(await page.textContent('#sk-say'), /other way/, 'a reversed stroke passes and says so');
+        const side = await page.evaluate(() => { const c = document.getElementById('sk-col')!.getBoundingClientRect(), p = document.getElementById('sk-svg')!.getBoundingClientRect(); return c.left >= p.right; });
+        assert.ok(side, 'on a wide screen the column strip stands beside the paper');
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
+test('shakyo with a stylus: while a pen is in use a resting palm (touch) draws nothing; the pen still traces', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const i = skChars('heart').findIndex((c: any) => c.ch === '一');
+        const { page, ctx, at } = await skOpen(b, `#shakyo.heart.c${i}`, { touch: true, w: 800, h: 1100 });
+        const cdp = await ctx.newCDPSession(page), one = skPts(SK_STROKES.chars['一'][0]);
+        const pen = async (type: string, p: number[]) => { const [x, y] = at(p); await cdp.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1, pointerType: 'pen' }); };
+        await pen('mousePressed', [90, 90]); await pen('mouseReleased', [90, 90]);   // the pen touches down once (a miss far off)
+        await skTouch(cdp, at, one);                                                  // a palm drags across the stroke
+        assert.match(await page.textContent('#sk-ch'), /0 \/ 1 strokes/, 'the palm did not trace');
+        await pen('mousePressed', one[0]); for (const p of one.slice(1)) await pen('mouseMoved', p); await pen('mouseReleased', one.at(-1));
+        await page.waitForFunction((n: number) => location.hash === `#shakyo.heart.c${n}`, i + 1);
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
+test('shakyo, a finished sheet: the last character traced completes it, it carries the date, and it saves as an SVG file', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const chars = skChars('kannon'), last = chars.length - 1, ink: any = {}, done: any = {};
+        chars.slice(0, last).forEach((c: any, k: number) => { ink[k] = SK_STROKES.chars[c.ch].map((d: string) => sk.pack(sk.parse(d))); done[k] = 1; });
+        const { page, ctx, at } = await skOpen(b, `#shakyo.kannon.c${last}`, { w: 1280, h: 900, seed: ['shakyo:kannon', { at: last, ink, done }] });
+        assert.match(await page.textContent('#sk-at'), new RegExp(`${last} traced`));
+        for (const d of SK_STROKES.chars[chars[last].ch]) await skMouse(page, at, skPts(d));
+        await page.waitForSelector('#sk-sheet:not([hidden])');
+        const today = await page.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
+        assert.match(await page.textContent('#sk-sheet-at'), new RegExp(`Finished ${today}`));
+        assert.equal(await page.$$eval('#sk-sheet-view svg > g > g[transform]', (e: any[]) => e.length), chars.length, 'every character on the sheet');
+        const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#sk-save')]);
+        assert.equal(dl.suggestedFilename(), `shakyo-kannon-${today}.svg`);
+        const svg = req('node:fs').readFileSync(await dl.path(), 'utf8');
+        assert.match(svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg"/); assert.ok(svg.includes('>延</text>'));
+        await page.click('#sk-new'); await page.click('#sk-new');                   // two taps: erasing a sheet is never one slip
+        assert.match(await page.textContent('#sk-at'), /1 \/ \d+ · 0 traced/, 'a new sheet starts blank');
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
+test('shakyo where KanjiVG has no strokes (a rare character of the Kannon-gyō): the font glyph is the model, any stroke is kept, 済 marks it done', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const chars = skChars('kannon-fumon'), i = chars.findIndex((c: any) => SK_STROKES.missing.includes(c.ch));
+        assert.ok(i >= 0, 'the long text uses one of the characters KanjiVG lacks');
+        const { page, ctx, at } = await skOpen(b, `#shakyo.kannon-fumon.c${i}`);
+        assert.equal(await page.textContent('#sk-model .sk-glyph'), chars[i].ch);
+        assert.equal(await page.isVisible('#sk-free'), true);
+        await skMouse(page, at, [[20, 20], [80, 80]]);
+        assert.equal(await page.$$eval('#sk-ink polyline', (e: any[]) => e.length), 1);
+        await page.click('#sk-free');
+        await page.waitForFunction((n: number) => location.hash === `#shakyo.kannon-fumon.c${n}`, i + 1);
+        assert.match(await page.textContent('#sk-at'), /1 traced/);
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
+test('shakyo on narrow phones: a square paper inside the screen, no horizontal scroll, the header opens it and × returns to the line', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        for (const [w, h] of [[390, 844], [360, 640]]) {
+            const { page, ctx } = await open(b, '#heart.p3', w, h);
+            await page.click('#sk-open'); await page.waitForSelector('#shakyo:not([hidden])');
+            const g = await page.evaluate(() => { const r = document.getElementById('sk-svg')!.getBoundingClientRect(); return { w: r.width, h: r.height, l: r.left, r: r.right, vw: innerWidth, sw: document.documentElement.scrollWidth, sk: document.getElementById('shakyo')!.scrollWidth }; });
+            assert.ok(Math.abs(g.w - g.h) < 1 && g.w >= 250, `${w}x${h}: square and big enough ${JSON.stringify(g)}`);
+            assert.ok(g.l >= 0 && g.r <= g.vw && g.sw <= g.vw && g.sk <= g.vw, `${w}x${h}: no horizontal scroll ${JSON.stringify(g)}`);
+            assert.equal(await page.$eval('#sk-svg', (e: any) => getComputedStyle(e).touchAction), 'none', 'the paper keeps the finger from scrolling');
+            await page.click('#sk-exit');
+            assert.equal(await page.isHidden('#shakyo'), true);
+            assert.match(new URL(page.url()).hash, /^#heart\.p\d+$/);
+            await ctx.close();
+        }
+    } finally { await b.close(); }
+});

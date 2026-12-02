@@ -17,3 +17,8 @@ declare module '*/sa.js' {
     const text: string;
     export default text;
 }
+
+declare module '*/shakyo.js' {
+    const text: string;
+    export default text;
+}
