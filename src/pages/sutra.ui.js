@@ -28,7 +28,7 @@
     const phrase = cell.closest('.ph'), inPhrase = [...phrase.querySelectorAll('.c')].map((c) => cs.indexOf(c));
     const row = (label, v) => (v && v.length ? `<dt>${label}</dt><dd>${v.map(esc).join('、')}</dd>` : '');
     $('pop').innerHTML = `<button class="pclose" aria-label="Close">✕</button><div class="pch" lang="ja">${esc(ch)}</div>` +
-      `<dl><dt>この経での読み · chanted</dt><dd><b>${esc(on)}</b></dd>${e ? row('音読み · on', e.on) + row('訓読み · kun', e.kun) + row('意味 · meaning', e.m) : '<dt>読み</dt><dd>辞書にありません</dd>'}</dl>` +
+      `<dl><dt>この経での読み · chanted</dt><dd><b>${esc(on)}</b></dd>${e ? row('音読み · on', e.on) + row('訓読み · kun', e.kun) + row(e.mSrc === 'page' ? '意味 · meaning (this page, not KANJIDIC2)' : '意味 · meaning', e.m) : '<dt>読み</dt><dd>辞書にありません</dd>'}</dl>` +
       `<p class="pctx"><b>この行 · in this line</b><br><span lang="ja">${esc(line.kun)}</span><br><span lang="en">${esc(line.en || '')}</span></p>` +
       `<p class="pw">${inPhrase.map((j) => chip(cs[j].querySelector('.k').textContent, cs[j].querySelector('rt').textContent, j, p)).join('')}</p>` +
       `<p><a href="${esc(hashOf({ p }))}" data-go="${esc(hashOf({ p }))}">この行へ戻る · back to this line</a></p>` +

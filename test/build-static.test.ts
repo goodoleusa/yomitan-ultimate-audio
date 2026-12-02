@@ -13,7 +13,7 @@ test('static page keeps the title and inlines every sutra', () => {
     const m = built.match(/<script type="application\/json" id="sutras">([\s\S]*?)<\/script>/);
     assert.ok(m, 'inline data block');
     const ids = JSON.parse(m![1]).sutras.map((s: any) => s.id);
-    assert.deepEqual(ids, ['heart', 'kannon', 'lotus-jigage']);
+    assert.deepEqual(ids, ['heart', 'kannon', 'lotus-jigage', 'kannon-fumon']);
 });
 
 test('static page needs no server: no worker routes, device voice instead', () => {

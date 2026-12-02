@@ -1,5 +1,5 @@
 {
- "_doc": "Chant texts for /sutra. Each line: chars and on (the chanted 音読み) are parallel, one unit per character, '|' between characters and '/' between phrases (a phrase break is a one-beat breath). kun is the 訓読み yomikudashi (classical Japanese reading) and kunKana its kana. Readings follow one common Japanese liturgical tradition; lineages differ in small places, so check against your teacher's text. All three texts are centuries old and public domain. Add lines or texts here; the page reads this file as is. en is a plain English translation written for this trainer (not copied from a published translation); mantras are left untranslated in the chant.",
+ "_doc": "Chant texts for /sutra. Each line: chars and on (the chanted 音読み) are parallel, one unit per character, '|' between characters and '/' between phrases (a phrase break is a one-beat breath). kun is the 訓読み yomikudashi (classical Japanese reading) and kunKana its kana. Readings follow one common Japanese liturgical tradition; lineages differ in small places, so check against your teacher's text. All the texts are centuries old and public domain. Add lines or texts here; the page reads this file as is. en is a plain English translation written for this trainer (not copied from a published translation); mantras are left untranslated in the chant.",
  "sutras": [
   {
    "id": "heart",
@@ -368,6 +368,610 @@
      "kun": "無上道に入り、速かに仏身を成就することを得せしめんと。",
      "kunKana": "むじょうどうにいり、すみやかにぶっしんをじょうじゅすることをえせしめんと。",
      "en": "to enter the highest way and quickly become Buddhas themselves?"
+    }
+   ]
+  },
+  {
+   "id": "kannon-fumon",
+   "title": "妙法蓮華経観世音菩薩普門品第二十五（観音経）",
+   "titleOn": "みょうほうれんげきょうかんぜおんぼさつふもんぼんだいにじゅうご",
+   "name": "Kannon Sutra: Lotus Sutra chapter 25, the Universal Gate (complete)",
+   "note": "The full chapter: prose (長行), the World-Honoured One verse (世尊偈) and the closing. Text and chanted readings follow the operator's reference sheet 「観音経 普門品第二十五 全文（読みがな付き）」 (大きな文字メーカー PDF); its phrase readings are split one reading per character, keeping chant forms such as 菩薩 ぼさ and 無尽意 むじんに. The kun yomikudashi and the English are written for this trainer. Kumārajīva's Chinese (406) with the later verse is public domain.",
+   "lines": [
+    {
+     "chars": "爾|時|無|尽|意|菩|薩/即|従|座|起/偏|袒|右|肩/合|掌|向|仏/而|作|是|言",
+     "on": "に|じ|む|じん|に|ぼ|さ/そく|じゅう|ざ|き/へん|だん|う|けん/がっ|しょう|こう|ぶつ/に|さ|ぜ|ごん",
+     "kun": "爾の時に無尽意菩薩、即ち座より起って、偏に右の肩を袒にし、合掌し仏に向いたてまつりて、是の言を作さく、",
+     "kunKana": "そのときにむじんいぼさつ、すなわちざよりたって、ひとえにみぎのかたをはだぬぎにし、がっしょうしほとけにむかいたてまつりて、このことばをなさく、",
+     "en": "Then the bodhisattva Inexhaustible Mind rose from his seat, bared his right shoulder, joined his palms toward the Buddha and said:"
+    },
+    {
+     "chars": "世|尊/観|世|音|菩|薩/以|何|因|縁/名|観|世|音",
+     "on": "せ|そん/かん|ぜ|おん|ぼ|さ/い|が|いん|ねん/みょう|かん|ぜ|おん",
+     "kun": "世尊、観世音菩薩は何の因縁を以てか観世音と名づくる。",
+     "kunKana": "せそん、かんぜおんぼさつはなんのいんねんをもってかかんぜおんとなづくる。",
+     "en": "\"World-Honoured One, for what reason is the bodhisattva Avalokiteshvara called Perceiver of the World's Sounds?\""
+    },
+    {
+     "chars": "仏|告/無|尽|意|菩|薩/善|男|子/若|有|無|量|百|千|万|億/衆|生/受|諸|苦|悩",
+     "on": "ぶつ|ごう/む|じん|に|ぼ|さ/ぜん|なん|し/にゃく|う|む|りょう|ひゃく|せん|まん|のく/しゅ|じょう/じゅ|しょ|く|のう",
+     "kun": "仏、無尽意菩薩に告げたまわく、善男子、若し無量百千万億の衆生有って、諸の苦悩を受けんに、",
+     "kunKana": "ほとけ、むじんいぼさつにつげたまわく、ぜんなんし、もしむりょうひゃくせんまんのくのしゅじょうあって、もろもろのくのうをうけんに、",
+     "en": "The Buddha told Inexhaustible Mind: \"Good man, if countless millions of beings suffer pain and trouble"
+    },
+    {
+     "chars": "聞|是|観|世|音|菩|薩/一|心|称|名|観|世|音|菩|薩/即|時|観|其|音|声/皆|得|解|脱",
+     "on": "もん|ぜ|かん|ぜ|おん|ぼ|さ/いっ|しん|しょう|みょう|かん|ぜ|おん|ぼ|さ/そく|じ|かん|ご|おん|じょう/かい|とく|げ|だつ",
+     "kun": "是の観世音菩薩を聞いて、一心に名を称せば、観世音菩薩、即時に其の音声を観じて、皆解脱することを得せしめん。",
+     "kunKana": "このかんぜおんぼさつをきいて、いっしんにみなをしょうせば、かんぜおんぼさつ、そくじにそのおんじょうをかんじて、みなげだつすることをえせしめん。",
+     "en": "and hear of this bodhisattva and call his name with one mind, he at once perceives their voices and sets them all free."
+    },
+    {
+     "chars": "若|有|持|是/観|世|音|菩|薩|名|者/設|入|大|火|火|不|能|焼/由|是|菩|薩|威|神|力|故",
+     "on": "にゃく|う|じ|ぜ/かん|ぜ|おん|ぼ|さ|みょう|しゃ/せつ|にゅう|だい|か|か|ふ|のう|しょう/ゆ|ぜ|ぼ|さ|い|じん|りき|こ",
+     "kun": "若し是の観世音菩薩の名を持つ者有らば、設い大火に入るとも、火も焼くこと能わじ。是の菩薩の威神力に由るが故なり。",
+     "kunKana": "もしこのかんぜおんぼさつのみなをたもつものあらば、たといだいかにいるとも、ひもやくことあたわじ。このぼさつのいじんりきによるがゆえなり。",
+     "en": "Whoever keeps his name, even entering a great fire, is not burned, by this bodhisattva's majestic power."
+    },
+    {
+     "chars": "若|為|大|水|所|漂/称|其|名|号/即|得|浅|処",
+     "on": "にゃく|い|だい|すい|しょ|ひょう/しょう|ご|みょう|ごう/そく|とく|せん|じょ",
+     "kun": "若し大水に漂わされんに、其の名号を称せば、即ち浅き処を得ん。",
+     "kunKana": "もしだいすいにただよわされんに、そのみょうごうをしょうせば、すなわちあさきところをえん。",
+     "en": "Swept away by great waters, whoever calls his name reaches the shallows."
+    },
+    {
+     "chars": "若|有|百|千|万|億|衆|生/為|求/金|銀|瑠|璃/硨|磲|瑪|瑙|珊|瑚|琥|珀/真|珠|等|宝/入|於|大|海",
+     "on": "にゃく|う|ひゃく|せん|まん|のく|しゅ|じょう/い|ぐ/こん|ごん|る|り/しゃ|こ|め|のう|さん|ご|こ|はく/しん|じゅ|とう|ほう/にゅう|お|だい|かい",
+     "kun": "若し百千万億の衆生有って、金・銀・瑠璃・硨磲・瑪瑙・珊瑚・琥珀・真珠等の宝を求むるが為に、大海に入らんに、",
+     "kunKana": "もしひゃくせんまんのくのしゅじょうあって、こん・ごん・るり・しゃこ・めのう・さんご・こはく・しんじゅとうのたからをもとむるがために、だいかいにいらんに、",
+     "en": "If millions of beings sail the great sea seeking gold, silver, lapis, giant clam, agate, coral, amber, pearls and other treasures,"
+    },
+    {
+     "chars": "仮|使|黒|風|吹/其|船|舫/飄|堕|羅|刹|鬼|国",
+     "on": "け|し|こく|ふう|すい/ご|せん|ぽう/ひょう|だ|ら|せっ|き|こく",
+     "kun": "仮使黒風、其の船舫を吹いて、羅刹鬼国に飄堕せんに、",
+     "kunKana": "たといこくふう、そのせんぼうをふいて、らせっきこくにひょうだせんに、",
+     "en": "and a black wind drives their ship to the land of the rakshasa demons,"
+    },
+    {
+     "chars": "其|中|若|有|乃|至|一|人/称|観|世|音|菩|薩|名|者/是|諸|人|等/皆|得|解|脱/羅|刹|之|難",
+     "on": "ご|ちゅう|にゃく|う|ない|し|いち|にん/しょう|かん|ぜ|おん|ぼ|さ|みょう|しゃ/ぜ|しょ|にん|とう/かい|とく|げ|だつ/ら|せつ|し|なん",
+     "kun": "其の中に若し乃至一人有って、観世音菩薩の名を称せば、是の諸人等、皆羅刹の難を解脱することを得ん。",
+     "kunKana": "そのなかにもしないしいちにんあって、かんぜおんぼさつのみなをしょうせば、このもろびとら、みならせつのなんをげだつすることをえん。",
+     "en": "and even one among them calls Avalokiteshvara's name, all are freed from the rakshasa peril."
+    },
+    {
+     "chars": "以|是|因|縁/名|観|世|音",
+     "on": "い|ぜ|いん|ねん/みょう|かん|ぜ|おん",
+     "kun": "是の因縁を以て観世音と名づく。",
+     "kunKana": "このいんねんをもってかんぜおんとなづく。",
+     "en": "For this reason he is called Perceiver of the World's Sounds."
+    },
+    {
+     "chars": "若|復|有|人/臨|当|被|害/称|観|世|音|菩|薩|名|者/彼|所|執|刀|杖/尋|段|段|壊/而|得|解|脱",
+     "on": "にゃく|ぶ|う|にん/りん|とう|ひ|がい/しょう|かん|ぜ|おん|ぼ|さ|みょう|しゃ/ひ|しょ|しゅう|とう|じょう/じん|だん|だん|え/に|とく|げ|だつ",
+     "kun": "若し復人有って、当に害せらるべきに臨んで、観世音菩薩の名を称せば、彼の執る所の刀杖、尋いで段段に壊れて、解脱することを得ん。",
+     "kunKana": "もしまたひとあって、まさにがいせらるべきにのぞんで、かんぜおんぼさつのみなをしょうせば、かのとるところのとうじょう、ついでだんだんにおれて、げだつすることをえん。",
+     "en": "If someone about to be harmed calls the name, the swords and staves raised against him break in pieces and he is freed."
+    },
+    {
+     "chars": "若|三|千|大|千|国|土/満|中|夜|叉|羅|刹/欲|来|悩|人/聞|其|称/観|世|音|菩|薩|名|者",
+     "on": "にゃく|さん|ぜん|だい|せん|こく|ど/まん|ちゅう|や|しゃ|ら|せつ/よく|らい|のう|にん/もん|ご|しょう/かん|ぜ|おん|ぼ|さ|みょう|しゃ",
+     "kun": "若し三千大千国土に、中に満つる夜叉・羅刹、来って人を悩まさんと欲せんに、其の観世音菩薩の名を称するを聞かば、",
+     "kunKana": "もしさんぜんだいせんこくどに、なかにみつるやしゃ・らせつ、きたってひとをなやまさんとほっせんに、そのかんぜおんぼさつのみなをしょうするをきかば、",
+     "en": "If yakshas and rakshasas filling a great universe come to torment people and hear them call Avalokiteshvara's name,"
+    },
+    {
+     "chars": "是|諸|悪|鬼|尚|不|能/以|悪|眼|視|之/況|復|加|害",
+     "on": "ぜ|しょ|あっ|き|しょう|ふ|のう/い|あく|げん|じ|し/きょう|ぶ|か|がい",
+     "kun": "是の諸の悪鬼、尚悪眼を以て之を視ること能わじ。況んや復害を加えんや。",
+     "kunKana": "このもろもろのあっき、なおあくげんをもってこれをみることあたわじ。いわんやまたがいをくわえんや。",
+     "en": "these demons cannot even look on them with evil eyes, much less harm them."
+    },
+    {
+     "chars": "設|復|有|人/若|有|罪|若|無|罪/杻|械|枷|鎖/検|繋|其|身/称|観|世|音|菩|薩|名|者/皆|悉|断|壊/即|得|解|脱",
+     "on": "せつ|ぶ|う|にん/にゃく|う|ざい|にゃく|む|ざい/ちゅう|かい|か|さ/けん|げ|ご|しん/しょう|かん|ぜ|おん|ぼ|さ|みょう|しゃ/かい|しつ|だん|え/そく|とく|げ|だつ",
+     "kun": "設い復人有って、若しは罪有り若しは罪無きに、杻械枷鎖其の身を検繋せんに、観世音菩薩の名を称せば、皆悉く断壊して、即ち解脱することを得ん。",
+     "kunKana": "たといまたひとあって、もしはつみありもしはつみなきに、ちゅうかいかさそのみをけんけせんに、かんぜおんぼさつのみなをしょうせば、みなことごとくだんえして、すなわちげだつすることをえん。",
+     "en": "If someone, guilty or not, is bound in fetters, shackles and chains and calls the name, they all break and he is freed."
+    },
+    {
+     "chars": "若|三|千|大|千|国|土/満|中|怨|賊/有|一|商|主/将|諸|商|人/齎|持|重|宝/経|過|険|路",
+     "on": "にゃく|さん|ぜん|だい|せん|こく|ど/まん|ちゅう|おん|ぞく/う|いち|しょう|しゅ/しょう|しょ|しょう|にん/さい|じ|じゅう|ほう/きょう|か|けん|ろ",
+     "kun": "若し三千大千国土に、中に満つる怨賊あらんに、一りの商主有って、諸の商人を将いて、重宝を齎持して険路を経過せんに、",
+     "kunKana": "もしさんぜんだいせんこくどに、なかにみつるおんぞくあらんに、ひとりのしょうしゅあって、もろもろのしょうにんをひきいて、じゅうほうをさいじしてけんろをきょうかせんに、",
+     "en": "If a land is full of bandits, and a caravan leader takes merchants carrying great treasure along a dangerous road,"
+    },
+    {
+     "chars": "其|中|一|人/作|是|唱|言/諸|善|男|子/勿|得|恐|怖/汝|等|応|当|一|心|称/観|世|音|菩|薩|名|号",
+     "on": "ご|ちゅう|いち|にん/さ|ぜ|しょう|ごん/しょ|ぜん|なん|し/もっ|とく|く|ふ/にょ|とう|おう|とう|いっ|しん|しょう/かん|ぜ|おん|ぼ|さ|みょう|ごう",
+     "kun": "其の中に一人、是の唱言を作さん、諸の善男子、恐怖することを得ること勿れ。汝等応当に一心に観世音菩薩の名号を称すべし。",
+     "kunKana": "そのなかにいちにん、このしょうごんをなさん、もろもろのぜんなんし、くふすることをうることなかれ。なんだちまさにいっしんにかんぜおんぼさつのみょうごうをしょうすべし。",
+     "en": "and one of them cries out: \"Good men, do not be afraid. Call the name of Avalokiteshvara with one mind."
+    },
+    {
+     "chars": "是|菩|薩|能|以|無|畏/施|於|衆|生/汝|等|若|称|名|者/於|此|怨|賊/当|得|解|脱",
+     "on": "ぜ|ぼ|さ|のう|い|む|い/せ|お|しゅ|じょう/にょ|とう|にゃく|しょう|みょう|しゃ/お|し|おん|ぞく/とう|とく|げ|だつ",
+     "kun": "是の菩薩は能く無畏を以て衆生に施したまう。汝等若し名を称せば、此の怨賊に於いて当に解脱することを得べし。",
+     "kunKana": "このぼさつはよくむいをもってしゅじょうにせしたまう。なんだちもしみなをしょうせば、このおんぞくにおいてまさにげだつすることをうべし。",
+     "en": "This bodhisattva gives fearlessness to beings. If you call his name, you will be freed from these bandits.\""
+    },
+    {
+     "chars": "衆|商|人|聞|倶|発|声|言/南|無|観|世|音|菩|薩/称|其|名|故/即|得|解|脱",
+     "on": "しゅ|しょう|にん|もん|ぐ|ほっ|しょう|ごん/な|む|かん|ぜ|おん|ぼ|さ/しょう|ご|みょう|こ/そく|とく|げ|だつ",
+     "kun": "衆の商人聞いて、倶に声を発して南無観世音菩薩と言わん。其の名を称するが故に、即ち解脱することを得ん。",
+     "kunKana": "もろもろのしょうにんきいて、ともにこえをはっしてなむかんぜおんぼさつといわん。そのみなをしょうするがゆえに、すなわちげだつすることをえん。",
+     "en": "The merchants hear and cry together, \"Namu Kanzeon Bosatsu\", and because they call the name they are freed."
+    },
+    {
+     "chars": "無|尽|意/観|世|音|菩|薩|摩|訶|薩/威|神|之|力|巍|巍|如|是",
+     "on": "む|じん|に/かん|ぜ|おん|ぼ|さ|ま|か|さつ/い|じん|し|りき|ぎ|ぎ|にょ|ぜ",
+     "kun": "無尽意、観世音菩薩摩訶薩は、威神の力巍巍たること是の如し。",
+     "kunKana": "むじんい、かんぜおんぼさつまかさつは、いじんのちからぎぎたることかくのごとし。",
+     "en": "Inexhaustible Mind, so towering is the majestic power of this great bodhisattva."
+    },
+    {
+     "chars": "若|有|衆|生/多|於|婬|欲/常|念|恭|敬|観|世|音|菩|薩/便|得|離|欲",
+     "on": "にゃく|う|しゅ|じょう/た|お|いん|よく/じょう|ねん|く|ぎょう|かん|ぜ|おん|ぼ|さ/べん|とく|り|よく",
+     "kun": "若し衆生有って婬欲多からんに、常に念じて観世音菩薩を恭敬せば、便ち欲を離るることを得ん。",
+     "kunKana": "もししゅじょうあっていんよくおおからんに、つねにねんじてかんぜおんぼさつをくぎょうせば、すなわちよくをはなるることをえん。",
+     "en": "If beings are full of lust, by always revering Avalokiteshvara in mind they are freed from lust."
+    },
+    {
+     "chars": "若|多|瞋|恚/常|念|恭|敬|観|世|音|菩|薩/便|得|離|瞋",
+     "on": "にゃく|た|しん|に/じょう|ねん|く|ぎょう|かん|ぜ|おん|ぼ|さ/べん|とく|り|しん",
+     "kun": "若し瞋恚多からんに、常に念じて観世音菩薩を恭敬せば、便ち瞋を離るることを得ん。",
+     "kunKana": "もししんにおおからんに、つねにねんじてかんぜおんぼさつをくぎょうせば、すなわちしんをはなるることをえん。",
+     "en": "If full of anger, by always revering him in mind they are freed from anger."
+    },
+    {
+     "chars": "若|多|愚|癡/常|念|恭|敬|観|世|音|菩|薩/便|得|離|癡",
+     "on": "にゃく|た|ぐ|ち/じょう|ねん|く|ぎょう|かん|ぜ|おん|ぼ|さ/べん|とく|り|ち",
+     "kun": "若し愚癡多からんに、常に念じて観世音菩薩を恭敬せば、便ち癡を離るることを得ん。",
+     "kunKana": "もしぐちおおからんに、つねにねんじてかんぜおんぼさつをくぎょうせば、すなわちちをはなるることをえん。",
+     "en": "If full of delusion, by always revering him in mind they are freed from delusion."
+    },
+    {
+     "chars": "無|尽|意/観|世|音|菩|薩/有|如|是|等|大|威|神|力/多|所|饒|益/是|故|衆|生/常|応|心|念",
+     "on": "む|じん|に/かん|ぜ|おん|ぼ|さ/う|にょ|ぜ|とう|だい|い|じん|りき/た|しょ|にょう|やく/ぜ|こ|しゅ|じょう/じょう|おう|しん|ねん",
+     "kun": "無尽意、観世音菩薩は是の如き等の大威神力有って、饒益する所多し。是の故に衆生、常に応に心に念ずべし。",
+     "kunKana": "むじんい、かんぜおんぼさつはかくのごときとうのだいいじんりきあって、にょうやくするところおおし。このゆえにしゅじょう、つねにまさにこころにねんずべし。",
+     "en": "Avalokiteshvara has such great majestic power and brings much benefit; therefore beings should always keep him in mind."
+    },
+    {
+     "chars": "若|有|女|人/設|欲|求|男/礼|拝|供|養|観|世|音|菩|薩/便|生|福|徳|智|慧|之|男",
+     "on": "にゃく|う|にょ|にん/せっ|ちょく|ぐ|なん/らい|はい|く|よう|かん|ぜ|おん|ぼ|さ/べん|しょう|ふく|とく|ち|え|し|なん",
+     "kun": "若し女人有って、設い男を求めんと欲して、観世音菩薩を礼拝供養せば、便ち福徳智慧の男を生まん。",
+     "kunKana": "もしにょにんあって、たといおとこをもとめんとほっして、かんぜおんぼさつをらいはいくようせば、すなわちふくとくちえのおのこをうまん。",
+     "en": "If a woman wishing for a son bows and makes offerings to Avalokiteshvara, she bears a son of merit and wisdom;"
+    },
+    {
+     "chars": "設|欲|求|女/便|生|端|正|有|相|之|女/宿|植|徳|本/衆|人|愛|敬",
+     "on": "せっ|ちょく|ぐ|にょ/べん|しょう|たん|しょう|う|そう|し|にょ/しゅく|じき|とく|ほん/しゅう|にん|あい|きょう",
+     "kun": "設い女を求めんと欲せば、便ち端正有相の女の、宿徳本を植えて衆人に愛敬せらるるを生まん。",
+     "kunKana": "たといおんなをもとめんとほっせば、すなわちたんじょううそうのにょの、むかしとくほんをうえてしゅうにんにあいぎょうせらるるをうまん。",
+     "en": "wishing for a daughter, she bears a graceful, well-favoured daughter, rooted in past virtue and loved by all."
+    },
+    {
+     "chars": "無|尽|意/観|世|音|菩|薩|有|如|是|力/若|有|衆|生|恭|敬|礼|拝/観|世|音|菩|薩/福|不|唐|捐",
+     "on": "む|じん|に/かん|ぜ|おん|ぼ|さ|う|にょ|ぜ|りき/にゃく|う|しゅ|じょう|く|ぎょう|らい|はい/かん|ぜ|おん|ぼ|さ/ふく|ふ|とう|えん",
+     "kun": "無尽意、観世音菩薩は是の如きの力有り。若し衆生有って観世音菩薩を恭敬礼拝せば、福唐捐ならじ。",
+     "kunKana": "むじんい、かんぜおんぼさつはかくのごときのちからあり。もししゅじょうあってかんぜおんぼさつをくぎょうらいはいせば、ふくとうえんならじ。",
+     "en": "He has such power. If beings revere and bow to him, their merit is never in vain."
+    },
+    {
+     "chars": "是|故|衆|生/皆|応|受|持/観|世|音|菩|薩|名|号",
+     "on": "ぜ|こ|しゅ|じょう/かい|おう|じゅ|じ/かん|ぜ|おん|ぼ|さ|みょう|ごう",
+     "kun": "是の故に衆生、皆応に観世音菩薩の名号を受持すべし。",
+     "kunKana": "このゆえにしゅじょう、みなまさにかんぜおんぼさつのみょうごうをじゅじすべし。",
+     "en": "Therefore all beings should receive and keep his name."
+    },
+    {
+     "chars": "無|尽|意/若|有|人|受|持/六|十|二|億/恒|河|沙|菩|薩|名|字/復|尽|形|供|養/飲|食|衣|服|臥|具|医|薬",
+     "on": "む|じん|に/にゃく|う|にん|じゅ|じ/ろく|じゅう|に|おく/ごう|が|しゃ|ぼ|さ|みょう|じ/ぶ|じん|ぎょう|く|よう/おん|じき|え|ぶく|が|ぐ|い|やく",
+     "kun": "無尽意、若し人有って六十二億恒河沙の菩薩の名字を受持し、復形を尽くすまで飲食・衣服・臥具・医薬を供養せん。",
+     "kunKana": "むじんい、もしひとあってろくじゅうにおくごうがしゃのぼさつのみょうじをじゅじし、またかたちをつくすまでおんじき・えぶく・がぐ・いやくをくようせん。",
+     "en": "If someone keeps the names of bodhisattvas as many as the sands of sixty-two hundred million Ganges, and all his life offers them food, clothing, bedding and medicine,"
+    },
+    {
+     "chars": "於|汝|意|云|何/是|善|男|子|善|女|人/功|徳|多|不",
+     "on": "お|にょ|い|うん|が/ぜ|ぜん|なん|し|ぜん|にょ|にん/く|どく|た|ふ",
+     "kun": "汝が意に於いて云何。是の善男子・善女人の功徳多しや不や。",
+     "kunKana": "なんじがこころにおいていかん。このぜんなんし・ぜんにょにんのくどくおおしやいなや。",
+     "en": "what do you think: is the merit of these good men and women great or not?\""
+    },
+    {
+     "chars": "無|尽|意|言/甚|多|世|尊/仏|言",
+     "on": "む|じん|に|ごん/じん|た|せ|そん/ぶつ|ごん",
+     "kun": "無尽意言さく、甚だ多し、世尊。仏言わく、",
+     "kunKana": "むじんいもうさく、はなはだおおし、せそん。ほとけのたまわく、",
+     "en": "Inexhaustible Mind said, \"Very great, World-Honoured One.\" The Buddha said:"
+    },
+    {
+     "chars": "若|復|有|人/受|持|観|世|音|菩|薩|名|号/乃|至|一|時|礼|拝|供|養/是|二|人|福/正|等|無|異/於|百|千|万|億|劫/不|可|窮|尽",
+     "on": "にゃく|ぶ|う|にん/じゅ|じ|かん|ぜ|おん|ぼ|さ|みょう|ごう/ない|し|いち|じ|らい|はい|く|よう/ぜ|に|にん|ぷく/しょう|とう|む|い/お|ひゃく|せん|まん|のっ|こう/ふ|か|ぐう|じん",
+     "kun": "若し復人有って観世音菩薩の名号を受持し、乃至一時も礼拝供養せん。是の二人の福、正等にして異なること無けん。百千万億劫に於いても窮め尽くすべからず。",
+     "kunKana": "もしまたひとあってかんぜおんぼさつのみょうごうをじゅじし、ないしいちじもらいはいくようせん。このににんのふく、しょうとうにしてことなることなけん。ひゃくせんまんのくこうにおいてもきわめつくすべからず。",
+     "en": "\"If another keeps Avalokiteshvara's name and bows and makes offerings even once, the merit of the two is exactly equal, inexhaustible through millions of kalpas."
+    },
+    {
+     "chars": "無|尽|意/受|持|観|世|音|菩|薩|名|号/得|如|是/無|量|無|辺|福|徳|之|利",
+     "on": "む|じん|に/じゅ|じ|かん|ぜ|おん|ぼ|さ|みょう|ごう/とく|にょ|ぜ/む|りょう|む|へん|ふく|とく|し|り",
+     "kun": "無尽意、観世音菩薩の名号を受持せば、是の如き無量無辺の福徳の利を得ん。",
+     "kunKana": "むじんい、かんぜおんぼさつのみょうごうをじゅじせば、かくのごときむりょうむへんのふくとくのりをえん。",
+     "en": "Inexhaustible Mind, keeping his name brings boundless blessings such as these.\""
+    },
+    {
+     "chars": "無|尽|意|菩|薩|白|仏|言/世|尊/観|世|音|菩|薩/云|何/遊|此|娑|婆|世|界/云|何/而|為|衆|生/説|法/方|便|之|力/其|事|云|何",
+     "on": "む|じん|に|ぼ|さ|びゃく|ぶつ|ごん/せ|そん/かん|ぜ|おん|ぼ|さ/うん|が/ゆう|し|しゃ|ば|せ|かい/うん|が/に|い|しゅ|じょう/せっ|ぽう/ほう|べん|し|りき/ご|じ|うん|が",
+     "kun": "無尽意菩薩、仏に白して言さく、世尊、観世音菩薩は云何してか此の娑婆世界に遊ぶ。云何してか衆生の為に法を説く。方便の力、其の事云何。",
+     "kunKana": "むじんいぼさつ、ほとけにもうしてもうさく、せそん、かんぜおんぼさつはいかにしてかこのしゃばせかいにあそぶ。いかにしてかしゅじょうのためにほうをとく。ほうべんのちから、そのこといかん。",
+     "en": "Inexhaustible Mind asked: \"World-Honoured One, how does Avalokiteshvara roam this Saha world? How does he teach beings? What is his power of skilful means?\""
+    },
+    {
+     "chars": "仏|告|無|尽|意|菩|薩/善|男|子/若|有|国|土|衆|生/応|以/仏|身/得|度|者/観|世|音|菩|薩/即|現|仏|身/而|為|説|法",
+     "on": "ぶつ|ごう|む|じん|に|ぼ|さ/ぜん|なん|し/にゃく|う|こく|ど|しゅ|じょう/おう|い/ぶっ|しん/とく|ど|しゃ/かん|ぜ|おん|ぼ|さ/そく|げん|ぶっ|しん/に|い|せっ|ぽう",
+     "kun": "仏、無尽意菩薩に告げたまわく、善男子、若し国土の衆生有って、応に仏身を以て得度すべき者には、観世音菩薩、即ち仏身を現じて為に法を説く。",
+     "kunKana": "ほとけ、むじんいぼさつにつげたまわく、ぜんなんし、もしこくどのしゅじょうあって、まさにぶっしんをもってとくどすべきものには、かんぜおんぼさつ、すなわちぶっしんをげんじてためにほうをとく。",
+     "en": "The Buddha said: \"Good man, to beings in any land who should be saved by a Buddha's body, Avalokiteshvara appears as a Buddha and teaches them."
+    },
+    {
+     "chars": "応|以/辟|支|仏|身/得|度|者/即|現|辟|支|仏|身/而|為|説|法/応|以/声|聞|身/得|度|者/即|現|声|聞|身/而|為|説|法",
+     "on": "おう|い/びゃく|し|ぶっ|しん/とく|ど|しゃ/そく|げん|びゃく|し|ぶっ|しん/に|い|せっ|ぽう/おう|い/しょう|もん|しん/とく|ど|しゃ/そく|げん|しょう|もん|しん/に|い|せっ|ぽう",
+     "kun": "応に辟支仏身を以て得度すべき者には、即ち辟支仏身を現じて為に法を説く。応に声聞身を以て得度すべき者には、即ち声聞身を現じて為に法を説く。",
+     "kunKana": "まさにびゃくしぶっしんをもってとくどすべきものには、すなわちびゃくしぶっしんをげんじてためにほうをとく。まさにしょうもんしんをもってとくどすべきものには、すなわちしょうもんしんをげんじてためにほうをとく。",
+     "en": "To those to be saved by a pratyekabuddha, he appears as one and teaches; to those by a hearer, as a hearer."
+    },
+    {
+     "chars": "応|以/梵|王|身/得|度|者/即|現|梵|王|身/而|為|説|法/応|以/帝|釈|身/得|度|者/即|現|帝|釈|身/而|為|説|法",
+     "on": "おう|い/ぼん|のう|しん/とく|ど|しゃ/そく|げん|ぼん|のう|しん/に|い|せっ|ぽう/おう|い/たい|しゃく|しん/とく|ど|しゃ/そく|げん|たい|しゃく|しん/に|い|せっ|ぽう",
+     "kun": "応に梵王身を以て得度すべき者には、即ち梵王身を現じて為に法を説く。応に帝釈身を以て得度すべき者には、即ち帝釈身を現じて為に法を説く。",
+     "kunKana": "まさにぼんのうしんをもってとくどすべきものには、すなわちぼんのうしんをげんじてためにほうをとく。まさにたいしゃくしんをもってとくどすべきものには、すなわちたいしゃくしんをげんじてためにほうをとく。",
+     "en": "To those to be saved by Brahma, he appears as Brahma; by Indra, as Indra."
+    },
+    {
+     "chars": "応|以/自|在|天|身/得|度|者/即|現|自|在|天|身/而|為|説|法/応|以/大|自|在|天|身/得|度|者/即|現|大|自|在|天|身/而|為|説|法",
+     "on": "おう|い/じ|ざい|てん|しん/とく|ど|しゃ/そく|げん|じ|ざい|てん|しん/に|い|せっ|ぽう/おう|い/だい|じ|ざい|てん|しん/とく|ど|しゃ/そく|げん|だい|じ|ざい|てん|しん/に|い|せっ|ぽう",
+     "kun": "応に自在天身を以て得度すべき者には、即ち自在天身を現じて為に法を説く。応に大自在天身を以て得度すべき者には、即ち大自在天身を現じて為に法を説く。",
+     "kunKana": "まさにじざいてんしんをもってとくどすべきものには、すなわちじざいてんしんをげんじてためにほうをとく。まさにだいじざいてんしんをもってとくどすべきものには、すなわちだいじざいてんしんをげんじてためにほうをとく。",
+     "en": "By the god Ishvara, as Ishvara; by Maheshvara, as Maheshvara."
+    },
+    {
+     "chars": "応|以/天|大|将|軍|身/得|度|者/即|現|天|大|将|軍|身/而|為|説|法/応|以/毘|沙|門|身/得|度|者/即|現|毘|沙|門|身/而|為|説|法",
+     "on": "おう|い/てん|だい|しょう|ぐん|しん/とく|ど|しゃ/そく|げん|てん|だい|しょう|ぐん|しん/に|い|せっ|ぽう/おう|い/び|しゃ|もん|しん/とく|ど|しゃ/そく|げん|び|しゃ|もん|しん/に|い|せっ|ぽう",
+     "kun": "応に天大将軍身を以て得度すべき者には、即ち天大将軍身を現じて為に法を説く。応に毘沙門身を以て得度すべき者には、即ち毘沙門身を現じて為に法を説く。",
+     "kunKana": "まさにてんだいしょうぐんしんをもってとくどすべきものには、すなわちてんだいしょうぐんしんをげんじてためにほうをとく。まさにびしゃもんしんをもってとくどすべきものには、すなわちびしゃもんしんをげんじてためにほうをとく。",
+     "en": "By a great heavenly general, as one; by Vaishravana, as Vaishravana."
+    },
+    {
+     "chars": "応|以/小|王|身/得|度|者/即|現|小|王|身/而|為|説|法/応|以/長|者|身/得|度|者/即|現|長|者|身/而|為|説|法",
+     "on": "おう|い/しょう|おう|しん/とく|ど|しゃ/そく|げん|しょう|おう|しん/に|い|せっ|ぽう/おう|い/ちょう|じゃ|しん/とく|ど|しゃ/そく|げん|ちょう|じゃ|しん/に|い|せっ|ぽう",
+     "kun": "応に小王身を以て得度すべき者には、即ち小王身を現じて為に法を説く。応に長者身を以て得度すべき者には、即ち長者身を現じて為に法を説く。",
+     "kunKana": "まさにしょうおうしんをもってとくどすべきものには、すなわちしょうおうしんをげんじてためにほうをとく。まさにちょうじゃしんをもってとくどすべきものには、すなわちちょうじゃしんをげんじてためにほうをとく。",
+     "en": "By a lesser king, as a king; by a man of wealth, as one."
+    },
+    {
+     "chars": "応|以/居|士|身/得|度|者/即|現|居|士|身/而|為|説|法/応|以/宰|官|身/得|度|者/即|現|宰|官|身/而|為|説|法",
+     "on": "おう|い/こ|じ|しん/とく|ど|しゃ/そく|げん|こ|じ|しん/に|い|せっ|ぽう/おう|い/さい|かん|しん/とく|ど|しゃ/そく|げん|さい|かん|しん/に|い|せっ|ぽう",
+     "kun": "応に居士身を以て得度すべき者には、即ち居士身を現じて為に法を説く。応に宰官身を以て得度すべき者には、即ち宰官身を現じて為に法を説く。",
+     "kunKana": "まさにこじしんをもってとくどすべきものには、すなわちこじしんをげんじてためにほうをとく。まさにさいかんしんをもってとくどすべきものには、すなわちさいかんしんをげんじてためにほうをとく。",
+     "en": "By a householder, as a householder; by an official, as an official."
+    },
+    {
+     "chars": "応|以/婆|羅|門|身/得|度|者/即|現|婆|羅|門|身/而|為|説|法/応|以/比|丘|比|丘|尼|優|婆|塞|優|婆|夷|身/得|度|者/即|現|比|丘|比|丘|尼|優|婆|塞|優|婆|夷|身/而|為|説|法",
+     "on": "おう|い/ば|ら|もん|しん/とく|ど|しゃ/そく|げん|ば|ら|もん|しん/に|い|せっ|ぽう/おう|い/び|く|び|く|に|う|ば|そく|う|ば|い|しん/とく|ど|しゃ/そく|げん|び|く|び|く|に|う|ば|そく|う|ば|い|しん/に|い|せっ|ぽう",
+     "kun": "応に婆羅門身を以て得度すべき者には、即ち婆羅門身を現じて為に法を説く。応に比丘・比丘尼・優婆塞・優婆夷身を以て得度すべき者には、即ち比丘・比丘尼・優婆塞・優婆夷身を現じて為に法を説く。",
+     "kunKana": "まさにばらもんしんをもってとくどすべきものには、すなわちばらもんしんをげんじてためにほうをとく。まさにびく・びくに・うばそく・うばいしんをもってとくどすべきものには、すなわちびく・びくに・うばそく・うばいしんをげんじてためにほうをとく。",
+     "en": "By a brahmin, as a brahmin; by a monk, nun, layman or laywoman, as one of them."
+    },
+    {
+     "chars": "応|以/長|者|居|士|宰|官|婆|羅|門/婦|女|身/得|度|者/即|現|婦|女|身/而|為|説|法",
+     "on": "おう|い/ちょう|じゃ|こ|じ|さい|かん|ば|ら|もん/ぶ|にょ|しん/とく|ど|しゃ/そく|げん|ぶ|にょ|しん/に|い|せっ|ぽう",
+     "kun": "応に長者・居士・宰官・婆羅門の婦女身を以て得度すべき者には、即ち婦女身を現じて為に法を説く。",
+     "kunKana": "まさにちょうじゃ・こじ・さいかん・ばらもんのふにょしんをもってとくどすべきものには、すなわちふにょしんをげんじてためにほうをとく。",
+     "en": "To those to be saved as the wife of a man of wealth, householder, official or brahmin, he appears as such a woman."
+    },
+    {
+     "chars": "応|以/童|男|童|女|身/得|度|者/即|現|童|男|童|女|身/而|為|説|法",
+     "on": "おう|い/どう|なん|どう|にょ|しん/とく|ど|しゃ/そく|げん|どう|なん|どう|にょ|しん/に|い|せっ|ぽう",
+     "kun": "応に童男童女身を以て得度すべき者には、即ち童男童女身を現じて為に法を説く。",
+     "kunKana": "まさにどうなんどうにょしんをもってとくどすべきものには、すなわちどうなんどうにょしんをげんじてためにほうをとく。",
+     "en": "To those to be saved by a boy or a girl, he appears as a boy or a girl."
+    },
+    {
+     "chars": "応|以/天|龍|夜|叉|乾|闥|婆|阿|修|羅/迦|楼|羅|緊|那|羅|摩|睺|羅|伽/人|非|人|等|身/得|度|者/即|皆|現|之/而|為|説|法",
+     "on": "おう|い/てん|りゅう|や|しゃ|げん|だつ|ば|あ|しゅ|ら/か|る|ら|きん|な|ら|ま|ご|ら|か/にん|ぴ|にん|とう|しん/とく|ど|しゃ/そく|かい|げん|し/に|い|せっ|ぽう",
+     "kun": "応に天・龍・夜叉・乾闥婆・阿修羅・迦楼羅・緊那羅・摩睺羅伽・人非人等の身を以て得度すべき者には、即ち皆之を現じて為に法を説く。",
+     "kunKana": "まさにてん・りゅう・やしゃ・けんだつば・あしゅら・かるら・きんなら・まごらか・にんぴにんとうのしんをもってとくどすべきものには、すなわちみなこれをげんじてためにほうをとく。",
+     "en": "To those to be saved by gods, dragons, yakshas, gandharvas, asuras, garudas, kinnaras, mahoragas, humans and non-humans, he appears as each of them."
+    },
+    {
+     "chars": "応|以/執|金|剛|神/得|度|者/即|現|執|金|剛|神/而|為|説|法",
+     "on": "おう|い/しゅう|こん|ごう|じん/とく|ど|しゃ/そく|げん|しゅう|こん|ごう|じん/に|い|せっ|ぽう",
+     "kun": "応に執金剛神を以て得度すべき者には、即ち執金剛神を現じて為に法を説く。",
+     "kunKana": "まさにしゅうこんごうじんをもってとくどすべきものには、すなわちしゅうこんごうじんをげんじてためにほうをとく。",
+     "en": "To those to be saved by the vajra-bearing guardian, he appears as the guardian and teaches them."
+    },
+    {
+     "chars": "無|尽|意/是|観|世|音|菩|薩/成|就|如|是|功|徳/以|種|種|形/遊|諸|国|土/度|脱|衆|生",
+     "on": "む|じん|に/ぜ|かん|ぜ|おん|ぼ|さ/じょう|じゅ|にょ|ぜ|く|どく/い|しゅ|じゅ|ぎょう/ゆう|しょ|こく|ど/ど|だつ|しゅ|じょう",
+     "kun": "無尽意、是の観世音菩薩は是の如きの功徳を成就して、種種の形を以て諸の国土に遊び、衆生を度脱す。",
+     "kunKana": "むじんい、このかんぜおんぼさつはかくのごときのくどくをじょうじゅして、しゅじゅのかたちをもってもろもろのこくどにあそび、しゅじょうをどだつす。",
+     "en": "Inexhaustible Mind, Avalokiteshvara perfects such virtue, roams all lands in many forms and frees beings."
+    },
+    {
+     "chars": "是|故|汝|等/応|当|一|心/供|養|観|世|音|菩|薩",
+     "on": "ぜ|こ|にょ|とう/おう|とう|いっ|しん/く|よう|かん|ぜ|おん|ぼ|さ",
+     "kun": "是の故に汝等、応当に一心に観世音菩薩を供養すべし。",
+     "kunKana": "このゆえになんだち、まさにいっしんにかんぜおんぼさつをくようすべし。",
+     "en": "Therefore make offerings to him with one mind."
+    },
+    {
+     "chars": "是|観|世|音|菩|薩|摩|訶|薩/於|怖|畏|急|難|之|中/能|施|無|畏/是|故|此|娑|婆|世|界/皆|号|之|為|施|無|畏|者",
+     "on": "ぜ|かん|ぜ|おん|ぼ|さ|ま|か|さつ/お|ふ|い|きゅう|なん|し|ちゅう/のう|せ|む|い/ぜ|こ|し|しゃ|ば|せ|かい/かい|ごう|し|い|せ|む|い|しゃ",
+     "kun": "是の観世音菩薩摩訶薩は、怖畏急難の中に於いて能く無畏を施す。是の故に此の娑婆世界に、皆之を号して施無畏者と為す。",
+     "kunKana": "このかんぜおんぼさつまかさつは、ふいきゅうなんのなかにおいてよくむいをせす。このゆえにこのしゃばせかいに、みなこれをごうしてせむいしゃとなす。",
+     "en": "In fear and sudden danger he gives fearlessness; so in this Saha world all call him the Giver of Fearlessness.\""
+    },
+    {
+     "chars": "無|尽|意|菩|薩|白|仏|言/世|尊/我|今|当|供|養/観|世|音|菩|薩/即|解|頸/衆|宝|珠|瓔|珞/価|直|百|千|両|金/而|以|与|之",
+     "on": "む|じん|に|ぼ|さ|びゃく|ぶつ|ごん/せ|そん/が|こん|とう|く|よう/かん|ぜ|おん|ぼ|さ/そく|げ|きょう/しゅ|ほう|しゅ|よう|らく/げ|じき|ひゃく|せん|りょう|ごん/に|い|よ|し",
+     "kun": "無尽意菩薩、仏に白して言さく、世尊、我今当に観世音菩薩を供養すべし。即ち頸の衆宝珠の瓔珞の、価直百千両金なるを解いて、以て之を与えて、",
+     "kunKana": "むじんいぼさつ、ほとけにもうしてもうさく、せそん、われいままさにかんぜおんぼさつをくようすべし。すなわちくびのしゅうほうじゅのようらくの、あたいひゃくせんりょうこんなるをといて、もってこれをあたえて、",
+     "en": "Inexhaustible Mind said, \"World-Honoured One, I will now make an offering to Avalokiteshvara,\" and untying from his neck a necklace of jewels worth hundreds of thousands in gold, he gave it to him,"
+    },
+    {
+     "chars": "作|是|言/仁|者|受|此/法|施|珍|宝|瓔|珞/時|観|世|音|菩|薩/不|肯|受|之",
+     "on": "さ|ぜ|ごん/にん|じゃ|じゅ|し/ほっ|せ|ちん|ぼう|よう|らく/じ|かん|ぜ|おん|ぼ|さ/ふ|こう|じゅ|し",
+     "kun": "是の言を作さく、仁者、此の法施の珍宝の瓔珞を受けたまえ。時に観世音菩薩、肯えて之を受けたまわず。",
+     "kunKana": "このことばをなさく、じんしゃ、このほうせのちんぽうのようらくをうけたまえ。ときにかんぜおんぼさつ、あえてこれをうけたまわず。",
+     "en": "saying, \"Kind one, accept this jewelled necklace as a gift of the Dharma.\" But Avalokiteshvara would not accept it."
+    },
+    {
+     "chars": "無|尽|意/復|白|観|世|音|菩|薩|言/仁|者|愍|我|等|故/受|此|瓔|珞",
+     "on": "む|じん|に/ぶ|びゃく|かん|ぜ|おん|ぼ|さ|ごん/にん|じゃ|みん|が|とう|こ/じゅ|し|よう|らく",
+     "kun": "無尽意、復観世音菩薩に白して言さく、仁者、我等を愍むが故に此の瓔珞を受けたまえ。",
+     "kunKana": "むじんい、またかんぜおんぼさつにもうしてもうさく、じんしゃ、われらをあわれむがゆえにこのようらくをうけたまえ。",
+     "en": "Again he said: \"Kind one, out of compassion for us, accept this necklace.\""
+    },
+    {
+     "chars": "爾|時|仏|告|観|世|音|菩|薩/当|愍|此|無|尽|意|菩|薩|及|四|衆/天|龍|夜|叉|乾|闥|婆/阿|修|羅|迦|楼|羅|緊|那|羅/摩|睺|羅|伽|人|非|人|等|故/受|是|瓔|珞",
+     "on": "に|じ|ぶつ|ごう|かん|ぜ|おん|ぼ|さ/とう|みん|し|む|じん|に|ぼ|さ|ぎゅう|し|しゅう/てん|りゅう|や|しゃ|げん|だつ|ば/あ|しゅ|ら|か|る|ら|きん|な|ら/ま|ご|ら|か|にん|ぴ|にん|とう|こ/じゅ|ぜ|よう|らく",
+     "kun": "爾の時に仏、観世音菩薩に告げたまわく、当に此の無尽意菩薩及び四衆・天・龍・夜叉・乾闥婆・阿修羅・迦楼羅・緊那羅・摩睺羅伽・人非人等を愍むが故に、是の瓔珞を受くべし。",
+     "kunKana": "そのときにほとけ、かんぜおんぼさつにつげたまわく、まさにこのむじんいぼさつおよびししゅ・てん・りゅう・やしゃ・けんだつば・あしゅら・かるら・きんなら・まごらか・にんぴにんとうをあわれむがゆえに、このようらくをうくべし。",
+     "en": "Then the Buddha told Avalokiteshvara: \"Out of compassion for Inexhaustible Mind, the fourfold assembly, gods, dragons and all beings, accept this necklace.\""
+    },
+    {
+     "chars": "即|時|観|世|音|菩|薩/愍|諸|四|衆/及|於|天|龍|人|非|人|等/受|其|瓔|珞",
+     "on": "そく|じ|かん|ぜ|おん|ぼ|さ/みん|しょ|し|しゅう/ぎゅう|お|てん|りゅう|にん|ぴ|にん|とう/じゅ|ご|よう|らく",
+     "kun": "即時に観世音菩薩、諸の四衆及び天・龍・人非人等を愍んで其の瓔珞を受け、",
+     "kunKana": "そくじにかんぜおんぼさつ、もろもろのししゅおよびてん・りゅう・にんぴにんとうをあわれんでそのようらくをうけ、",
+     "en": "At once, out of compassion for them all, Avalokiteshvara accepted the necklace,"
+    },
+    {
+     "chars": "分|作|二|分/一|分|奉/釈|迦|牟|尼|仏/一|分|奉/多|宝|仏|塔",
+     "on": "ぶん|さ|に|ぶん/いち|ぶん|ぶ/しゃ|か|む|に|ぶつ/いち|ぶん|ぶ/た|ほう|ぶっ|とう",
+     "kun": "分って二分と作して、一分は釈迦牟尼仏に奉り、一分は多宝仏塔に奉る。",
+     "kunKana": "わかってにぶんとなして、いちぶんはしゃかむにぶつにたてまつり、いちぶんはたほうぶっとうにたてまつる。",
+     "en": "divided it in two, and offered one half to Shakyamuni Buddha and the other to the stupa of the Buddha Many Treasures."
+    },
+    {
+     "chars": "無|尽|意/観|世|音|菩|薩/有|如|是|自|在|神|力/遊|於|娑|婆|世|界",
+     "on": "む|じん|に/かん|ぜ|おん|ぼ|さ/う|にょ|ぜ|じ|ざい|じん|りき/ゆう|お|しゃ|ば|せ|かい",
+     "kun": "無尽意、観世音菩薩は是の如きの自在神力有って娑婆世界に遊ぶ。",
+     "kunKana": "むじんい、かんぜおんぼさつはかくのごときのじざいじんりきあってしゃばせかいにあそぶ。",
+     "en": "\"Inexhaustible Mind, with such free and wondrous power Avalokiteshvara roams the Saha world.\""
+    },
+    {
+     "chars": "爾|時|無|尽|意|菩|薩/以|偈|問|曰",
+     "on": "に|じ|む|じん|に|ぼ|さ/い|げ|もん|わつ",
+     "kun": "爾の時に無尽意菩薩、偈を以て問うて曰く、",
+     "kunKana": "そのときにむじんいぼさつ、げをもってとうていわく、",
+     "en": "Then Inexhaustible Mind asked in verse:"
+    },
+    {
+     "chars": "世|尊|妙|相|具/我|今|重|問|彼/仏|子|何|因|縁/名|為|観|世|音",
+     "on": "せ|そん|みょう|そう|ぐ/が|こん|じゅう|もん|ぴ/ぶっ|し|が|いん|ねん/みょう|い|かん|ぜ|おん",
+     "kun": "世尊は妙相具わりたまえり。我今重ねて彼を問いたてまつる。仏子何の因縁あってか、名づけて観世音と為す。",
+     "kunKana": "せそんはみょうそうそなわりたまえり。われいまかさねてかれをといたてまつる。ぶっしなんのいんねんあってか、なづけてかんぜおんとなす。",
+     "en": "World-Honoured One, perfect in wondrous marks, I ask again: for what reason is this child of the Buddha called Kanzeon?"
+    },
+    {
+     "chars": "具|足|妙|相|尊/偈|答|無|尽|意/汝|聴|観|音|行/善|応|諸|方|所",
+     "on": "ぐ|そく|みょう|そう|そん/げ|とう|む|じん|に/にょ|ちょう|かん|のん|ぎょう/ぜん|のう|しょ|ほう|じょ",
+     "kun": "妙相具足の尊、偈をもって無尽意に答えたまわく、汝観音の行の、善く諸の方所に応ずるを聴け。",
+     "kunKana": "みょうそうぐそくのそん、げをもってむじんいにこたえたまわく、なんじかんのんのぎょうの、よくもろもろのほうしょにおうずるをきけ。",
+     "en": "The Honoured One, perfect in marks, answered in verse: Hear of Kannon's practice, answering well in every place."
+    },
+    {
+     "chars": "弘|誓|深|如|海/歴|劫|不|思|議/侍|多|千|億|仏/発|大|清|浄|願",
+     "on": "ぐ|ぜい|じん|にょ|かい/りゃっ|こう|ふ|し|ぎ/じ|た|せん|のく|ぶつ/ほつ|だい|しょう|じょう|がん",
+     "kun": "弘誓の深きこと海の如し。劫を歴とも思議せじ。多千億の仏に侍えて、大清浄の願を発せり。",
+     "kunKana": "ぐぜいのふかきことうみのごとし。こうをふともしぎせじ。たせんのくのほとけにつかえて、だいしょうじょうのがんをおこせり。",
+     "en": "His vast vow is deep as the sea, beyond thought through kalpas; serving many thousand million Buddhas, he made a great pure vow."
+    },
+    {
+     "chars": "我|為|汝|略|説/聞|名|及|見|身/心|念|不|空|過/能|滅|諸|有|苦",
+     "on": "が|い|にょ|りゃく|せつ/もん|みょう|ぎゅう|けん|しん/しん|ねん|ふ|くう|か/のう|めつ|しょ|う|く",
+     "kun": "我汝が為に略して説かん。名を聞き及び身を見、心に念じて空しく過ごさざれば、能く諸有の苦を滅す。",
+     "kunKana": "われなんじがためにりゃくしてとかん。なをききおよびみをみ、こころにねんじてむなしくすごさざれば、よくしょうのくをめっす。",
+     "en": "I tell it briefly: hearing his name, seeing his form, keeping him in mind not in vain, ends the suffering of all existence."
+    },
+    {
+     "chars": "仮|使|興|害|意/推|落|大|火|坑/念|彼|観|音|力/火|坑|変|成|池",
+     "on": "け|し|こう|がい|い/すい|らく|だい|か|きょう/ねん|ぴ|かん|のん|りき/か|きょう|へん|じょう|ち",
+     "kun": "仮使害意を興して大火坑に推し落とされんに、彼の観音の力を念ぜば、火坑変じて池と成らん。",
+     "kunKana": "たといがいいをおこしてだいかきょうにおしおとされんに、かのかんのんのちからをねんぜば、かきょうへんじていけとならん。",
+     "en": "If someone with harmful intent pushes you into a pit of fire, think on Kannon's power and the fire pit becomes a pond."
+    },
+    {
+     "chars": "或|漂|流|巨|海/龍|魚|諸|鬼|難/念|彼|観|音|力/波|浪|不|能|没",
+     "on": "わく|ひょう|る|こ|かい/りゅう|ぎょ|しょ|き|なん/ねん|ぴ|かん|のん|りき/は|ろう|ふ|のう|もつ",
+     "kun": "或いは巨海に漂流して龍魚諸鬼の難あらんに、彼の観音の力を念ぜば、波浪も没すること能わじ。",
+     "kunKana": "あるいはこかいにひょうるしてりゅうぎょしょきのなんあらんに、かのかんのんのちからをねんぜば、はろうもぼっすることあたわじ。",
+     "en": "Adrift on the vast sea among dragons, fish and demons, think on Kannon's power and the waves cannot drown you."
+    },
+    {
+     "chars": "或|在|須|弥|峰/為|人|所|推|堕/念|彼|観|音|力/如|日|虚|空|住",
+     "on": "わく|ざい|しゅ|み|ぶ/い|にん|しょ|すい|だ/ねん|ぴ|かん|のん|りき/にょ|にち|こ|くう|じゅう",
+     "kun": "或いは須弥の峰に在って人に推し堕とされんに、彼の観音の力を念ぜば、日の如くにして虚空に住せん。",
+     "kunKana": "あるいはしゅみのみねにあってひとにおしおとされんに、かのかんのんのちからをねんぜば、ひのごとくにしてこくうにじゅうせん。",
+     "en": "Pushed from the peak of Mount Sumeru, think on Kannon's power and you stay in the sky like the sun."
+    },
+    {
+     "chars": "或|被|悪|人|逐/堕|落|金|剛|山/念|彼|観|音|力/不|能|損|一|毛",
+     "on": "わく|ひ|あく|にん|ちく/だ|らく|こん|ごう|せん/ねん|ぴ|かん|のん|りき/ふ|のう|そん|いち|もう",
+     "kun": "或いは悪人に逐われて金剛山より堕落せんに、彼の観音の力を念ぜば、一毛をも損すること能わじ。",
+     "kunKana": "あるいはあくにんにおわれてこんごうせんよりだらくせんに、かのかんのんのちからをねんぜば、いちもうをもそんずることあたわじ。",
+     "en": "Chased by evil men and falling from the Diamond Mountain, think on Kannon's power and not a hair is harmed."
+    },
+    {
+     "chars": "或|値|怨|賊|繞/各|執|刀|加|害/念|彼|観|音|力/咸|即|起|慈|心",
+     "on": "わく|ち|おん|ぞく|にょう/かく|しゅう|とう|か|がい/ねん|ぴ|かん|のん|りき/げん|そく|き|じ|しん",
+     "kun": "或いは怨賊の繞みて各刀を執って害を加うるに値わんに、彼の観音の力を念ぜば、咸く即ち慈心を起こさん。",
+     "kunKana": "あるいはおんぞくのかこみておのおのかたなをとってがいをくわうるにあわんに、かのかんのんのちからをねんぜば、ことごとくすなわちじしんをおこさん。",
+     "en": "Surrounded by bandits, each raising a sword, think on Kannon's power and every heart turns to kindness."
+    },
+    {
+     "chars": "或|遭|王|難|苦/臨|刑|欲|寿|終/念|彼|観|音|力/刀|尋|段|段|壊",
+     "on": "わく|そう|おう|なん|く/りん|ぎょう|よく|じゅ|しゅう/ねん|ぴ|かん|のん|りき/とう|じん|だん|だん|え",
+     "kun": "或いは王難の苦に遭うて刑せらるるに臨んで寿終わらんと欲せんに、彼の観音の力を念ぜば、刀尋いで段段に壊れなん。",
+     "kunKana": "あるいはおうなんのくにおうてぎょうせらるるにのぞんでいのちおわらんとほっせんに、かのかんのんのちからをねんぜば、かたなついでだんだんにおれなん。",
+     "en": "Condemned by the king and about to be executed, think on Kannon's power and the sword breaks in pieces."
+    },
+    {
+     "chars": "或|囚|禁|枷|鎖/手|足|被|杻|械/念|彼|観|音|力/釈|然|得|解|脱",
+     "on": "わく|しゅう|きん|か|さ/しゅ|そく|ひ|ちゅう|かい/ねん|ぴ|かん|のん|りき/しゃく|ねん|とく|げ|だつ",
+     "kun": "或いは枷鎖に囚禁せられて手足に杻械を被らんに、彼の観音の力を念ぜば、釈然として解脱することを得ん。",
+     "kunKana": "あるいはかさにしゅうきんせられてしゅそくにちゅうかいをこうむらんに、かのかんのんのちからをねんぜば、しゃくねんとしてげだつすることをえん。",
+     "en": "Imprisoned in chains, hands and feet in fetters, think on Kannon's power and you are freed."
+    },
+    {
+     "chars": "呪|詛|諸|毒|薬/所|欲|害|身|者/念|彼|観|音|力/還|著|於|本|人",
+     "on": "しゅ|そ|しょ|どく|やく/しょ|よく|がい|しん|しゃ/ねん|ぴ|かん|のん|りき/げん|じゃく|お|ほん|にん",
+     "kun": "呪詛諸の毒薬に身を害せんと欲せられん者、彼の観音の力を念ぜば、還って本人に著きなん。",
+     "kunKana": "じゅそもろもろのどくやくにみをがいせんとほっせられんもの、かのかんのんのちからをねんぜば、かえってほんにんにつきなん。",
+     "en": "When curses and poisons are aimed at you, think on Kannon's power and they return to the one who sent them."
+    },
+    {
+     "chars": "或|遇|悪|羅|刹/毒|龍|諸|鬼|等/念|彼|観|音|力/時|悉|不|敢|害",
+     "on": "わく|ぐう|あく|ら|せつ/どく|りゅう|しょ|き|とう/ねん|ぴ|かん|のん|りき/じ|しつ|ふ|かん|がい",
+     "kun": "或いは悪羅刹・毒龍・諸鬼等に遇わんに、彼の観音の力を念ぜば、時に悉く敢えて害せじ。",
+     "kunKana": "あるいはあくらせつ・どくりゅう・しょきとうにあわんに、かのかんのんのちからをねんぜば、ときにことごとくあえてがいせじ。",
+     "en": "Meeting evil rakshasas, poisonous dragons and demons, think on Kannon's power and none dare harm you."
+    },
+    {
+     "chars": "若|悪|獣|囲|繞/利|牙|爪|可|怖/念|彼|観|音|力/疾|走|無|辺|方",
+     "on": "にゃく|あく|じゅう|い|にょう/り|げ|そう|か|ふ/ねん|ぴ|かん|のん|りき/しっ|そう|む|へん|ぼう",
+     "kun": "若しは悪獣囲繞して利牙爪の怖るべきに、彼の観音の力を念ぜば、疾く無辺の方に走りなん。",
+     "kunKana": "もしはあくじゅういにょうしてりげそうのおそるべきに、かのかんのんのちからをねんぜば、とくむへんのほうにはしりなん。",
+     "en": "Ringed by fierce beasts with fearful fangs and claws, think on Kannon's power and they flee far away."
+    },
+    {
+     "chars": "蚖|蛇|及|蝮|蝎/気|毒|煙|火|燃/念|彼|観|音|力/尋|声|自|回|去",
+     "on": "がん|じゃ|ぎゅう|ぶっ|かつ/け|どく|えん|か|ねん/ねん|ぴ|かん|のん|りき/じん|しょう|じ|え|こ",
+     "kun": "蚖蛇及び蝮蝎、気毒煙火の燃ゆるがごとくならんに、彼の観音の力を念ぜば、声に尋いで自ら回り去らん。",
+     "kunKana": "がんじゃおよびふくかつ、けどくえんかのもゆるがごとくならんに、かのかんのんのちからをねんぜば、こえについでみずからめぐりさらん。",
+     "en": "Snakes, vipers and scorpions breathing poison like burning smoke: think on Kannon's power and at the sound they turn away."
+    },
+    {
+     "chars": "雲|雷|鼓|掣|電/降|雹|澍|大|雨/念|彼|観|音|力/応|時|得|消|散",
+     "on": "うん|らい|く|せい|でん/ごう|ばく|じゅ|だい|う/ねん|ぴ|かん|のん|りき/おう|じ|とく|しょう|さん",
+     "kun": "雲雷鼓掣電、降雹澍大雨せんに、彼の観音の力を念ぜば、時に応じて消散することを得ん。",
+     "kunKana": "うんらいくせいでん、ごうばくじゅだいうせんに、かのかんのんのちからをねんぜば、ときにおうじてしょうさんすることをえん。",
+     "en": "Thunderclouds and lightning, hail and pouring rain: think on Kannon's power and they clear at once."
+    },
+    {
+     "chars": "衆|生|被|困|厄/無|量|苦|逼|身/観|音|妙|智|力/能|救|世|間|苦",
+     "on": "しゅ|じょう|ひ|こん|やく/む|りょう|く|ひっ|しん/かん|のん|みょう|ち|りき/のう|ぐ|せ|けん|く",
+     "kun": "衆生困厄を被って無量の苦身を逼めんに、観音妙智の力、能く世間の苦を救う。",
+     "kunKana": "しゅじょうこんやくをこうむってむりょうのくみをせめんに、かんのんみょうちのちから、よくせけんのくをすくう。",
+     "en": "When beings are in distress, pressed by countless sufferings, Kannon's wondrous wisdom saves the world from pain."
+    },
+    {
+     "chars": "具|足|神|通|力/広|修|智|方|便/十|方|諸|国|土/無|刹|不|現|身",
+     "on": "ぐ|そく|じん|ずう|りき/こう|しゅう|ち|ほう|べん/じっ|ぽう|しょ|こく|ど/む|せつ|ふ|げん|しん",
+     "kun": "神通力を具足し、広く智の方便を修して、十方の諸の国土に、刹として身を現ぜざること無し。",
+     "kunKana": "じんずうりきをぐそくし、ひろくちのほうべんをしゅして、じっぽうのもろもろのこくどに、せつとしてみをげんぜざることなし。",
+     "en": "Complete in supernatural power, widely skilled in wise means, there is no land in the ten directions where he does not appear."
+    },
+    {
+     "chars": "種|種|諸|悪|趣/地|獄|鬼|畜|生/生|老|病|死|苦/以|漸|悉|令|滅",
+     "on": "しゅ|じゅ|しょ|あく|しゅ/じ|ごく|き|ちく|しょう/しょう|ろう|びょう|し|く/い|ぜん|しつ|りょう|めつ",
+     "kun": "種種の諸の悪趣、地獄・鬼・畜生、生老病死の苦、漸を以て悉く滅せしむ。",
+     "kunKana": "しゅじゅのもろもろのあくしゅ、じごく・き・ちくしょう、しょうろうびょうしのく、ぜんをもってことごとくめっせしむ。",
+     "en": "The evil paths, hell, hungry ghosts and beasts, the pains of birth, age, sickness and death: little by little he ends them all."
+    },
+    {
+     "chars": "真|観|清|浄|観/広|大|智|慧|観/悲|観|及|慈|観/常|願|常|瞻|仰",
+     "on": "しん|かん|しょう|じょう|かん/こう|だい|ち|え|かん/ひ|かん|ぎゅう|じ|かん/じょう|がん|じょう|せん|ごう",
+     "kun": "真観清浄観、広大智慧観、悲観及び慈観あり、常に願い常に瞻仰すべし。",
+     "kunKana": "しんかんしょうじょうかん、こうだいちえかん、ひかんおよびじかんあり、つねにねがいつねにせんごうすべし。",
+     "en": "True gaze, pure gaze, gaze of vast wisdom, gaze of compassion and of kindness: always pray to him, always look up to him."
+    },
+    {
+     "chars": "無|垢|清|浄|光/慧|日|破|諸|闇/能|伏|災|風|火/普|明|照|世|間",
+     "on": "む|く|しょう|じょう|こう/え|にち|は|しょう|あん/のう|ぶく|さい|ふう|か/ふ|みょう|しょう|せ|けん",
+     "kun": "無垢清浄の光あって、慧日諸の闇を破し、能く災の風火を伏して、普く明らかに世間を照らす。",
+     "kunKana": "むくしょうじょうのひかりあって、えにちもろもろのやみをはし、よくわざわいのふうかをふくして、あまねくあきらかにせけんをてらす。",
+     "en": "Spotless pure light, a sun of wisdom breaking every darkness, quells the winds and fires of disaster and lights the whole world."
+    },
+    {
+     "chars": "悲|体|戒|雷|震/慈|意|妙|大|雲/澍|甘|露|法|雨/滅|除|煩|悩|燄",
+     "on": "ひ|たい|かい|らい|しん/じ|い|みょう|だい|うん/じゅ|かん|ろ|ほう|う/めつ|じょ|ぼん|のう|えん",
+     "kun": "悲体の戒は雷のごとく震い、慈意の妙は大雲のごとし。甘露の法雨を澍ぎ、煩悩の燄を滅除す。",
+     "kunKana": "ひたいのかいはいかずちのごとくふるい、じいのみょうはだいうんのごとし。かんろのほううをそそぎ、ぼんのうのほのおをめつじょす。",
+     "en": "His compassionate precepts roll like thunder, his kind mind is a great cloud; he pours the sweet Dharma rain and puts out the flames of passion."
+    },
+    {
+     "chars": "諍|訟|経|官|処/怖|畏|軍|陣|中/念|彼|観|音|力/衆|怨|悉|退|散",
+     "on": "じょう|しょう|きょう|かん|しょ/ふ|い|ぐん|じん|ちゅう/ねん|ぴ|かん|のん|りき/しゅ|おん|しつ|たい|さん",
+     "kun": "諍訟して官処を経、軍陣の中に怖畏せんに、彼の観音の力を念ぜば、衆の怨悉く退散せん。",
+     "kunKana": "じょうしょうしてかんじょをへ、ぐんじんのなかにふいせんに、かのかんのんのちからをねんぜば、もろもろのあだことごとくたいさんせん。",
+     "en": "In lawsuits before officials or in fear amid battle, think on Kannon's power and all enemies withdraw."
+    },
+    {
+     "chars": "妙|音|観|世|音/梵|音|海|潮|音/勝|彼|世|間|音/是|故|須|常|念",
+     "on": "みょう|おん|かん|ぜ|おん/ぼん|おん|かい|ちょう|おん/しょう|ひ|せ|けん|のん/ぜ|こ|しゅ|じょう|ねん",
+     "kun": "妙音観世音、梵音海潮音、彼の世間の音に勝れたり。是の故に須らく常に念ずべし。",
+     "kunKana": "みょうおんかんぜおん、ぼんのんかいちょうおん、かのせけんのおんにすぐれたり。このゆえにすべからくつねにねんずべし。",
+     "en": "Wondrous sound, the sound that perceives the world, Brahma's sound, the sound of the tide, surpass all worldly sounds: so always keep him in mind."
+    },
+    {
+     "chars": "念|念|勿|生|疑/観|世|音|浄|聖/於|苦|悩|死|厄/能|為|作|依|怙",
+     "on": "ねん|ねん|もっ|しょう|ぎ/かん|ぜ|おん|じょう|しょう/お|く|のう|し|やく/のう|い|さ|え|こ",
+     "kun": "念念に疑を生ずること勿れ。観世音浄聖は、苦悩死厄に於いて、能く為に依怙と作れり。",
+     "kunKana": "ねんねんにうたがいをしょうずることなかれ。かんぜおんじょうしょうは、くのうしやくにおいて、よくためにえことなれり。",
+     "en": "Thought after thought, have no doubt: Kanzeon, the pure sage, is a refuge in pain, trouble, death and disaster."
+    },
+    {
+     "chars": "具|一|切|功|徳/慈|眼|視|衆|生/福|聚|海|無|量/是|故|応|頂|礼",
+     "on": "ぐ|いっ|さい|く|どく/じ|げん|し|しゅ|じょう/ふく|じゅ|かい|む|りょう/ぜ|こ|おう|ちょう|らい",
+     "kun": "一切の功徳を具して、慈眼をもって衆生を視る。福聚の海無量なり。是の故に応に頂礼すべし。",
+     "kunKana": "いっさいのくどくをぐして、じげんをもってしゅじょうをみる。ふくじゅのうみむりょうなり。このゆえにまさにちょうらいすべし。",
+     "en": "Complete in every virtue, he looks on beings with eyes of compassion; his sea of blessings is boundless. Therefore bow to him."
+    },
+    {
+     "chars": "爾|時|持|地|菩|薩/即|従|座|起/前|白|仏|言/世|尊/若|有|衆|生/聞|是|観|世|音|菩|薩|品/自|在|之|業/普|門|示|現/神|通|力|者",
+     "on": "に|じ|じ|じ|ぼ|さ/そく|じゅう|ざ|き/ぜん|びゃく|ぶつ|ごん/せ|そん/にゃく|う|しゅ|じょう/もん|ぜ|かん|ぜ|おん|ぼ|さ|ほん/じ|ざい|し|ごう/ふ|もん|じ|げん/じん|ずう|りき|しゃ",
+     "kun": "爾の時に持地菩薩、即ち座より起って、前んで仏に白して言さく、世尊、若し衆生有って、是の観世音菩薩品の自在の業、普門示現の神通力を聞かん者は、",
+     "kunKana": "そのときにじじぼさつ、すなわちざよりたって、すすんでほとけにもうしてもうさく、せそん、もししゅじょうあって、このかんぜおんぼさつほんのじざいのごう、ふもんじげんのじんずうりきをきかんものは、",
+     "en": "Then the bodhisattva Holder of the Earth rose and said: \"World-Honoured One, whoever hears of the free deeds in this Avalokiteshvara chapter, his power of appearing through the universal gate,"
+    },
+    {
+     "chars": "当|知|是|人/功|徳|不|少",
+     "on": "とう|ち|ぜ|にん/く|どく|ふ|しょう",
+     "kun": "当に知るべし、是の人の功徳少なからじ。",
+     "kunKana": "まさにしるべし、このひとのくどくすくなからじ。",
+     "en": "know that their merit is not small.\""
+    },
+    {
+     "chars": "仏|説|是|普|門|品|時/衆|中|八|万|四|千|衆|生/皆|発|無|等|等/阿|耨|多|羅|三|藐|三|菩|提|心",
+     "on": "ぶっ|せつ|ぜ|ふ|もん|ぽん|じ/しゅ|ちゅう|はち|まん|し|せん|しゅ|じょう/かい|ほつ|む|とう|どう/あ|のく|た|ら|さん|みゃく|さん|ぼ|だい|しん",
+     "kun": "仏是の普門品を説きたまう時、衆中の八万四千の衆生、皆無等等の阿耨多羅三藐三菩提の心を発しき。",
+     "kunKana": "ほとけこのふもんぼんをときたまうとき、しゅちゅうのはちまんしせんのしゅじょう、みなむとうどうのあのくたらさんみゃくさんぼだいのこころをおこしき。",
+     "en": "When the Buddha taught this Universal Gate chapter, eighty-four thousand beings in the assembly all awakened the mind of unequalled, supreme, perfect enlightenment."
     }
    ]
   }

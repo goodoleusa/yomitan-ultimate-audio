@@ -216,7 +216,8 @@
   "kannon": {
    "rinzai": "白隠『延命十句観音経霊験記』が臨済宗の伝統的な注釈ですが、公開された原文を確認できていないため未収録です。"
   },
-  "lotus-jigage": {}
+  "lotus-jigage": {},
+  "kannon-fumon": {}
  },
  "sutras": {
   "heart": {
@@ -421,6 +422,46 @@
        }
       ]
      }
+    }
+   ]
+  },
+  "kannon-fumon": {
+   "sections": [
+    {
+     "id": "s0",
+     "title": "長行：名を称える功徳",
+     "from": 0,
+     "to": 31
+    },
+    {
+     "id": "s1",
+     "title": "長行：三十三の身と瓔珞",
+     "from": 32,
+     "to": 55,
+     "refs": [
+      {
+       "text": "観音は、救う相手に応じて姿を変えて教えを説くとされます。",
+       "source": "butsuzozukan-33"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "title": "世尊偈",
+     "from": 56,
+     "to": 81,
+     "refs": [
+      {
+       "text": "かの観音の力を念ずれば",
+       "source": "koufukuji-10"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "title": "結び：持地菩薩と聴衆",
+     "from": 82,
+     "to": 84
     }
    ]
   }

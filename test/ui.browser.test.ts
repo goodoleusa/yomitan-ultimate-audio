@@ -260,6 +260,20 @@ test('classical voices: Kūkai under the Heart Sutra mantra, collapsed, with wor
     } finally { await b.close(); }
 });
 
+test('the full Kannon-gyō opens from its anchor: 85 lines, the verse passage, a character popup', T, async () => {
+    const b = await pw.chromium.launch();
+    try {
+        const { page, ctx, outside } = await open(b, '#kannon-fumon.p56');
+        await page.waitForFunction(() => document.querySelectorAll('.line').length === 85);
+        assert.match(await page.textContent('#l56') as string, /世尊は妙相具わりたまえり/);
+        assert.equal(await page.$$eval('[id^="kannon-fumon.s"]', (e: any[]) => e.filter((x) => x.tagName === 'SECTION').length), 4, 'four passages');
+        await page.click('[id="kannon-fumon.p56.c0"]');
+        assert.match(await page.textContent('#pop') as string, /せ/);
+        assert.deepEqual(outside, []);
+        await ctx.close();
+    } finally { await b.close(); }
+});
+
 test('Sanskrit stays out of the meditate space', T, async () => {
     const b = await pw.chromium.launch();
     try {

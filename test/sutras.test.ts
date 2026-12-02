@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync(new URL('../src/pages/sutras.json', import.meta.url), 'utf8'));
 
-test('three texts: heart, kannon, lotus', () => {
-    assert.deepEqual(data.sutras.map((s: any) => s.id), ['heart', 'kannon', 'lotus-jigage']);
+test('four texts: heart, kannon, lotus, and the full Kannon chapter after them (earlier anchors stay put)', () => {
+    assert.deepEqual(data.sutras.map((s: any) => s.id), ['heart', 'kannon', 'lotus-jigage', 'kannon-fumon']);
 });
 
 for (const s of data.sutras) {
@@ -35,4 +35,16 @@ test('the Jigage is complete: 510 characters in 102 five-character phrases', () 
     assert.equal(phrases.length, 102);
     assert.ok(phrases.every((p: string) => p.split('|').length === 5));
     assert.equal(phrases.join('').replaceAll('|', '').length, 510);
+});
+
+test('the Kannon-gyō is complete: 2062 characters in 425 phrases, the verse 104 five-character phrases from 世尊妙相具 to 是故応頂礼', () => {
+    const s = data.sutras.find((x: any) => x.id === 'kannon-fumon');
+    const phrases = s.lines.flatMap((l: any) => l.chars.split('/').map((p: string) => p.replaceAll('|', '')));
+    assert.equal(phrases.length, 425);
+    assert.equal(phrases.join('').length, 2062);
+    const v0 = phrases.indexOf('世尊妙相具'), v1 = phrases.indexOf('是故応頂礼');
+    assert.equal(v1 - v0 + 1, 104);
+    assert.ok(phrases.slice(v0, v1 + 1).every((p: string) => p.length === 5));
+    assert.equal(phrases[0], '爾時無尽意菩薩'); assert.equal(phrases.at(-1), '阿耨多羅三藐三菩提心');
+    for (const l of s.lines) assert.match(l.kunKana, /^[ぁ-ゖー、。・]+$/, 'kunKana is kana only');
 });

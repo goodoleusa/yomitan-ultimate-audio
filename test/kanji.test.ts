@@ -33,3 +33,8 @@ test('the bundle holds only the kanji the texts use (small enough to inline)', (
     assert.deepEqual(Object.keys(kanji.chars).sort(), [...used].sort());
     assert.ok(JSON.stringify(kanji).length < 120_000);
 });
+
+test('where KANJIDIC2 has no English meaning, the page\'s own gloss is marked as such, and only there', () => {
+    const page = Object.entries<any>(kanji.chars).filter(([, e]) => e.mSrc === 'page').map(([c]) => c).sort();
+    assert.deepEqual(page, ['睺', '磲', '蚖']);
+});
