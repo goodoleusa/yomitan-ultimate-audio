@@ -40,6 +40,10 @@ Japanese, so reading, speaking and understanding go together. Yomitan works on
 the page, so hovering any word gives its own on and kun readings (add a kanji dictionary such as KANJIDIC). Add
 texts or lines in `src/pages/sutras.json`; `npm test` checks that every character has exactly one reading.
 
+**The full overview** is in [`docs/sutra/README.md`](docs/sutra/README.md), in English and 日本語. It covers every
+feature, the Japanese, English and other Asian-language audiences, the cultural authenticity rules, naming and the
+Japanese app landscape.
+
 ## Too lazy to setup?
 
 If you want a no-hassle setup consider signing up for the $1 tier on the Patreon: <https://www.patreon.com/quizmaster/membership>. It saves you the trouble of setting up a Cloudflare and AWS account to enjoy all features. 🙂
